@@ -19,7 +19,7 @@ public class PackagePathUtil {
         if (file.exists() && file.isFile()) {
             return file.getAbsolutePath();
         }
-        throw new BusinessError("\u672a\u627e\u5230ExamInfo.db3\u6587\u4ef6");
+        throw new BusinessError("未找到ExamInfo.db3文件");
     }
 
     public static String getPaperListPath() {
@@ -27,7 +27,7 @@ public class PackagePathUtil {
         if (file.exists() && file.isFile()) {
             return file.getAbsolutePath();
         }
-        throw new BusinessError("\u672a\u627e\u5230PaperLit.db3\u6587\u4ef6");
+        throw new BusinessError("未找到PaperLit.db3文件");
     }
 
     public static String getTaskPath(String taskId) {
@@ -35,7 +35,7 @@ public class PackagePathUtil {
         if (StringUtils.isNotEmpty(taskId) && (file = Paths.get(Constants.ResourceContants.RESOURCE_KDXF, taskId, "Task.db3").toFile()).exists() && file.isFile()) {
             return file.getAbsolutePath();
         }
-        throw new BusinessError("\u672a\u627e\u5230Task.db3\u6587\u4ef6");
+        throw new BusinessError("未找到Task.db3文件");
     }
 
     public static String getResourcePath(String taskId) {
@@ -43,7 +43,7 @@ public class PackagePathUtil {
         if (StringUtils.isNotEmpty(taskId) && (file = Paths.get(Constants.ResourceContants.RESOURCE_KDXF, taskId, "Papers", "Resource.db3").toFile()).exists() && file.isFile()) {
             return file.getAbsolutePath();
         }
-        throw new BusinessError("\u672a\u627e\u5230Resource.db3\u6587\u4ef6");
+        throw new BusinessError("未找到Resource.db3文件");
     }
 
     public static String getReportPath(String taskId) {
@@ -51,7 +51,7 @@ public class PackagePathUtil {
         if (StringUtils.isNotEmpty(taskId) && (file = Paths.get(Constants.ResourceContants.RESOURCE_KDXF, taskId, "Report.db3").toFile()).exists() && file.isFile()) {
             return file.getAbsolutePath();
         }
-        throw new BusinessError("Report.db3\u6587\u4ef6");
+        throw new BusinessError("Report.db3文件");
     }
 
     public static String getClientsPath() {
@@ -62,7 +62,7 @@ public class PackagePathUtil {
         } else if (Paths.get(System.getenv("HOME"), ".ustp", "local.db3").toFile().exists()) {
             return Paths.get(System.getenv("HOME"), ".ustp", "local.db3").toString();
         }
-        throw new BusinessError("\u672a\u627e\u5230local.db3\u6587\u4ef6");
+        throw new BusinessError("未找到local.db3文件");
     }
 }
 

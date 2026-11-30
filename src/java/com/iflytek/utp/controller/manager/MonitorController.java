@@ -103,10 +103,10 @@ public class MonitorController {
     public JsonResult exportBatchReportPdf(HttpServletRequest request, HttpServletResponse response, @RequestParam String taskId, @RequestParam Integer batchNum, String savePath) {
         if (Constants.SYSTEM_LINUX.equals(Constants.SYSTEM)) {
             savePath = FileUtils.getDesktopPath() + File.separator + "Desktop";
-            log.info("----------\u684c\u9762\u76ee\u5f55\u4e3a\uff1a" + savePath);
+            log.info("----------桌面目录为：" + savePath);
         }
         if (StringUtils.isAnyBlank(savePath)) {
-            throw new BusinessError("\u50a8\u5b58\u8def\u5f84\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("储存路径不能为空！");
         }
         JsonResult jsonResult = new JsonResult();
         BatchReportInfoVo batchReportInfo = this.monitorService.batchReport(taskId, batchNum);
@@ -155,7 +155,7 @@ public class MonitorController {
     @PostMapping(value={"/recollectAnswer"})
     public JsonResult<Boolean> recollectAnswer() {
         JsonResult<Boolean> result = new JsonResult<Boolean>();
-        LOGGER.info("recollectAnswer \u91cd\u6536\u7b54\u5377");
+        LOGGER.info("recollectAnswer 重收答卷");
         this.monitorService.clientCommand(SocketCommand.COMPELLENT_RECOVER_ANSWER);
         result.setSuccess(true);
         return result;
@@ -325,7 +325,7 @@ public class MonitorController {
     @GetMapping(value={"/audioPlayback"})
     public void audioPlayback(String taskId, String examineeId, String audioPath, Integer batchNum, Integer tempType, HttpServletResponse response) {
         if (StringUtils.isAnyBlank(taskId, examineeId, audioPath) || batchNum == null) {
-            throw new BusinessError("\u7a7a\u53c2\u6570\uff01");
+            throw new BusinessError("空参数！");
         }
         byte[] result = this.monitorService.audioPlayback(taskId, examineeId, audioPath, batchNum, tempType);
         FileUtils.downloadFile(response, audioPath.replace(".wov", ".wav"), result);

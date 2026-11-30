@@ -77,15 +77,15 @@ implements CommandLineRunner {
         RBucket<String> clientVersionBucket = this.redissonClient.getBucket("ClientVersion");
         clientVersionBucket.delete();
         if (Constants.SYSTEM_WIN.equals(Constants.SYSTEM)) {
-            log.info("local.db3\u6587\u4ef6\u8def\u5f84\uff1a{}", (Object)Paths.get(System.getenv("APPDATA"), "utp", "local.db3"));
+            log.info("local.db3文件路径：{}", (Object)Paths.get(System.getenv("APPDATA"), "utp", "local.db3"));
         } else {
-            log.info("local.db3\u6587\u4ef6\u8def\u5f84\uff1a{}", (Object)Paths.get(System.getenv("HOME"), ".ustp", "local.db3"));
+            log.info("local.db3文件路径：{}", (Object)Paths.get(System.getenv("HOME"), ".ustp", "local.db3"));
         }
         this.redissonClient.getMap("local_allclient").delete();
         this.clientsService.getAllClientMap();
         String currVersion = this.getCurVersion();
         clientVersionBucket.set(currVersion);
-        log.info("\u5f53\u524d\u5ba2\u6237\u7aef\u7248\u672c\u53f7\uff1a{}", (Object)currVersion);
+        log.info("当前客户端版本号：{}", (Object)currVersion);
     }
 
     /*
@@ -121,7 +121,7 @@ implements CommandLineRunner {
         }
         String batName = "set.bat";
         if (!(FileUtils.writeConfig(clientPath + "config.txt", ip, destPath) && FileUtils.writeBat(batName, Constants.ResourceContants.RESOURCES_UTINSTALLER, periodType) && FileUtils.runbat(batName, Constants.ResourceContants.RESOURCES_UTINSTALLER))) {
-            throw new BusinessError("bat\u6587\u4ef6\u751f\u6210\u9519\u8bef\uff01");
+            throw new BusinessError("bat文件生成错误！");
         }
         this.redissonClient.getBucket("examClientSilence").set("ok");
     }
@@ -152,23 +152,23 @@ implements CommandLineRunner {
 
     public String getCurVersion() {
         String version = "";
-        log.debug("\u5f00\u59cb\u83b7\u53d6\u5ba2\u6237\u7aef\u7248\u672c\u53f7\uff0c\u5f53\u524d\u7cfb\u7edf\uff1a{}", (Object)Constants.SYSTEM);
+        log.debug("开始获取客户端版本号，当前系统：{}", (Object)Constants.SYSTEM);
         try {
             if (Constants.SYSTEM_WIN.equals(Constants.SYSTEM)) {
-                log.debug("\u5c1d\u8bd5\u4ece\u53ef\u6267\u884c\u6587\u4ef6\u83b7\u53d6\u7248\u672c\u4fe1\u606f\uff1a{}", (Object)Constants.ResourceContants.LAUNCH_PATH);
+                log.debug("尝试从可执行文件获取版本信息：{}", (Object)Constants.ResourceContants.LAUNCH_PATH);
                 int versionInfoSize = Version.INSTANCE.GetFileVersionInfoSize(Constants.ResourceContants.LAUNCH_PATH, null);
                 if (versionInfoSize == 0) {
                     int hr = Kernel32.INSTANCE.GetLastError();
-                    log.warn("\u65e0\u6cd5\u83b7\u53d6\u7248\u672c\u4fe1\u606f\u5927\u5c0f\uff08\u9519\u8bef\u4ee3\u7801: {}\uff09\uff0c\u5c1d\u8bd5\u964d\u7ea7\u65b9\u6848", (Object)hr);
+                    log.warn("无法获取版本信息大小（错误代码: {}），尝试降级方案", (Object)hr);
                 } else {
                     Memory buffer = new Memory(versionInfoSize);
                     if (!Version.INSTANCE.GetFileVersionInfo(Constants.ResourceContants.LAUNCH_PATH, 0, versionInfoSize, buffer)) {
-                        log.warn("\u65e0\u6cd5\u83b7\u53d6\u7248\u672c\u4fe1\u606f\uff0c\u5c1d\u8bd5\u964d\u7ea7\u65b9\u6848");
+                        log.warn("无法获取版本信息，尝试降级方案");
                     } else {
                         PointerByReference lplpBuffer = new PointerByReference();
                         IntByReference puLen = new IntByReference();
                         if (!Version.INSTANCE.VerQueryValue(buffer, "\\VarFileInfo\\Translation", lplpBuffer, puLen) || lplpBuffer.getValue() == null) {
-                            log.warn("\u65e0\u6cd5\u67e5\u8be2\u7ffb\u8bd1\u5217\u8868\uff0c\u5c1d\u8bd5\u964d\u7ea7\u65b9\u6848");
+                            log.warn("无法查询翻译列表，尝试降级方案");
                         } else {
                             PointerByReference versionInfoPtr;
                             int langCodePage = lplpBuffer.getValue().getInt(0L);
@@ -179,28 +179,28 @@ implements CommandLineRunner {
                             if (Version.INSTANCE.VerQueryValue(buffer, subBlock, versionInfoPtr = new PointerByReference(), puLen) && puLen.getValue() > 0 && versionInfoPtr.getValue() != null) {
                                 Pointer pointer = versionInfoPtr.getValue();
                                 version = pointer.getWideString(0L);
-                                log.debug("\u6210\u529f\u4ece\u53ef\u6267\u884c\u6587\u4ef6\u83b7\u53d6\u7248\u672c\u53f7\uff1a{}", (Object)version);
+                                log.debug("成功从可执行文件获取版本号：{}", (Object)version);
                             } else {
-                                log.warn("\u65e0\u6cd5\u67e5\u8be2\u6587\u4ef6\u7248\u672c\u5b57\u7b26\u4e32\uff0c\u5c1d\u8bd5\u964d\u7ea7\u65b9\u6848");
+                                log.warn("无法查询文件版本字符串，尝试降级方案");
                             }
                         }
                     }
                 }
             }
             if (StringUtils.isNullOrEmpty(version).booleanValue()) {
-                log.debug("\u5c1d\u8bd5\u4ece Redis APP_CONFIG \u83b7\u53d6\u7248\u672c\u53f7");
+                log.debug("尝试从 Redis APP_CONFIG 获取版本号");
                 RMap map = this.redissonClient.getMap("appConfig");
                 Object clientVersion = map.get("ClientVersion");
                 if (clientVersion instanceof String) {
                     version = (String)clientVersion;
-                    log.debug("\u6210\u529f\u4ece\u914d\u7f6e\u83b7\u53d6\u7248\u672c\u53f7\uff1a{}", (Object)version);
+                    log.debug("成功从配置获取版本号：{}", (Object)version);
                 } else {
-                    log.warn("\u65e0\u6cd5\u83b7\u53d6\u5ba2\u6237\u7aef\u7248\u672c\u53f7\uff0c\u6240\u6709\u65b9\u6cd5\u5747\u5931\u8d25");
+                    log.warn("无法获取客户端版本号，所有方法均失败");
                 }
             }
         }
         catch (Exception e) {
-            log.error("\u83b7\u53d6\u7248\u672c\u53f7\u65f6\u53d1\u751f\u5f02\u5e38\uff0c\u6240\u6709\u65b9\u6cd5\u5747\u5931\u8d25\uff1a{}", (Object)e.getMessage(), (Object)e);
+            log.error("获取版本号时发生异常，所有方法均失败：{}", (Object)e.getMessage(), (Object)e);
         }
         return version;
     }

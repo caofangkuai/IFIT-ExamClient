@@ -63,7 +63,7 @@ public class TransactionAspect {
             String taskId = (String)joinPoint.getArgs()[i];
             return this.solvePoint(joinPoint, this.taskPs, PackagePathUtil.getTaskPath(taskId));
         }
-        throw new BusinessError("\u8bf7\u4f20\u5165taskId");
+        throw new BusinessError("请传入taskId");
     }
 
     @Around(value="examInfoTransaction()")
@@ -81,7 +81,7 @@ public class TransactionAspect {
             String taskId = (String)joinPoint.getArgs()[i];
             return this.solvePoint(joinPoint, this.resourcePs, PackagePathUtil.getResourcePath(taskId));
         }
-        throw new BusinessError("\u8bf7\u4f20\u5165taskId");
+        throw new BusinessError("请传入taskId");
     }
 
     @Around(value="clientTransaction()")

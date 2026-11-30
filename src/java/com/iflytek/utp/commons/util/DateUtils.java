@@ -18,10 +18,10 @@ public class DateUtils {
             return sdf.format(date);
         }
         catch (NullPointerException e) {
-            throw new NullPointerException("\u53c2\u6570\u4e3a\u7a7a");
+            throw new NullPointerException("参数为空");
         }
         catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("\u53c2\u6570\u4e0d\u5408\u6cd5");
+            throw new IllegalArgumentException("参数不合法");
         }
     }
 

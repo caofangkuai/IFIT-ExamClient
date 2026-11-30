@@ -42,7 +42,7 @@ public class ResourcesImporter {
         try {
             file.transferTo(tempFile);
             if (!file.getOriginalFilename().endsWith("oec")) {
-                throw new BusinessError("\u4efb\u52a1\u7c7b\u578b\u6709\u8bef\uff01");
+                throw new BusinessError("任务类型有误！");
             }
             this.importTaskOec(tempFile);
         }
@@ -67,16 +67,16 @@ public class ResourcesImporter {
                     KernelUtil.decryptBlob(tempFile.getAbsolutePath(), paperPath, this.taskPassword, "", false, true);
                     com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(tempDir);
                     if (!this.examInfoDao.updatePaperStatus(task.getTaskId(), file.getOriginalFilename().substring(0, file.getOriginalFilename().indexOf(".")), true)) {
-                        throw new BusinessError("\u66f4\u65b0\u8bd5\u5377\u72b6\u6001\u5931\u8d25");
+                        throw new BusinessError("更新试卷状态失败");
                     }
                     break block5;
                 }
                 catch (IOException e) {
                     LOGGER.error(e.getMessage(), e);
-                    throw new BusinessError("\u5bfc\u5165\u8bd5\u5377\u5931\u8d25");
+                    throw new BusinessError("导入试卷失败");
                 }
             }
-            throw new BusinessError("\u4efb\u52a1Id\u4e0d\u5b58\u5728");
+            throw new BusinessError("任务Id不存在");
         }
     }
 
@@ -88,7 +88,7 @@ public class ResourcesImporter {
             ExamInfoTask examInfoTask = this.parseTaskInfo(tempDir);
             ExamInfoTask task = this.examInfoDao.getTask(examInfoTask.getTaskId());
             if (task != null) {
-                throw new BusinessError("\u672c\u5730\u5df2\u5b58\u5728\u8be5\u4efb\u52a1\uff01");
+                throw new BusinessError("本地已存在该任务！");
             }
             destDir = destDir + File.separator + examInfoTask.getTaskId();
             FileUtils.copyDirectory(new File(tempDir), new File(destDir));
@@ -97,7 +97,7 @@ public class ResourcesImporter {
         catch (IOException e) {
             LOGGER.error(e.getMessage(), e);
             FileUtils.deleteQuietly(new File(destDir));
-            throw new BusinessError("\u5bfc\u5165\u4efb\u52a1\u5931\u8d25");
+            throw new BusinessError("导入任务失败");
         }
         finally {
             FileUtils.deleteQuietly(new File(tempDir));
@@ -128,7 +128,7 @@ public class ResourcesImporter {
             examInfoTask.setPaperStatus(Constants.PaperType.UN_IMPORT);
             return examInfoTask;
         }
-        throw new BusinessError("\u4efb\u52a1\u5305\u635f\u574f\uff01");
+        throw new BusinessError("任务包损坏！");
     }
 }
 

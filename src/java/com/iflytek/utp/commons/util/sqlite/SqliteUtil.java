@@ -33,21 +33,21 @@ public class SqliteUtil {
             int openResult = INSTANCE.sqlite3_open_interop(dbPath, 2, pointerByReference);
             log.info("modify sqlite pwd: openResult = {}", (Object)openResult);
             if (openResult != 0) {
-                log.error("\u6253\u5f00sqlite\u6570\u636e\u5e93\u5931\u8d25\uff0c\u8fd4\u56de\u9519\u8bef\u7801\u4e3a\uff1a{}", (Object)openResult);
+                log.error("打开sqlite数据库失败，返回错误码为：{}", (Object)openResult);
                 boolean bl = false;
                 return bl;
             }
             int keyResult = INSTANCE.sqlite3_key_interop(pointerByReference, oldPasswordBytes, oldPasswordByteLength);
             log.info("modify sqlite pwd: keyResult = {}", (Object)keyResult);
             if (keyResult != 0) {
-                log.error("sqlite\u65e7\u5bc6\u7801\u9a8c\u8bc1\u5931\u8d25\uff0c\u8fd4\u56de\u9519\u8bef\u7801\u4e3a\uff1a{}", (Object)keyResult);
+                log.error("sqlite旧密码验证失败，返回错误码为：{}", (Object)keyResult);
                 boolean closeResult = false;
                 return closeResult;
             }
             int rekeyResult = INSTANCE.sqlite3_rekey_interop(pointerByReference, newPasswordBytes, newPasswordByteLength);
             log.info("modify sqlite pwd: rekeyResult = {}", (Object)rekeyResult);
             if (rekeyResult != 0) {
-                log.error("sqlite\u4fee\u6539\u5bc6\u7801\u5931\u8d25\uff0c\u8fd4\u56de\u9519\u8bef\u7801\u4e3a\uff1a{}", (Object)rekeyResult);
+                log.error("sqlite修改密码失败，返回错误码为：{}", (Object)rekeyResult);
                 boolean bl = false;
                 return bl;
             }
@@ -55,7 +55,7 @@ public class SqliteUtil {
             return bl;
         }
         catch (Exception e) {
-            log.error("\u4fee\u6539\u6570\u636e\u5e93\u4fe1\u606f\u5931\u8d25", e);
+            log.error("修改数据库信息失败", e);
             boolean bl = false;
             return bl;
         }
@@ -64,7 +64,7 @@ public class SqliteUtil {
             log.info("modify sqlite pwd: closeResult = {}", (Object)closeResult);
             SqliteUtil.freeMemory(pointerByReference);
             if (closeResult != 0) {
-                log.error("\u5173\u95edsqlite\u6570\u636e\u5e93\u5931\u8d25");
+                log.error("关闭sqlite数据库失败");
                 return false;
             }
         }

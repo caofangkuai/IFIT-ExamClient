@@ -55,7 +55,7 @@ public class GlobalExceptionHandler {
         String sampleKey = RATE_LIMIT_LOG_KEY_PREFIX + request.getRequestURI();
         long limitedCount = LogSampler.countAndGet(sampleKey);
         if (limitedCount == 1L || limitedCount % 20L == 0L) {
-            LOGGER.warn("{}: ip={}, uri={}, query={}, \u8be5\u63a5\u53e3\u7d2f\u8ba1\u88ab\u9650\u6d41={}\u6b21", e.getMessage(), request.getRemoteAddr(), request.getRequestURI(), request.getQueryString(), limitedCount);
+            LOGGER.warn("{}: ip={}, uri={}, query={}, 该接口累计被限流={}次", e.getMessage(), request.getRemoteAddr(), request.getRequestURI(), request.getQueryString(), limitedCount);
         }
         JsonResult<Object> result = new JsonResult<Object>();
         result.setCode(JsonResponseStatus.RateLimiterError.getCode());
@@ -93,7 +93,7 @@ public class GlobalExceptionHandler {
     public JsonResult<Object> jsonErrorHandler(MissingServletRequestParameterException e) {
         LOGGER.warn(e.getMessage());
         JsonResult<Object> result = new JsonResult<Object>();
-        result.setFail(JsonResponseStatus.ParamError.getCode(), "\u7f3a\u5c11\u53c2\u6570\uff1a" + e.getParameterName());
+        result.setFail(JsonResponseStatus.ParamError.getCode(), "缺少参数：" + e.getParameterName());
         return result;
     }
 
@@ -102,7 +102,7 @@ public class GlobalExceptionHandler {
     public JsonResult<Object> jsonErrorHandler(IllegalArgumentException e) {
         LOGGER.warn(e.getMessage());
         JsonResult<Object> result = new JsonResult<Object>();
-        result.setFail(JsonResponseStatus.ParamError.getCode(), "\u53c2\u6570\u7c7b\u578b\u4e0d\u6b63\u786e");
+        result.setFail(JsonResponseStatus.ParamError.getCode(), "参数类型不正确");
         return result;
     }
 
@@ -112,13 +112,13 @@ public class GlobalExceptionHandler {
         this.logError(t);
         JsonResult<Object> result = new JsonResult<Object>();
         result.setCode(JsonResponseStatus.FAILURE.getCode());
-        result.setMessage(JsonResponseStatus.FAILURE.getMessage() + " : \u670d\u52a1\u5f02\u5e38\uff01");
+        result.setMessage(JsonResponseStatus.FAILURE.getMessage() + " : 服务异常！");
         return result;
     }
 
     private void logError(Throwable t) {
         if (this.isClientAbort(t)) {
-            LOGGER.warn("\u5ba2\u6237\u7aef\u8fde\u63a5\u5df2\u4e2d\u65ad\uff0c\u8df3\u8fc7\u54cd\u5e94\u5199\u51fa: {}", (Object)t.getMessage());
+            LOGGER.warn("客户端连接已中断，跳过响应写出: {}", (Object)t.getMessage());
             return;
         }
         LOGGER.error(t.getMessage(), t);
@@ -127,7 +127,7 @@ public class GlobalExceptionHandler {
     private boolean isClientAbort(Throwable t) {
         for (Throwable cur = t; cur != null; cur = cur.getCause()) {
             String msg;
-            if (!(cur instanceof IOException) || (msg = cur.getMessage()) == null || !msg.contains("UT010029") && !msg.contains("Stream is closed") && !msg.contains("Connection reset") && !msg.contains("\u5df2\u5efa\u7acb\u7684\u8fde\u63a5") && !msg.contains("Broken pipe")) continue;
+            if (!(cur instanceof IOException) || (msg = cur.getMessage()) == null || !msg.contains("UT010029") && !msg.contains("Stream is closed") && !msg.contains("Connection reset") && !msg.contains("已建立的连接") && !msg.contains("Broken pipe")) continue;
             return true;
         }
         return false;

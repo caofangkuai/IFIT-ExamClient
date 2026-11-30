@@ -35,7 +35,7 @@ implements PaperDao {
     public List<PaperGroup> getPaperGroup(String taskId) {
         String path = PackagePathUtil.getResourcePath(taskId);
         String sql = "select * from PaperGroup";
-        LOGGER.info("\u83b7\u53d6\u8bd5\u5377\u7ec4\u8bf7\u6c42\u6570\u636e\u5e93\u8def\u5f84\u548csql\u5206\u522b\u4e3a\uff1a{},{}", (Object)path, (Object)sql);
+        LOGGER.info("获取试卷组请求数据库路径和sql分别为：{},{}", (Object)path, (Object)sql);
         List<Map<String, Object>> list = DbHelper.dbConnectionSelect(sql, this.password, path);
         ArrayList<PaperGroup> paperGroups = Lists.newArrayList();
         for (Map<String, Object> m : list) {
@@ -51,7 +51,7 @@ implements PaperDao {
         String sql = "select * from PaperList where PaperGroupCode = ? order by Code asc";
         DBParam dbParam = new DBParam();
         dbParam.addParam(code);
-        LOGGER.info("\u83b7\u53d6\u8bd5\u5377\u8bf7\u6c42\u6570\u636e\u5e93\u8def\u5f84\u548csql\u5206\u522b\u4e3a\uff1a{},{}", (Object)path, (Object)sql);
+        LOGGER.info("获取试卷请求数据库路径和sql分别为：{},{}", (Object)path, (Object)sql);
         List<Map<String, Object>> list = DbHelper.dbConnectionSelect(sql, this.password, path, dbParam);
         ArrayList<PaperList> paperLists = Lists.newArrayList();
         for (Map<String, Object> m : list) {
@@ -146,7 +146,7 @@ implements PaperDao {
         if (result > 0) {
             return true;
         }
-        LOGGER.error("\u65b0\u589eExamBath\u5931\u8d25\uff01");
+        LOGGER.error("新增ExamBath失败！");
         return false;
     }
 
@@ -204,7 +204,7 @@ implements PaperDao {
         String sql = "select Code, Name from PaperList where PaperGroupCode = ?";
         DBParam dbParam = new DBParam();
         dbParam.addParam(paperGroupCode);
-        LOGGER.info("\u83b7\u53d6\u8bd5\u5377\u8bf7\u6c42\u6570\u636e\u5e93\u8def\u5f84\u548csql\u5206\u522b\u4e3a\uff1a{},{}", (Object)path, (Object)sql);
+        LOGGER.info("获取试卷请求数据库路径和sql分别为：{},{}", (Object)path, (Object)sql);
         List<Map<String, Object>> list = DbHelper.dbConnectionSelect(sql, this.password, path, dbParam);
         ArrayList<PaperList> paperLists = Lists.newArrayList();
         for (Map<String, Object> m : list) {

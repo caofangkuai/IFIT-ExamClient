@@ -31,22 +31,22 @@ public class CommandUtil {
             new RunThread(p.getInputStream(), "INFO").start();
             new RunThread(p.getErrorStream(), "ERROR").start();
             int flag = p.waitFor();
-            log.info("\u547d\u4ee4\u6267\u884c\u7ed3\u675f: " + String.valueOf(flag));
+            log.info("命令执行结束: " + String.valueOf(flag));
             boolean bl = flag == 0;
             return bl;
         }
         catch (IOException e) {
-            log.error("\u6267\u884c\u547d\u4ee4IO\u5f02\u5e38\uff01", e);
+            log.error("执行命令IO异常！", e);
             boolean bl = false;
             return bl;
         }
         catch (InterruptedException e) {
-            log.error("\u6267\u884c\u547d\u4ee4\u4e2d\u65ad\u5f02\u5e38\uff01", e);
+            log.error("执行命令中断异常！", e);
             boolean bl = false;
             return bl;
         }
         catch (Exception e) {
-            log.error("\u6267\u884c\u547d\u4ee4\u51fa\u73b0\u5f02\u5e38\uff01", e);
+            log.error("执行命令出现异常！", e);
             boolean bl = false;
             return bl;
         }

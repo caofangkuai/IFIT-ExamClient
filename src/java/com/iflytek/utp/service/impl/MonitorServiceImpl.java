@@ -165,12 +165,12 @@ implements MonitorService {
         MonitorVo monitorVo = new MonitorVo();
         ExamInfoTask examInfoTask = this.examInfoDao.getTask(taskId);
         if (examInfoTask == null) {
-            throw new BusinessError("\u4efb\u52a1\u4e0d\u5b58\u5728\uff01");
+            throw new BusinessError("任务不存在！");
         }
         monitorVo.setExamInfoTask(examInfoTask);
         ExamBatch examBatch = this.examBatchService.getBatchByNum(taskId, batchNum);
         if (Objects.isNull(examBatch)) {
-            throw new BusinessError("\u573a\u6b21\u4e0d\u5b58\u5728\uff01");
+            throw new BusinessError("场次不存在！");
         }
         monitorVo.setExamBatch(examBatch);
         PaperGroup paperGroup = this.paperDao.getPaperGroupByCode(taskId, examBatch.getPaperGroupCode());
@@ -205,7 +205,7 @@ implements MonitorService {
         }
         ExamBatch examBatch = this.examBatchDao.getBatchByBatchNum(taskId, batchNum);
         if (Objects.isNull(examBatch)) {
-            throw new BusinessError("\u573a\u6b21\u4fe1\u606f\u4e0d\u5b58\u5728\uff01");
+            throw new BusinessError("场次信息不存在！");
         }
         vo.setExamBatch(examBatch);
         vo.setExamineeCounts(examineeInfoList.size());
@@ -284,9 +284,9 @@ implements MonitorService {
         ArrayList<DBParam> insertParms = Lists.newArrayList();
         for (ExamineeInfo paramExaminee : examinees) {
             List<ExamineeInfo> allExaminee = this.examineeDao.getExamineeById(taskId, paramExaminee.getExamineeId());
-            ExamineeInfo enabledExaminee = allExaminee.stream().filter(e -> Constants.Enabled.ALLOWED.equals(e.getEnabled())).findFirst().orElseThrow(() -> new BusinessError("\u65e0\u53ef\u7528\u8003\u751f\u4fe1\u606f\uff01"));
+            ExamineeInfo enabledExaminee = allExaminee.stream().filter(e -> Constants.Enabled.ALLOWED.equals(e.getEnabled())).findFirst().orElseThrow(() -> new BusinessError("无可用考生信息！"));
             if (!(paramExaminee.getBatchNum().equals(enabledExaminee.getBatchNum()) || Constants.ExamState.DEFAULT.equals(enabledExaminee.getExamState()) && paramExaminee.getBatchNum().equals(enabledExaminee.getChangedBatch()))) {
-                throw new BusinessError("\u8003\u751f" + paramExaminee.getExamineeId() + "\u7981\u6b62\u64cd\u4f5c\u7b2c" + paramExaminee.getBatchNum() + "\u6279\u6b21\u4fe1\u606f\uff01");
+                throw new BusinessError("考生" + paramExaminee.getExamineeId() + "禁止操作第" + paramExaminee.getBatchNum() + "批次信息！");
             }
             DBParam updateParam = new DBParam();
             updateParam.addParam(paramExaminee.getPaperCode());
@@ -343,10 +343,10 @@ implements MonitorService {
         String arrangeCategory = this.configDao.getConfigByKey(this.taskPassword, PackagePathUtil.getTaskPath(taskId), "ArrangeCategory");
         for (ExamineeInfo paramExaminee : examinees) {
             List<ExamineeInfo> allExaminee = this.examineeDao.getExamineeById(taskId, paramExaminee.getExamineeId());
-            ExamineeInfo currentExaminee = allExaminee.stream().filter(e -> paramExaminee.getBatchNum().equals(e.getBatchNum())).findFirst().orElseThrow(() -> new BusinessError("\u8003\u751f\u4fe1\u606f\u4e0d\u5b58\u5728"));
+            ExamineeInfo currentExaminee = allExaminee.stream().filter(e -> paramExaminee.getBatchNum().equals(e.getBatchNum())).findFirst().orElseThrow(() -> new BusinessError("考生信息不存在"));
             ExamineeInfo enabledExaminee = allExaminee.stream().filter(e -> Constants.Enabled.ALLOWED.equals(e.getEnabled())).findFirst().get();
             if (!(paramExaminee.getBatchNum().equals(enabledExaminee.getBatchNum()) || Constants.ExamState.DEFAULT.equals(enabledExaminee.getExamState()) && paramExaminee.getBatchNum().equals(enabledExaminee.getChangedBatch()))) {
-                throw new BusinessError("\u8003\u751f" + paramExaminee.getExamineeId() + "\u7981\u6b62\u64cd\u4f5c\u7b2c" + paramExaminee.getBatchNum() + "\u6279\u6b21\u4fe1\u606f\uff01");
+                throw new BusinessError("考生" + paramExaminee.getExamineeId() + "禁止操作第" + paramExaminee.getBatchNum() + "批次信息！");
             }
             if (Constants.ExamResultFlag.RE_EXAMINE.equals(paramExaminee.getResultFlag()) && "2".equals(arrangeCategory)) {
                 this.checkBatch(taskId, paramExaminee);
@@ -564,7 +564,7 @@ implements MonitorService {
         examineeInfos.add(examineeInfo);
         try {
             if (!this.examineeDao.uploadAnswer(examineeInfos, examineeDto.getTaskId()).booleanValue()) {
-                throw new BusinessError("\u4e0a\u4f20\u7b54\u6848\u5931\u8d25!");
+                throw new BusinessError("上传答案失败!");
             }
         }
         catch (Exception e) {
@@ -583,7 +583,7 @@ implements MonitorService {
         String fileMd5Code = MD5Helper.getMD5(targetFile.toFile());
         if (!fileMd5Code.equalsIgnoreCase(examineeDto.getChecksum())) {
             Files.deleteIfExists(targetFile);
-            throw new BusinessError("\u6587\u4ef6\u635f\u574f\uff01");
+            throw new BusinessError("文件损坏！");
         }
         return fileMd5Code;
     }
@@ -599,8 +599,8 @@ implements MonitorService {
         RMap allLoginedMap = this.redissonClient.getMap("taskExamineeLoginedList");
         ExamineeInfo examineeInfo = (ExamineeInfo)allLoginedMap.get(examineeDto.getExamineeId());
         if (Objects.nonNull(examineeInfo) && !examineeInfo.getSeatCode().equals(examineeDto.getEcpId())) {
-            LOGGER.warn("[uploadResumeAnswer]\u5ea7\u4f4d\u53f7\u4e0d\u5339\u914d\uff0c\u62d2\u7edd\u4e0a\u4f20\u3002taskId={}, examineeId={}, \u767b\u5f55\u5ea7\u4f4d\u53f7={}, \u4e0a\u9001\u5ea7\u4f4d\u53f7={}", examineeDto.getTaskId(), examineeDto.getExamineeId(), examineeInfo.getSeatCode(), examineeDto.getEcpId());
-            throw new BusinessError("\u5ea7\u4f4d\u53f7\u4e0d\u5339\u914d\uff0c\u7981\u6b62\u4e0a\u4f20\u6587\u4ef6");
+            LOGGER.warn("[uploadResumeAnswer]座位号不匹配，拒绝上传。taskId={}, examineeId={}, 登录座位号={}, 上送座位号={}", examineeDto.getTaskId(), examineeDto.getExamineeId(), examineeInfo.getSeatCode(), examineeDto.getEcpId());
+            throw new BusinessError("座位号不匹配，禁止上传文件");
         }
         String lockKey = this.answerLockKey(examineeDto.getTaskId(), String.valueOf(examineeDto.getBatchNum()), examineeDto.getExamineeId());
         CountedLock lockRef = MonitorServiceImpl.acquireAnswerLock(lockKey);
@@ -608,8 +608,8 @@ implements MonitorService {
         try {
             locked = lockRef.lock.tryLock(3L, TimeUnit.SECONDS);
             if (!locked) {
-                LOGGER.warn("[uploadResumeAnswer]\u7b49\u5f85\u7b54\u5377\u76ee\u5f55\u9501\u8d85\u65f6{}s\u3002lockKey={}, answerName={}", 3L, lockKey, examineeDto.getAnswerName());
-                throw new BusinessError("\u4e0a\u4f20\u7b54\u6848\u8d85\u65f6!");
+                LOGGER.warn("[uploadResumeAnswer]等待答卷目录锁超时{}s。lockKey={}, answerName={}", 3L, lockKey, examineeDto.getAnswerName());
+                throw new BusinessError("上传答案超时!");
             }
             Path answerDir = Paths.get(Constants.ResourceContants.RESOURCE_KDXF, examineeDto.getTaskId(), "Resume", examineeDto.getBatchNum().toString(), examineeDto.getExamineeId());
             Files.createDirectories(answerDir, new FileAttribute[0]);
@@ -625,8 +625,8 @@ implements MonitorService {
             String fileMd5Code = MD5Helper.getMD5(targetFile.toFile());
             if (fileMd5Code != null && !fileMd5Code.equalsIgnoreCase(examineeDto.getChecksum())) {
                 Files.deleteIfExists(targetFile);
-                LOGGER.error("[uploadResumeAnswer]\u6587\u4ef6\u6821\u9a8c\u4e0d\u901a\u8fc7\uff0c\u5df2\u5220\u9664\u843d\u76d8\u6587\u4ef6\u3002lockKey={}, file={}, \u671f\u671bMD5={}, \u5b9e\u9645MD5={}", lockKey, targetFile, examineeDto.getChecksum(), fileMd5Code);
-                throw new BusinessError("\u6587\u4ef6\u635f\u574f\uff01");
+                LOGGER.error("[uploadResumeAnswer]文件校验不通过，已删除落盘文件。lockKey={}, file={}, 期望MD5={}, 实际MD5={}", lockKey, targetFile, examineeDto.getChecksum(), fileMd5Code);
+                throw new BusinessError("文件损坏！");
             }
             if (fileMd5Code != null) {
                 MonitorServiceImpl.markAnswerVerified(targetFile.toFile(), fileMd5Code);
@@ -636,8 +636,8 @@ implements MonitorService {
         }
         catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            LOGGER.warn("[uploadResumeAnswer]\u7b49\u5f85\u7b54\u5377\u76ee\u5f55\u9501\u88ab\u4e2d\u65ad\u3002lockKey={}", (Object)lockKey);
-            throw new BusinessError("\u4e0a\u4f20\u7b54\u6848\u88ab\u4e2d\u65ad");
+            LOGGER.warn("[uploadResumeAnswer]等待答卷目录锁被中断。lockKey={}", (Object)lockKey);
+            throw new BusinessError("上传答案被中断");
         }
         finally {
             if (locked) {
@@ -659,7 +659,7 @@ implements MonitorService {
         block19: {
             answerFiles = verifyAnswerDto.getAnswerFiles();
             if (answerFiles == null) {
-                throw new BusinessError("\u7b54\u5377\u6587\u4ef6\u6e05\u5355\u4e3a\u7a7a");
+                throw new BusinessError("答卷文件清单为空");
             }
             start = System.currentTimeMillis();
             success = false;
@@ -671,22 +671,22 @@ implements MonitorService {
             try {
                 locked = lockRef.lock.tryLock(3L, TimeUnit.SECONDS);
                 if (!locked) {
-                    LOGGER.warn("[verifyAnswer]\u7b49\u5f85\u7b54\u5377\u76ee\u5f55\u9501\u8d85\u65f6{}s\u3002lockKey={}", (Object)3L, (Object)lockKey);
-                    throw new BusinessError("\u4e0a\u4f20\u7b54\u6848\u8d85\u65f6!");
+                    LOGGER.warn("[verifyAnswer]等待答卷目录锁超时{}s。lockKey={}", (Object)3L, (Object)lockKey);
+                    throw new BusinessError("上传答案超时!");
                 }
                 File answerTempPath = Paths.get(Constants.ResourceContants.RESOURCE_KDXF, verifyAnswerDto.getTaskId(), "Resume", verifyAnswerDto.getBatchNum(), verifyAnswerDto.getExamineeId()).toFile();
                 if (!answerTempPath.exists()) {
-                    LOGGER.warn("[verifyAnswer]\u7b54\u5377\u4e34\u65f6\u76ee\u5f55\u4e0d\u5b58\u5728\u3002lockKey={}, path={}", (Object)lockKey, (Object)answerTempPath);
-                    throw new BusinessError("\u7b54\u5377\u5305\u4e0d\u5b58\u5728");
+                    LOGGER.warn("[verifyAnswer]答卷临时目录不存在。lockKey={}, path={}", (Object)lockKey, (Object)answerTempPath);
+                    throw new BusinessError("答卷包不存在");
                 }
                 for (VerifyInfoDto verifyInfo : answerFiles) {
                     File answerFile = this.resolveInside(answerTempPath.toPath(), verifyInfo.getFile()).toFile();
                     if (!answerFile.exists()) {
-                        LOGGER.warn("[verifyAnswer]\u7b54\u5377\u6587\u4ef6\u7f3a\u5931\u3002lockKey={}, file={}", (Object)lockKey, (Object)answerFile);
-                        throw new BusinessError("\u7b54\u5377\u5305\u4e0d\u5b8c\u6574");
+                        LOGGER.warn("[verifyAnswer]答卷文件缺失。lockKey={}, file={}", (Object)lockKey, (Object)answerFile);
+                        throw new BusinessError("答卷包不完整");
                     }
                     if (!StringUtils.isNoneEmpty(verifyInfo.getCrc())) {
-                        LOGGER.warn("[verifyAnswer]\u5ba2\u6237\u7aef\u672a\u4e0a\u9001CRC\uff0c\u8df3\u8fc7\u8be5\u6587\u4ef6\u5b8c\u6574\u6027\u6821\u9a8c\u3002lockKey={}, file={}", (Object)lockKey, (Object)verifyInfo.getFile());
+                        LOGGER.warn("[verifyAnswer]客户端未上送CRC，跳过该文件完整性校验。lockKey={}, file={}", (Object)lockKey, (Object)verifyInfo.getFile());
                         continue;
                     }
                     if (MonitorServiceImpl.isAnswerVerified(answerFile, verifyInfo.getCrc())) {
@@ -695,12 +695,12 @@ implements MonitorService {
                     }
                     String actualCrc = MD5Helper.getMD5(answerFile);
                     if (actualCrc == null) {
-                        LOGGER.error("[verifyAnswer]\u7b54\u5377\u6587\u4ef6MD5\u65e0\u6cd5\u8ba1\u7b97\u3002lockKey={}, file={}", (Object)lockKey, (Object)answerFile);
-                        throw new BusinessError(String.format("\u6587\u4ef6%s\u6821\u9a8c\u503c\u65e0\u6cd5\u8ba1\u7b97", verifyInfo.getFile()));
+                        LOGGER.error("[verifyAnswer]答卷文件MD5无法计算。lockKey={}, file={}", (Object)lockKey, (Object)answerFile);
+                        throw new BusinessError(String.format("文件%s校验值无法计算", verifyInfo.getFile()));
                     }
                     if (!actualCrc.equalsIgnoreCase(verifyInfo.getCrc())) {
-                        LOGGER.error("[verifyAnswer]\u91cd\u7b97MD5\u540e\u4ecd\u4e0d\u4e00\u81f4\uff0c\u5224\u5b9a\u7b54\u5377\u635f\u574f\u3002lockKey={}, file={}, \u671f\u671bMD5={}, \u5b9e\u9645MD5={}", lockKey, answerFile, verifyInfo.getCrc(), actualCrc);
-                        throw new BusinessError(String.format("\u6587\u4ef6%s\u635f\u574f", verifyInfo.getFile()));
+                        LOGGER.error("[verifyAnswer]重算MD5后仍不一致，判定答卷损坏。lockKey={}, file={}, 期望MD5={}, 实际MD5={}", lockKey, answerFile, verifyInfo.getCrc(), actualCrc);
+                        throw new BusinessError(String.format("文件%s损坏", verifyInfo.getFile()));
                     }
                     MonitorServiceImpl.markAnswerVerified(answerFile, actualCrc);
                     ++fullVerified;
@@ -710,13 +710,13 @@ implements MonitorService {
                 File oefFile = Paths.get(answerPath.getPath(), verifyAnswerDto.getExamineeId() + ".oef").toFile();
                 Files.deleteIfExists(oefFile.toPath());
                 if (!KernelUtil.encryptFiles(answerTempPath + File.separator + "*.*", this.oecPassword, oefFile.toString())) {
-                    LOGGER.error("[verifyAnswer]\u7b54\u5377\u5305\u751f\u6210\u5931\u8d25\u3002lockKey={}, src={}, oef={}", lockKey, answerTempPath, oefFile);
-                    throw new BusinessError("\u7b54\u5377\u5305\u751f\u6210\u5931\u8d25");
+                    LOGGER.error("[verifyAnswer]答卷包生成失败。lockKey={}, src={}, oef={}", lockKey, answerTempPath, oefFile);
+                    throw new BusinessError("答卷包生成失败");
                 }
                 String md5 = MD5Helper.getMD5(oefFile);
                 if (md5 == null) {
-                    LOGGER.error("[verifyAnswer]\u7b54\u5377\u5305MD5\u65e0\u6cd5\u8ba1\u7b97\uff0c\u62d2\u7edd\u5199\u5165\u6821\u9a8c\u503c\u3002lockKey={}, oef={}", (Object)lockKey, (Object)oefFile);
-                    throw new BusinessError("\u7b54\u5377\u5305\u6821\u9a8c\u503c\u65e0\u6cd5\u8ba1\u7b97");
+                    LOGGER.error("[verifyAnswer]答卷包MD5无法计算，拒绝写入校验值。lockKey={}, oef={}", (Object)lockKey, (Object)oefFile);
+                    throw new BusinessError("答卷包校验值无法计算");
                 }
                 ArrayList<ExamineeInfo> examineeInfos = Lists.newArrayList();
                 ExamineeInfo examineeInfo = new ExamineeInfo();
@@ -725,8 +725,8 @@ implements MonitorService {
                 examineeInfo.setCrcCode(md5);
                 examineeInfos.add(examineeInfo);
                 if (!this.examineeDao.uploadAnswer(examineeInfos, verifyAnswerDto.getTaskId()).booleanValue()) {
-                    LOGGER.error("[verifyAnswer]\u66f4\u65b0\u8003\u751f\u7b54\u5377\u4e0a\u4f20\u72b6\u6001\u5931\u8d25\u3002lockKey={}, oef={}", (Object)lockKey, (Object)oefFile);
-                    throw new BusinessError("\u4e0a\u4f20\u7b54\u6848\u5931\u8d25!");
+                    LOGGER.error("[verifyAnswer]更新考生答卷上传状态失败。lockKey={}, oef={}", (Object)lockKey, (Object)oefFile);
+                    throw new BusinessError("上传答案失败!");
                 }
                 success = true;
                 bl = true;
@@ -736,8 +736,8 @@ implements MonitorService {
             catch (InterruptedException e) {
                 try {
                     Thread.currentThread().interrupt();
-                    LOGGER.warn("[verifyAnswer]\u7b49\u5f85\u7b54\u5377\u76ee\u5f55\u9501\u88ab\u4e2d\u65ad\u3002lockKey={}", (Object)lockKey);
-                    throw new BusinessError("\u4e0a\u4f20\u7b54\u6848\u88ab\u4e2d\u65ad");
+                    LOGGER.warn("[verifyAnswer]等待答卷目录锁被中断。lockKey={}", (Object)lockKey);
+                    throw new BusinessError("上传答案被中断");
                 }
                 catch (Throwable throwable) {
                     if (locked) {
@@ -745,7 +745,7 @@ implements MonitorService {
                     }
                     MonitorServiceImpl.releaseAnswerLock(lockKey);
                     if (success) {
-                        LOGGER.info("[verifyAnswer]\u5b8c\u6210\u3002lockKey={}, \u6587\u4ef6\u6570={}, \u5feb\u901f\u6821\u9a8c={}, \u5168\u91cf\u6821\u9a8c={}, \u8017\u65f6={}ms", lockKey, answerFiles.size(), fastVerified, fullVerified, System.currentTimeMillis() - start);
+                        LOGGER.info("[verifyAnswer]完成。lockKey={}, 文件数={}, 快速校验={}, 全量校验={}, 耗时={}ms", lockKey, answerFiles.size(), fastVerified, fullVerified, System.currentTimeMillis() - start);
                     }
                     throw throwable;
                 }
@@ -753,7 +753,7 @@ implements MonitorService {
         }
         MonitorServiceImpl.releaseAnswerLock(lockKey);
         if (success) {
-            LOGGER.info("[verifyAnswer]\u5b8c\u6210\u3002lockKey={}, \u6587\u4ef6\u6570={}, \u5feb\u901f\u6821\u9a8c={}, \u5168\u91cf\u6821\u9a8c={}, \u8017\u65f6={}ms", lockKey, answerFiles.size(), fastVerified, fullVerified, System.currentTimeMillis() - start);
+            LOGGER.info("[verifyAnswer]完成。lockKey={}, 文件数={}, 快速校验={}, 全量校验={}, 耗时={}ms", lockKey, answerFiles.size(), fastVerified, fullVerified, System.currentTimeMillis() - start);
         }
         return bl;
     }
@@ -768,20 +768,20 @@ implements MonitorService {
             return String.valueOf(Integer.parseInt(trimmed));
         }
         catch (NumberFormatException e) {
-            LOGGER.warn("[\u7b54\u5377\u9501]batchNum \u4e0d\u662f\u6570\u5b57\uff0c\u4e0a\u4f20\u4e0e\u6253\u5305\u53ef\u80fd\u843d\u5230\u4e0d\u540c\u7684\u9501\u4e0a\u3002batchNum={}", (Object)batchNum);
+            LOGGER.warn("[答卷锁]batchNum 不是数字，上传与打包可能落到不同的锁上。batchNum={}", (Object)batchNum);
             return trimmed.toUpperCase(Locale.ROOT);
         }
     }
 
     private Path resolveInside(Path baseDir, String fileName) {
         if (StringUtils.isBlank(fileName)) {
-            throw new BusinessError("\u6587\u4ef6\u540d\u4e3a\u7a7a");
+            throw new BusinessError("文件名为空");
         }
         Path base = baseDir.toAbsolutePath().normalize();
         Path resolved = base.resolve(fileName).normalize();
         if (!resolved.startsWith(base)) {
-            LOGGER.error("[\u7b54\u5377\u8def\u5f84]\u6587\u4ef6\u540d\u8d8a\u754c\uff0c\u5df2\u62d2\u7edd\u3002baseDir={}, fileName={}", (Object)base, (Object)fileName);
-            throw new BusinessError("\u6587\u4ef6\u540d\u975e\u6cd5");
+            LOGGER.error("[答卷路径]文件名越界，已拒绝。baseDir={}, fileName={}", (Object)base, (Object)fileName);
+            throw new BusinessError("文件名非法");
         }
         return resolved;
     }
@@ -903,7 +903,7 @@ implements MonitorService {
             data.put("taskId", taskId);
             data.put("batchNum", examineeInfo.getBatchNum().toString());
             msg.setData(data);
-            LOGGER.info("\u5411\u8003\u8bd5\u7aef\u53d1\u9001\u7b54\u5377\u56de\u6536\u547d\u4ee4 ecpRoomCode:{}, ecpKey:{}, examineeId:{}, taskId:{}", client.getEcpRoomCode(), client.getEcpKey(), examineeInfo.getExamineeId(), taskId);
+            LOGGER.info("向考试端发送答卷回收命令 ecpRoomCode:{}, ecpKey:{}, examineeId:{}, taskId:{}", client.getEcpRoomCode(), client.getEcpKey(), examineeInfo.getExamineeId(), taskId);
             if (this.messageEventHandler.handlerSingleton(msg, client.getEcpRoomCode(), client.getEcpKey(), "agent", new AckCallback(Object.class, 10){
 
                 public void onSuccess(Object result) {
@@ -927,8 +927,8 @@ implements MonitorService {
         if ("-1".equals(examineeDto.getChecksum()) || examineeDto.getFile() == null) {
             examineeByBatchAndId.setReserve1("2");
             examineeByBatchAndId.setExamState(Constants.ExamState.EXAM_FAIL);
-            examineeByBatchAndId.setFlagMessage("\u7b54\u5377\u5305\u4e0d\u5b58\u5728");
-            LOGGER.error("\u5f85\u56de\u6536\u7b54\u5377\u5305\u4e0d\u5b58\u5728");
+            examineeByBatchAndId.setFlagMessage("答卷包不存在");
+            LOGGER.error("待回收答卷包不存在");
         } else {
             File tempFloder = Paths.get(Constants.ResourceContants.RESOURCES_RECOVER_ANSWER, examineeDto.getTaskId(), examineeByBatchAndId.getBatchNum().toString()).toFile();
             File answerFile = Paths.get(tempFloder.getPath(), examineeDto.getFile().getOriginalFilename()).toFile();
@@ -943,30 +943,30 @@ implements MonitorService {
                     examineeByBatchAndId.setReserve1("1");
                     examineeByBatchAndId.setExamState(Constants.ExamState.EXAM_SUCCESS);
                     examineeByBatchAndId.setCrcCode(code);
-                    examineeByBatchAndId.setFlagMessage("\u56de\u6536\u6210\u529f");
+                    examineeByBatchAndId.setFlagMessage("回收成功");
                     File desOefFile = new File(Constants.ResourceContants.RESOURCE_KDXF + File.separator + examineeDto.getTaskId() + File.separator + "Examinees" + File.separator + examineeDto.getBatchNum() + File.separator + String.format("%s%s", examineeDto.getExamineeId(), ".oef"));
                     FileUtils.copyFile(answerFile, desOefFile);
                     this.examineeDao.uploadCrcCode(examineeDto.getTaskId(), examineeDto.getExamineeId(), examineeDto.getBatchNum(), code);
-                    LOGGER.info("\u7b54\u5377\u5305\u56de\u6536\u6210\u529f");
+                    LOGGER.info("答卷包回收成功");
                 } else if ("1".equals(examState)) {
                     examineeByBatchAndId.setReserve1("1");
                     examineeByBatchAndId.setExamState(Constants.ExamState.AUDIO_ABNORMAL);
                     examineeByBatchAndId.setCrcCode(code);
-                    examineeByBatchAndId.setFlagMessage("\u8bed\u97f3\u5f02\u5e38");
+                    examineeByBatchAndId.setFlagMessage("语音异常");
                     File desOefFile = new File(Constants.ResourceContants.RESOURCE_KDXF + File.separator + examineeDto.getTaskId() + File.separator + "Examinees" + File.separator + examineeDto.getBatchNum() + File.separator + String.format("%s%s", examineeDto.getExamineeId(), ".oef"));
                     FileUtils.copyFile(answerFile, desOefFile);
                     this.examineeDao.uploadCrcCode(examineeDto.getTaskId(), examineeDto.getExamineeId(), examineeDto.getBatchNum(), code);
                 } else {
                     examineeByBatchAndId.setReserve1("2");
                     examineeByBatchAndId.setExamState(Constants.ExamState.EXAM_FAIL);
-                    examineeByBatchAndId.setFlagMessage("\u7b54\u5377\u5305\u635f\u574f");
-                    LOGGER.error("\u5f85\u56de\u6536\u7b54\u5377\u5305\u5df2\u635f\u574f");
+                    examineeByBatchAndId.setFlagMessage("答卷包损坏");
+                    LOGGER.error("待回收答卷包已损坏");
                 }
             } else {
                 examineeByBatchAndId.setReserve1("2");
                 examineeByBatchAndId.setExamState(Constants.ExamState.EXAM_FAIL);
-                examineeByBatchAndId.setFlagMessage("\u7b54\u5377\u5305\u4f20\u8f93\u8fc7\u7a0b\u53d1\u751f\u635f\u574f");
-                LOGGER.error("\u5f85\u56de\u6536\u7b54\u5377\u5305\u4f20\u8f93\u8fc7\u7a0b\u53d1\u751f\u635f\u574f");
+                examineeByBatchAndId.setFlagMessage("答卷包传输过程发生损坏");
+                LOGGER.error("待回收答卷包传输过程发生损坏");
             }
         }
         RList list = this.redissonClient.getList("recoverExaminees");
@@ -982,13 +982,13 @@ implements MonitorService {
         RList<Examinee> recoverList = this.redissonClient.getList("recoverExaminees");
         for (MultipartFile file : files) {
             if (!Objects.requireNonNull(file.getOriginalFilename()).endsWith(".oef")) {
-                throw new BusinessError("\u6587\u4ef6\u7c7b\u578b\u4e0d\u6b63\u786e\uff01");
+                throw new BusinessError("文件类型不正确！");
             }
             String examineeId = file.getOriginalFilename().replace(".oef", "");
             Examinee examineeInfoById = recoverList.stream().filter(s -> examineeId.equals(s.getExamineeId())).findFirst().orElse(null);
             if (ObjectUtils.isEmpty(examineeInfoById)) {
-                LOGGER.error("\u5f85\u56de\u6536\u5217\u8868\u4e2d\u4e0d\u5b58\u5728\u6b64\u8003\u751f\uff1a{}", (Object)examineeId);
-                throw new BusinessError("\u5f85\u56de\u6536\u5217\u8868\u4e2d\u65e0\u6cd5\u627e\u5230\u8003\u751f\u53f7\u4e3a" + examineeId + "\u7684\u8003\u751f\u4fe1\u606f\uff01");
+                LOGGER.error("待回收列表中不存在此考生：{}", (Object)examineeId);
+                throw new BusinessError("待回收列表中无法找到考生号为" + examineeId + "的考生信息！");
             }
             File tempFloder = Paths.get(Constants.ResourceContants.RESOURCES_RECOVER_ANSWER, taskId, examineeInfoById.getBatchNum().toString()).toFile();
             File answerFile = Paths.get(tempFloder.getPath(), file.getOriginalFilename()).toFile();
@@ -1003,22 +1003,22 @@ implements MonitorService {
                     examineeInfoById.setReserve1("1");
                     examineeInfoById.setExamState(Constants.ExamState.EXAM_SUCCESS);
                     examineeInfoById.setCrcCode(crcCode);
-                    examineeInfoById.setFlagMessage("\u56de\u6536\u6210\u529f");
+                    examineeInfoById.setFlagMessage("回收成功");
                     this.examineeDao.uploadCrcCode(taskId, examineeInfoById.getExamineeId(), examineeInfoById.getBatchNum(), crcCode);
                 } else if ("1".equals(examState)) {
                     examineeInfoById.setReserve1("1");
                     examineeInfoById.setExamState(Constants.ExamState.AUDIO_ABNORMAL);
                     examineeInfoById.setCrcCode(crcCode);
-                    examineeInfoById.setFlagMessage("\u8bed\u97f3\u5f02\u5e38");
+                    examineeInfoById.setFlagMessage("语音异常");
                     this.examineeDao.uploadCrcCode(taskId, examineeInfoById.getExamineeId(), examineeInfoById.getBatchNum(), crcCode);
                 } else {
                     examineeInfoById.setReserve1("2");
                     examineeInfoById.setExamState(Constants.ExamState.EXAM_FAIL);
-                    examineeInfoById.setFlagMessage("\u7b54\u5377\u5305\u635f\u574f");
+                    examineeInfoById.setFlagMessage("答卷包损坏");
                 }
             }
             catch (Exception ex) {
-                LOGGER.error("\u8003\u751f{}\u79bb\u7ebf\u5bfc\u5165\u56de\u6536\u5931\u8d25\uff1a{}", (Object)examineeId, (Object)ex.getMessage());
+                LOGGER.error("考生{}离线导入回收失败：{}", (Object)examineeId, (Object)ex.getMessage());
                 throw new BusinessError(ex.getMessage());
             }
             List cache = recoverList.stream().filter(e -> e.getExamineeId().equals(examineeInfoById.getExamineeId())).collect(Collectors.toList());
@@ -1041,15 +1041,15 @@ implements MonitorService {
                 return list;
             }
             try {
-                throw new BusinessError("\u89e3\u538b\u5931\u8d25\uff01");
+                throw new BusinessError("解压失败！");
             }
             catch (IOException e) {
                 LOGGER.error(e.getMessage());
-                throw new BusinessError("\u89e3\u538b\u5931\u8d25\uff01");
+                throw new BusinessError("解压失败！");
             }
             catch (DocumentException e) {
                 LOGGER.error(e.getMessage(), e);
-                throw new BusinessError("\u89e3\u6790\u5931\u8d25\uff01");
+                throw new BusinessError("解析失败！");
             }
         }
         finally {
@@ -1060,7 +1060,7 @@ implements MonitorService {
     private boolean getZipFile(String taskId, Integer batchNum, String examineeId, String fileFilter, Integer tempType) throws IOException {
         File answerFile = tempType == 1 ? Paths.get(Constants.ResourceContants.RESOURCES_RECOVER_ANSWER, taskId, batchNum.toString(), examineeId + ".oef").toFile() : Paths.get(Constants.ResourceContants.RESOURCE_KDXF, taskId, "Examinees", batchNum.toString(), examineeId + ".oef").toFile();
         if (!answerFile.exists() || answerFile.isDirectory()) {
-            throw new BusinessError("\u8003\u751f\u8bed\u97f3\u4e0d\u5b58\u5728!");
+            throw new BusinessError("考生语音不存在!");
         }
         File tempPath = Paths.get(Constants.ResourceContants.RESOURCES_PLAY_BACK_ANSWER, taskId, batchNum.toString(), examineeId).toFile();
         if (!tempPath.exists() || tempPath.isFile()) {
@@ -1080,18 +1080,18 @@ implements MonitorService {
         File wavFile = new File(wavPath);
         try {
             boolean result = this.getZipFile(taskId, batchNum, examineeId, audioPath, tempType);
-            if (!result || !answer.exists()) throw new BusinessError("\u89e3\u538b\u5931\u8d25\uff01");
+            if (!result || !answer.exists()) throw new BusinessError("解压失败！");
             boolean converter = SndConverterUtil.wov2wav(answer.getAbsolutePath(), wavPath);
             if (converter && wavFile.exists()) {
                 byte[] byArray = FileUtils.readFileToByteArray(wavFile);
                 return byArray;
             }
             try {
-                throw new BusinessError("\u8bed\u97f3\u8f6c\u6362\u9519\u8bef\uff01");
+                throw new BusinessError("语音转换错误！");
             }
             catch (IOException e) {
                 LOGGER.error(e.getMessage(), e);
-                throw new BusinessError("\u89e3\u538b\u5931\u8d25\uff01");
+                throw new BusinessError("解压失败！");
             }
         }
         finally {
@@ -1125,9 +1125,9 @@ implements MonitorService {
         Client client = this.examClientsDao.getClientByEcpId(newEcpId);
         if (Objects.isNull(client)) {
             if (MkConfig.periodType.equals("1")) {
-                throw new BusinessError("\u7eed\u6d4b\u6d4b\u8bd5\u673a\u672a\u6ce8\u518c\uff01");
+                throw new BusinessError("续测测试机未注册！");
             }
-            throw new BusinessError("\u7eed\u8003\u8003\u8bd5\u673a\u672a\u6ce8\u518c\uff01");
+            throw new BusinessError("续考考试机未注册！");
         }
         RMap ecpState = this.redissonClient.getMap("ecpState");
         EcpStateVo newEcp = (EcpStateVo)ecpState.get(client.getEcpKey());
@@ -1136,61 +1136,61 @@ implements MonitorService {
         keysByPattern.forEach(list::add);
         if (Objects.isNull(newEcp) || !list.contains(client.getEcpKey() + "_Connection")) {
             if (MkConfig.periodType.equals("1")) {
-                throw new BusinessError("\u7eed\u6d4b\u5b66\u8bd5\u673a\u672a\u8fde\u63a5\uff01");
+                throw new BusinessError("续测学试机未连接！");
             }
-            throw new BusinessError("\u7eed\u8003\u8003\u8bd5\u673a\u672a\u8fde\u63a5\uff01");
+            throw new BusinessError("续考考试机未连接！");
         }
         RMap examstate = this.redissonClient.getMap("examState");
         ExamStateVo examStateVo = (ExamStateVo)examstate.get(client.getEcpKey());
         if (!Objects.isNull(examStateVo) && StringUtils.isNotBlank(examStateVo.getExamineeId())) {
             if (MkConfig.periodType.equals("1")) {
-                throw new BusinessError("\u7eed\u6d4b\u5b66\u8bd5\u673a\u975e\u7a7a\u95f2\u673a\u5668");
+                throw new BusinessError("续测学试机非空闲机器");
             }
-            throw new BusinessError("\u7eed\u8003\u8003\u8bd5\u673a\u975e\u7a7a\u95f2\u673a\u5668");
+            throw new BusinessError("续考考试机非空闲机器");
         }
-        if (examStateVo.getMessage().equals("\u7eed\u8003\u786e\u8ba4")) {
+        if (examStateVo.getMessage().equals("续考确认")) {
             if (MkConfig.periodType.equals("1")) {
-                throw new BusinessError("\u7eed\u6d4b\u5b66\u8bd5\u673a\u672a\u80fd\u7eed\u6d4b\u6210\u529f\u3002");
+                throw new BusinessError("续测学试机未能续测成功。");
             }
-            throw new BusinessError("\u7eed\u8003\u8003\u8bd5\u673a\u672a\u80fd\u7eed\u8003\u6210\u529f\u3002");
+            throw new BusinessError("续考考试机未能续考成功。");
         }
         for (String key : examstate.keySet()) {
             ExamStateVo stateVo = (ExamStateVo)examstate.get(key);
             if (!examineeId.equals(stateVo.getExamineeId()) || oldMac.equals(key)) continue;
             if (MkConfig.periodType.equals("1")) {
-                throw new BusinessError("\u5b66\u751f\u5df2\u5728\u5176\u4ed6\u673a\u5668\u767b\u5f55\u6d4b\u8bd5");
+                throw new BusinessError("学生已在其他机器登录测试");
             }
-            throw new BusinessError("\u8003\u751f\u5df2\u5728\u5176\u4ed6\u673a\u5668\u767b\u5f55\u8003\u8bd5");
+            throw new BusinessError("考生已在其他机器登录考试");
         }
         ExamineeInfo resumeExaminee = this.examineeDao.getEnabledExamineeByExamineeId(taskId, examineeId.toUpperCase());
         if (Objects.isNull(resumeExaminee)) {
             if (MkConfig.periodType.equals("1")) {
-                throw new BusinessError("\u5b66\u751f\u4fe1\u606f\u4e0d\u5b58\u5728\uff01");
+                throw new BusinessError("学生信息不存在！");
             }
-            throw new BusinessError("\u8003\u751f\u4fe1\u606f\u4e0d\u5b58\u5728\uff01");
+            throw new BusinessError("考生信息不存在！");
         }
         File resumeAnswerDir = Paths.get(Constants.ResourceContants.RESOURCE_KDXF, taskId, "Resume", String.valueOf(batchNum), resumeExaminee.getExamineeId()).toFile();
         if (!this.hasResumeAnswer(resumeAnswerDir)) {
-            LOGGER.warn("[resumeExam]\u7eed\u8003\u6570\u636e\u6e90\u7f3a\u5931\uff0ctaskId={},cardId={},examineeId={},batchNum={},path={}", taskId, examineeId, resumeExaminee.getExamineeId(), batchNum, resumeAnswerDir);
+            LOGGER.warn("[resumeExam]续考数据源缺失，taskId={},cardId={},examineeId={},batchNum={},path={}", taskId, examineeId, resumeExaminee.getExamineeId(), batchNum, resumeAnswerDir);
             if (MkConfig.periodType.equals("1")) {
-                throw new BusinessError("\u8be5\u5b66\u751f\u65e0\u53ef\u6062\u590d\u7684\u4f5c\u7b54\u8bb0\u5f55\uff0c\u8bf7\u6309\u91cd\u6d4b\u5904\u7406\uff01");
+                throw new BusinessError("该学生无可恢复的作答记录，请按重测处理！");
             }
-            throw new BusinessError("\u8be5\u8003\u751f\u65e0\u53ef\u6062\u590d\u7684\u4f5c\u7b54\u8bb0\u5f55\uff0c\u8bf7\u6309\u91cd\u8003\u5904\u7406\uff01");
+            throw new BusinessError("该考生无可恢复的作答记录，请按重考处理！");
         }
         this.examineeDao.saveResumePaperCode(taskId, examineeId, batchNum, paperCode, authFlag);
         WebsocketMsg<String> msg = new WebsocketMsg<String>(SocketCommand.CLIENT_RECOVER);
         msg.setData(examineeId);
         if (!this.messageEventHandler.handlerSingleton(msg, client.getEcpRoomCode(), client.getEcpKey(), "client")) {
             if (MkConfig.periodType.equals("1")) {
-                throw new BusinessError("\u901a\u77e5\u5b66\u751f\u673a\u7eed\u6d4b\u5931\u8d25\uff01");
+                throw new BusinessError("通知学生机续测失败！");
             }
-            throw new BusinessError("\u901a\u77e5\u8003\u8bd5\u673a\u7eed\u8003\u5931\u8d25\uff01");
+            throw new BusinessError("通知考试机续考失败！");
         }
         if (!oldMac.equals(client.getEcpKey()) && !this.messageEventHandler.handlerSingleton(webMsg = new WebsocketMsg(SocketCommand.END_EXAM), client.getEcpRoomCode(), oldMac, "client")) {
             if (MkConfig.periodType.equals("1")) {
-                throw new BusinessError("\u901a\u77e5\u5b66\u751f\u673a\u7aef\u91cd\u542f\u5931\u8d25\uff01");
+                throw new BusinessError("通知学生机端重启失败！");
             }
-            throw new BusinessError("\u901a\u77e5\u8003\u8bd5\u673a\u7aef\u91cd\u542f\u5931\u8d25\uff01");
+            throw new BusinessError("通知考试机端重启失败！");
         }
         this.redissonClient.getMap("examState").remove(oldMac);
         this.redissonClient.getMap("taskExamineeLoginedList").remove(examineeId);
@@ -1270,7 +1270,7 @@ implements MonitorService {
             }
             catch (IOException e) {
                 LOGGER.error(e.getMessage());
-                throw new BusinessError("\u4fee\u6539app.json\u6587\u4ef6\u65f6\u53d1\u751f\u9519\u8bef");
+                throw new BusinessError("修改app.json文件时发生错误");
             }
             finally {
                 if (in != null) {
@@ -1307,7 +1307,7 @@ implements MonitorService {
                     this.redissonClient.getBucket("examClientSilence").set("ok");
                 }
             } else {
-                throw new BusinessError("bat\u6587\u4ef6\u751f\u6210\u9519\u8bef\uff01");
+                throw new BusinessError("bat文件生成错误！");
             }
         }
     }
@@ -1376,15 +1376,15 @@ implements MonitorService {
     private void checkBatch(String taskId, ExamineeInfo paramExaminee) {
         ExamBatch toExamBatch = this.examBatchDao.getBatchByBatchNum(taskId, paramExaminee.getChangedBatch());
         if (Objects.isNull(toExamBatch)) {
-            throw new BusinessError("\u8003\u751f" + paramExaminee.getExamineeId() + "\u8f6c\u5165\u573a\u6b21\u4e0d\u5b58\u5728\uff01");
+            throw new BusinessError("考生" + paramExaminee.getExamineeId() + "转入场次不存在！");
         }
         if (!Constants.BatchState.DEFAULT.equals(toExamBatch.getBatchState())) {
-            throw new BusinessError("\u6279\u6b21:" + paramExaminee.getChangedBatch() + "\u5df2\u7ecf\u5f00\u8003\uff0c\u4e0d\u5141\u8bb8\u7f16\u6392\uff01");
+            throw new BusinessError("批次:" + paramExaminee.getChangedBatch() + "已经开考，不允许编排！");
         }
         List<ExamBatch> batchListByExamineeId = this.examBatchDao.getBatchListByExamineeId(taskId, paramExaminee.getExamineeId());
         for (ExamBatch usedBatch : batchListByExamineeId) {
             if (Constants.BatchState.DEFAULT.equals(usedBatch.getBatchState()) || usedBatch.getBatchPeriod() != toExamBatch.getBatchPeriod()) continue;
-            throw new BusinessError("\u8bf7\u8de8\u65f6\u6bb5\u5b89\u6392\u91cd\u8003\uff01");
+            throw new BusinessError("请跨时段安排重考！");
         }
     }
 
@@ -1438,7 +1438,7 @@ implements MonitorService {
             unAudioDto.setId(unAudio.getExamineeId());
             unAudioDto.setName(unAudio.getExamineeName());
             unAudioDto.setSeat(unAudio.getSeatCode());
-            unAudioDto.setState("\u8bed\u97f3\u5f02\u5e38");
+            unAudioDto.setState("语音异常");
             unAudioDto.setDeal(this.dealResultState(unAudio.getResultState()));
             unAudioDto.setReExam(unAudio.getChangingBatchName());
             unAudioList.add(unAudioDto);
@@ -1464,19 +1464,19 @@ implements MonitorService {
     public String dealStuState(Integer stuState) {
         switch (stuState) {
             case 0: {
-                return "\u672a\u8003";
+                return "未考";
             }
             case 1: {
-                return "\u7f3a\u8003";
+                return "缺考";
             }
             case 2: {
-                return (MkConfig.periodType.equals("1") ? "\u6d4b\u8bd5" : "\u8003\u8bd5") + "\u6210\u529f";
+                return (MkConfig.periodType.equals("1") ? "测试" : "考试") + "成功";
             }
             case 3: {
-                return (MkConfig.periodType.equals("1") ? "\u6d4b\u8bd5" : "\u8003\u8bd5") + "\u5931\u8d25";
+                return (MkConfig.periodType.equals("1") ? "测试" : "考试") + "失败";
             }
             case 4: {
-                return "\u5f85\u56de\u6536";
+                return "待回收";
             }
         }
         return null;
@@ -1488,22 +1488,22 @@ implements MonitorService {
                 return "--";
             }
             case 1: {
-                return "\u5f03\u8003";
+                return "弃考";
             }
             case 2: {
-                return "\u91cd\u8003";
+                return "重考";
             }
             case 3: {
-                return "\u5f85\u56de\u6536";
+                return "待回收";
             }
             case 4: {
-                return (MkConfig.periodType.equals("1") ? "\u6d4b\u8bd5" : "\u8003\u8bd5") + "\u5b8c\u6210";
+                return (MkConfig.periodType.equals("1") ? "测试" : "考试") + "完成";
             }
             case 5: {
-                return "\u786e\u8ba4\u97f3\u8d28\u6b63\u5e38";
+                return "确认音质正常";
             }
             case 6: {
-                return "\u8f6c\u573a";
+                return "转场";
             }
         }
         return null;
@@ -1513,9 +1513,9 @@ implements MonitorService {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     private String checkAnswer(File answerFile, String examineeId, String taskId, String batchNum) throws IOException {
-        LOGGER.info("checkAnswer\u68c0\u6d4b\u8003\u751f{}\u7b54\u5377\u5305", (Object)examineeId);
+        LOGGER.info("checkAnswer检测考生{}答卷包", (Object)examineeId);
         if (!KernelUtil.verifyFileDamage(answerFile.getAbsolutePath(), this.examineeService.getExamineeAnswerPassword(examineeId))) {
-            LOGGER.error("checkAnswer\u56de\u6536\u5931\u8d25\uff1a\u8003\u751f{}\u7b54\u5377\u5305\u635f\u574f", (Object)examineeId);
+            LOGGER.error("checkAnswer回收失败：考生{}答卷包损坏", (Object)examineeId);
             return "";
         }
         String tempPath = Paths.get(answerFile.getParent(), examineeId).toString();
@@ -1526,9 +1526,9 @@ implements MonitorService {
                     String string = this.checkAnswerXml(stateFile, examineeId, taskId, batchNum);
                     return string;
                 }
-                LOGGER.error("checkAnswer\uff1a\u8003\u751f{}\u7b54\u9898xml\u6587\u4ef6\u7f3a\u5931", (Object)examineeId);
+                LOGGER.error("checkAnswer：考生{}答题xml文件缺失", (Object)examineeId);
             } else {
-                LOGGER.error("checkAnswer\uff1a\u8003\u751f{}\u7b54\u9898\u5305\u89e3\u538b\u5931\u8d25", (Object)examineeId);
+                LOGGER.error("checkAnswer：考生{}答题包解压失败", (Object)examineeId);
             }
         }
         finally {
@@ -1560,7 +1560,7 @@ implements MonitorService {
                         Node dataStatusNode = document.selectSingleNode("/examination/examinfo/datastatus");
                         Node speechLevelNode = document.selectSingleNode("/examination/examinfo/speechlevel");
                         if (statusNode == null || dataStatusNode == null) {
-                            LOGGER.info("checkAnswer \u8003\u751f{}\u7b54\u5377\u5305\u4e0d\u5b8c\u6574", (Object)examineeId);
+                            LOGGER.info("checkAnswer 考生{}答卷包不完整", (Object)examineeId);
                             String string = "-1";
                             return string;
                         }
@@ -1576,11 +1576,11 @@ implements MonitorService {
                             String string = "2";
                             return string;
                         }
-                        LOGGER.info("checkAnswer\u8003\u751f{}\u7b54\u5377\u5305\u4e0d\u5b8c\u6574", (Object)examineeId);
+                        LOGGER.info("checkAnswer考生{}答卷包不完整", (Object)examineeId);
                         String string = "-1";
                         return string;
                     }
-                    LOGGER.error("checkAnswer\u56de\u6536\u5931\u8d25\uff1a\u8003\u751f{}\u7b54\u5377\u5305\u4efb\u52a1\u548c\u573a\u6b21\u4e0d\u5339\u914d", (Object)examineeId);
+                    LOGGER.error("checkAnswer回收失败：考生{}答卷包任务和场次不匹配", (Object)examineeId);
                     String statusNode = "-1";
                     return statusNode;
                 }
@@ -1588,7 +1588,7 @@ implements MonitorService {
                 Node batchCodeNode = document.selectSingleNode("/examination/examinee/batchCode");
                 Node statusNode = document.selectSingleNode("/examination/examinfo/status");
                 if (taskIdNode == null || batchCodeNode == null || statusNode == null || !taskId.equals(taskIdNode.getText()) || !batchNum.equals(batchCodeNode.getText())) {
-                    LOGGER.error("checkAnswer \u56de\u6536\u5931\u8d25\uff1a\u8003\u751f{}\u7b54\u5377\u5305\u4efb\u52a1\u548c\u573a\u6b21\u4e0d\u5339\u914d", (Object)examineeId);
+                    LOGGER.error("checkAnswer 回收失败：考生{}答卷包任务和场次不匹配", (Object)examineeId);
                     String string = "-1";
                     return string;
                 }
@@ -1597,11 +1597,11 @@ implements MonitorService {
             }
             catch (IOException e) {
                 LOGGER.error(e.getMessage(), e);
-                throw new BusinessError("\u89e3\u6790\u6587\u4ef6\u5f02\u5e38\uff01");
+                throw new BusinessError("解析文件异常！");
             }
         }
         catch (DocumentException e) {
-            LOGGER.error("checkAnswer\uff1a\u8003\u751f{}\u89e3\u6790\u7b54\u9898xml\u6587\u4ef6\u5931\u8d25", (Object)examineeId);
+            LOGGER.error("checkAnswer：考生{}解析答题xml文件失败", (Object)examineeId);
             return "";
         }
     }
@@ -1636,7 +1636,7 @@ implements MonitorService {
                         break;
                     }
                     questionAudio.setQuestionIndex(itemIndex * 10 + questionIndex);
-                    questionAudio.setAudioName(String.format("\u7b2c%d\u5c0f\u9898\uff1a\u95ee\u9898%d", itemIndex + 1, questionIndex + 1));
+                    questionAudio.setAudioName(String.format("第%d小题：问题%d", itemIndex + 1, questionIndex + 1));
                     questionAudio.setAudioPath(wovName);
                     Section section = lists.stream().filter(s -> sectionName.equals(s.getSectionName())).findFirst().orElse(new Section());
                     if (StringUtils.isBlank(section.getSectionName())) {
@@ -1653,8 +1653,8 @@ implements MonitorService {
                 String taskTemplateSerialNum = this.configDao.getConfigByKey(this.taskPassword, PackagePathUtil.getTaskPath(taskId), "TaskTemplateSerialNum");
                 Map<Object, Object> serialNumMap = new LinkedHashMap();
                 if (!StringUtils.isNotBlank(taskTemplateSerialNum)) {
-                    LOGGER.warn("parseCode\uff1a\u4efb\u52a1{}\u672a\u914d\u7f6e\u8bd5\u5377\u6a21\u677f\u5e8f\u5217\u53f7\u6620\u5c04\u5173\u7cfb", (Object)taskId);
-                    throw new BusinessError("\u8bd5\u5377\u6a21\u677f\u5e8f\u53f7\u914d\u7f6e\u5f02\u5e38\uff0c\u65e0\u6cd5\u89e3\u6790\u8003\u751f\u7b54\u6848\uff01");
+                    LOGGER.warn("parseCode：任务{}未配置试卷模板序列号映射关系", (Object)taskId);
+                    throw new BusinessError("试卷模板序号配置异常，无法解析考生答案！");
                 }
                 serialNumMap = JsonUtil.toObject(taskTemplateSerialNum, new TypeReference<Map<String, String>>(){});
                 List<Node> nodes = document.selectNodes("/examination/answersheet/answers/question");
@@ -1670,7 +1670,7 @@ implements MonitorService {
                     String serialNum = (String)serialNumMap.get(id);
                     String[] stringArray = split = StringUtil.isNullOrEmpty(serialNum) ? new String[]{} : serialNum.split("-");
                     if (split.length < 3) {
-                        LOGGER.warn("parseCode\uff1a\u4efb\u52a1{} \u9898\u76ee{} \u5e8f\u5217\u53f7\u683c\u5f0f\u5f02\u5e38 serialNum={}\uff0c\u6309\u9ed8\u8ba4\u5e8f\u53f7\u5904\u7406", taskId, id, serialNum);
+                        LOGGER.warn("parseCode：任务{} 题目{} 序列号格式异常 serialNum={}，按默认序号处理", taskId, id, serialNum);
                     }
                     String sectionIndexStr = split.length > 0 ? split[0] : "0";
                     String itemIndexStr = split.length >= 2 ? split[split.length - 2] : "0";
@@ -1686,7 +1686,7 @@ implements MonitorService {
                         break;
                     }
                     questionAudio.setQuestionIndex(itemIndex * 10 + questionIndex);
-                    questionAudio.setAudioName(String.format("\u7b2c%d\u5c0f\u9898\uff1a\u95ee\u9898%d", itemIndex, questionIndex));
+                    questionAudio.setAudioName(String.format("第%d小题：问题%d", itemIndex, questionIndex));
                     questionAudio.setAudioPath(wovName);
                     Section section = lists.stream().filter(s -> sectionName.equals(s.getSectionName())).findFirst().orElse(new Section());
                     if (StringUtils.isBlank(section.getSectionName())) {
@@ -1705,7 +1705,7 @@ implements MonitorService {
         }
         catch (IOException e) {
             LOGGER.error(e.getMessage(), e);
-            throw new BusinessError("\u89e3\u6790\u6587\u4ef6\u5f02\u5e38\uff01");
+            throw new BusinessError("解析文件异常！");
         }
     }
 
@@ -1756,7 +1756,7 @@ implements MonitorService {
         }
         catch (Exception e) {
             LOGGER.error(e.getMessage(), e);
-            throw new BusinessError("\u5220\u9664oee\u5305\u5931\u8d25\uff01");
+            throw new BusinessError("删除oee包失败！");
         }
     }
 
@@ -1776,7 +1776,7 @@ implements MonitorService {
                     Date fileDate;
                     if (!logFolder.isDirectory() || !(fileDate = (sdf = new SimpleDateFormat("yyyyMMdd")).parse(logFolder.getName())).before(threeMonthsAgo)) continue;
                     FileUtils.deleteFolderOrFile(logFolder);
-                    LOGGER.info("\u5df2\u5220\u9664\u8fc7\u671f\u6587\u4ef6\u5939\uff1a{}", (Object)logFolder.getName());
+                    LOGGER.info("已删除过期文件夹：{}", (Object)logFolder.getName());
                 }
             }
             if ((files = new File(backupPath = Constants.ResourceContants.ROOT_PATH + File.separator + "~History").listFiles()) != null) {
@@ -1785,7 +1785,7 @@ implements MonitorService {
                     Date fileDate;
                     if (!backupFolder.isDirectory() || !(fileDate = (sdf = new SimpleDateFormat("yyyyMMdd")).parse(backupFolder.getName().substring(0, 8))).before(threeMonthsAgo)) continue;
                     FileUtils.deleteFolderOrFile(backupFolder);
-                    LOGGER.info("\u5df2\u5220\u9664\u8fc7\u671f\u6587\u4ef6\u5939\uff1a{}", (Object)backupFolder.getName());
+                    LOGGER.info("已删除过期文件夹：{}", (Object)backupFolder.getName());
                 }
             }
             if ((files = new File(taskPath = Constants.ResourceContants.ROOT_PATH + File.separator + "ExamData" + File.separator + "kdxf").listFiles()) != null) {
@@ -1798,13 +1798,13 @@ implements MonitorService {
                     FileUtils.deleteFolderOrFile(resumePath);
                     String examineePath = taskFolder.getPath() + File.separator + "Examinees";
                     FileUtils.deleteFolderOrFile(examineePath);
-                    LOGGER.info("\u5df2\u5220\u9664\u8fc7\u671f\u6587\u4ef6\u5939\uff1a{}", (Object)taskFolder.getName());
+                    LOGGER.info("已删除过期文件夹：{}", (Object)taskFolder.getName());
                 }
             }
             return true;
         }
         catch (Exception ex) {
-            LOGGER.error("\u5220\u9664\u5386\u53f2\u6570\u636e\u5f02\u5e38\uff1a{}", (Object)ex.getMessage());
+            LOGGER.error("删除历史数据异常：{}", (Object)ex.getMessage());
             return false;
         }
     }

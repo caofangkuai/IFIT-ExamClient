@@ -23,7 +23,7 @@ public class Constants {
     public static final String PAPER_SUFFIX = ".oee";
     public static final String PAPER_ITEM_ZIP_NAME = "paperitem.zip";
     public static final String SUPER_ADMIN_VENUECODE = "-1";
-    public static final String EXAM_CODE_MAX_WARNING = "\u8003\u8bd5\u673a\u7f16\u53f7\u5df2\u8fbe\u6700\u5927\u503c\uff01";
+    public static final String EXAM_CODE_MAX_WARNING = "考试机编号已达最大值！";
     public static final String[] AUDIO_ABNORMAL;
     public static final String EXAM_SERVER_IP = "ExamServerIP";
     public static final String EXAM_INSTALL_PATH = "ExamInstallPath";
@@ -50,7 +50,7 @@ public class Constants {
         CLIENT_TYPE_WINDOWS = 1;
         CLIENT_TYPE_GUOCHANHUA = 2;
         String os = System.getProperty("os.name");
-        LOGGER.info("\u542f\u7528\u9ed8\u8ba4\u914d\u7f6e\u7cfb\u7edf\u73af\u5883... " + os);
+        LOGGER.info("启用默认配置系统环境... " + os);
         if (os.toLowerCase().startsWith("win")) {
             SYSTEM = SYSTEM_WIN;
             ENGINE_SUFFIX = ".dll";
@@ -447,7 +447,7 @@ public class Constants {
         public static final String UPDATE_PRODUCT_EXE_PATH = UPDATE_ROOT + File.separator + "UpdateProduct.exe";
         public static final String UPDATE_INI = UPDATE_ROOT + File.separator + "auc.ini";
         public static final String UPDATE_JSON = ROOT_PATH + File.separator + "Bin" + File.separator + "upgrade" + File.separator + "update.json";
-        public static final String CHMFILE_PATH = TOOLS_PATH + File.separator + "ChmFile" + File.separator + "\u4ea7\u54c1\u5e2e\u52a9\u6587\u6863.chm";
+        public static final String CHMFILE_PATH = TOOLS_PATH + File.separator + "ChmFile" + File.separator + "产品帮助文档.chm";
         public static final String LAUNCH_PATH = ROOT_PATH + File.separator + "Bin" + File.separator + "USTP_LAUNCH.exe";
     }
 
@@ -466,8 +466,8 @@ public class Constants {
     }
 
     public static class FwAndAsStatus {
-        public static final String OPEN_TXT = "\u5f00\u542f";
-        public static final String CLOSE_TXT = "\u672a\u5f00\u542f";
+        public static final String OPEN_TXT = "开启";
+        public static final String CLOSE_TXT = "未开启";
         public static final Integer OPEN_INT = 1;
         public static final Integer CLOSE_INT = 0;
     }

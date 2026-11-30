@@ -50,7 +50,7 @@ implements ExamInfoDao {
     public List<ExamInfoTask> listTask(String taskId) {
         String sql;
         String path = PackagePathUtil.getExamInfoPath();
-        LOGGER.info("\u83b7\u53d6\u4efb\u52a1\u5217\u8868\u8bf7\u6c42\u6570\u636e\u5e93\u8def\u5f84\u4e3a\uff1a{}", (Object)path);
+        LOGGER.info("获取任务列表请求数据库路径为：{}", (Object)path);
         DBParam dbParam = new DBParam();
         if (StringUtils.isBlank(taskId)) {
             sql = "select * from TaskList where Type = 0 order by (case Status when 0 then 1 when 1 then 1 when 2 then 2 when 3 then 2 else Status end),  begindate desc";
@@ -82,7 +82,7 @@ implements ExamInfoDao {
             examInfoTasks.add(examInfoTask);
         }
         if (CollectionUtils.isEmpty(examInfoTasks)) {
-            throw new BusinessError("\u672a\u627e\u5230\u8be5\u4efb\u52a1\uff01");
+            throw new BusinessError("未找到该任务！");
         }
         return (ExamInfoTask)examInfoTasks.get(0);
     }
@@ -113,7 +113,7 @@ implements ExamInfoDao {
         if (result > 0) {
             return true;
         }
-        LOGGER.error("\u65b0\u589e\u4efb\u52a1\u5931\u8d25\uff01");
+        LOGGER.error("新增任务失败！");
         return false;
     }
 
@@ -130,7 +130,7 @@ implements ExamInfoDao {
         if (result > 0) {
             return true;
         }
-        LOGGER.error("\u66f4\u65b0\u8bd5\u5377\u72b6\u6001\u5931\u8d25\uff01");
+        LOGGER.error("更新试卷状态失败！");
         return false;
     }
 
@@ -144,8 +144,8 @@ implements ExamInfoDao {
         if (result > 0) {
             return true;
         }
-        LOGGER.error("\u7ed3\u675f\u4efb\u52a1\u5931\u8d25\uff01");
-        throw new BusinessError("\u7ed3\u675f\u4efb\u52a1\u5931\u8d25\uff01");
+        LOGGER.error("结束任务失败！");
+        throw new BusinessError("结束任务失败！");
     }
 
     @Override
@@ -158,7 +158,7 @@ implements ExamInfoDao {
         if (result > 0) {
             return true;
         }
-        LOGGER.error("\u5220\u9664\u4efb\u52a1\u5931\u8d25\uff01");
+        LOGGER.error("删除任务失败！");
         return false;
     }
 
@@ -312,7 +312,7 @@ implements ExamInfoDao {
             dbParam.addParam(task.getTaskTypeDesc());
             dbParam.addParam(task.getTaskState());
             dbParam.addParam(task.getTaskType() == 1 ? 0 : task.getTaskType());
-            dbParam.addParam("\u6a21\u8003\u8003\u8bd5\u4efb\u52a1");
+            dbParam.addParam("模考考试任务");
             dbParam.addParam("");
             dbParam.addParam(task.getRootId());
             dbParam.addParam(task.getTotalStuCount());
@@ -459,7 +459,7 @@ implements ExamInfoDao {
         if ((result = DbHelper.dbConnectionUpdate(mainSql, this.password, path, dbParam)) > 0) {
             return true;
         }
-        LOGGER.error("\u65b0\u589e\u6216\u4fee\u6539\u8bd5\u5377\u5931\u8d25\uff01");
+        LOGGER.error("新增或修改试卷失败！");
         return false;
     }
 

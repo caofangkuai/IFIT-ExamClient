@@ -29,10 +29,10 @@ public class Enumerators {
     }
 
     public static enum BatchState {
-        None(0, "\u9ed8\u8ba4\u9636\u6bb5"),
-        Prepare(1, "\u51c6\u5907\u9636\u6bb5"),
-        Begin(2, "\u5f00\u59cb\u9636\u6bb5"),
-        End(3, "\u7ed3\u675f\u9636\u6bb5");
+        None(0, "默认阶段"),
+        Prepare(1, "准备阶段"),
+        Begin(2, "开始阶段"),
+        End(3, "结束阶段");
 
         private int code;
         private String desc;
@@ -44,9 +44,9 @@ public class Enumerators {
     }
 
     public static enum BatchType {
-        Nonoe(0, "\u9ed8\u8ba4\u72b6\u6001"),
-        Normal(1, "\u6b63\u5e38\u573a\u6b21"),
-        Reserve(2, "\u5907\u7528\u573a\u6b21");
+        Nonoe(0, "默认状态"),
+        Normal(1, "正常场次"),
+        Reserve(2, "备用场次");
 
         private int code;
         private String desc;
@@ -58,10 +58,10 @@ public class Enumerators {
     }
 
     public static enum ExamState {
-        Default(0, "\u9ed8\u8ba4\u72b6\u6001"),
-        ExamFinished(1, "\u5b8c\u6210"),
-        ExamUnFinished(2, "\u672a\u5b8c\u6210"),
-        AudioAbnormal(3, "\u8bed\u97f3\u5f02\u5e38");
+        Default(0, "默认状态"),
+        ExamFinished(1, "完成"),
+        ExamUnFinished(2, "未完成"),
+        AudioAbnormal(3, "语音异常");
 
         private int code;
         private String desc;
@@ -73,11 +73,11 @@ public class Enumerators {
     }
 
     public static enum ResultFlag {
-        Default(0, "\u9ed8\u8ba4"),
-        UnattendExam(1, "\u7f3a\u8003"),
-        ReExaminee(2, "\u91cd\u8003"),
-        CancelExam(3, "\u53d6\u6d88\u8003\u8bd5\u8d44\u683c"),
-        SucceddExam(4, "\u8003\u8bd5\u5b8c\u6210");
+        Default(0, "默认"),
+        UnattendExam(1, "缺考"),
+        ReExaminee(2, "重考"),
+        CancelExam(3, "取消考试资格"),
+        SucceddExam(4, "考试完成");
 
         private int code;
         private String desc;
@@ -89,10 +89,10 @@ public class Enumerators {
     }
 
     public static enum ExamineeOrigin {
-        Arrange(0, "\u7f16\u6392\u8003\u751f"),
-        ReExam(1, "\u91cd\u8003\u8003\u751f"),
-        Privilege(2, "\u7279\u6743\u8003\u751f"),
-        Activated(4, "\u73b0\u573a\u62a5\u540d");
+        Arrange(0, "编排考生"),
+        ReExam(1, "重考考生"),
+        Privilege(2, "特权考生"),
+        Activated(4, "现场报名");
 
         private int code;
         private String desc;
@@ -104,8 +104,8 @@ public class Enumerators {
     }
 
     public static enum ExamCategory {
-        NoLimited(1, "\u975e\u9650\u5236\u6027\u7f16\u6392"),
-        Limited(2, "\u9650\u5236\u6027\u7f16\u6392");
+        NoLimited(1, "非限制性编排"),
+        Limited(2, "限制性编排");
 
         private int code;
         private String desc;
@@ -117,8 +117,8 @@ public class Enumerators {
     }
 
     public static enum AllowRollbackOper {
-        NotAllow(0, "\u5141\u8bb8\u91cd\u8003"),
-        Allow(1, "\u4e0d\u5141\u8bb8");
+        NotAllow(0, "允许重考"),
+        Allow(1, "不允许");
 
         private int code;
         private String desc;

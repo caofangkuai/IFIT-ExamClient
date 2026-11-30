@@ -27,10 +27,10 @@ public class KernelUtil {
 
     public static Boolean isDongleExist() {
         if (INSTANCE.F1() == 0) {
-            LOGGER.info("\u68c0\u6d4b\u5230\u5f53\u524d\u63d2\u5165\u52a0\u5bc6\u9501");
+            LOGGER.info("检测到当前插入加密锁");
             return true;
         }
-        LOGGER.info("\u68c0\u6d4b\u5230\u5f53\u524d\u672a\u63d2\u5165\u52a0\u5bc6\u9501");
+        LOGGER.info("检测到当前未插入加密锁");
         return false;
     }
 
@@ -48,7 +48,7 @@ public class KernelUtil {
                     int exit = ps.waitFor();
                     if (exit != 0) {
                         String safeCmd = cmd.replaceAll("-p\\S*", "-p***");
-                        LOGGER.warn("[runProcess] 7z\u547d\u4ee4\u9000\u51fa\u7801\u975e0(\u7591\u4f3c\u5931\u8d25,\u5f53\u524d\u4ecd\u6309\u6210\u529f\u5904\u7406) exit={}, exe={}, cmd={}", exit, exePath, safeCmd);
+                        LOGGER.warn("[runProcess] 7z命令退出码非0(疑似失败,当前仍按成功处理) exit={}, exe={}, cmd={}", exit, exePath, safeCmd);
                     }
                     return 1;
                 }
@@ -57,7 +57,7 @@ public class KernelUtil {
             return CommandUtil.executeCommand(exePath + " " + cmd) ? 1 : -1;
         }
         catch (Exception ex) {
-            LOGGER.error("\u547d\u4ee4\uff1a{} {}\uff1b\u6267\u884c\u5f02\u5e38\uff1a{}", exePath, cmd, ex.getMessage());
+            LOGGER.error("命令：{} {}；执行异常：{}", exePath, cmd, ex.getMessage());
             return -1;
         }
     }
@@ -98,7 +98,7 @@ public class KernelUtil {
     public static boolean decryptBlob(String file7zPath, String pszOutputDir, String pszPassword, String pszFileFilter, boolean general7zFlag, boolean deleteFlag) throws IOException {
         File file7z = new File(file7zPath);
         if (!file7z.exists()) {
-            LOGGER.error("\u538b\u7f29\u5305\u6587\u4ef6\u4e0d\u5b58\u5728\uff01");
+            LOGGER.error("压缩包文件不存在！");
             return false;
         }
         byte[] pszBlob = FileUtils.readFileToByteArray(file7z);
@@ -163,7 +163,7 @@ public class KernelUtil {
         }
         String value = pointerByReference.getValue().getString(0L);
         KernelUtil.freeMemory(pointerByReference);
-        LOGGER.info("\u5f53\u524d\u52a0\u5bc6\u9501\u7684SN\u53f7\u4e3a:" + value);
+        LOGGER.info("当前加密锁的SN号为:" + value);
         return value;
     }
 

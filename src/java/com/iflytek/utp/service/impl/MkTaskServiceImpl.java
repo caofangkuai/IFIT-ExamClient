@@ -173,12 +173,12 @@ implements MkTaskService {
             JsonResult<String> taskResult = MkConfig.ApiRequestUtil.PostForm("/jk/ems/testtask/listTestTaskClientV2", MkConfig.Token, strParam, 1);
             Integer taskResultCode = taskResult.getCode();
             if (!taskResultCode.equals(JsonResponseStatus.SUCCESS.getCode())) {
-                LOGGER.error("MkSerTaskServiceImpl\uff1agetSerTaskList Error,code={},message={}", (Object)taskResultCode, (Object)taskResult.getMessage());
+                LOGGER.error("MkSerTaskServiceImpl：getSerTaskList Error,code={},message={}", (Object)taskResultCode, (Object)taskResult.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(taskResult.getMessage());
                 if (resultObj.get("ErrorCode").equals("SHD-0112")) {
-                    result.setFailLoginError("\u767b\u5f55\u5df2\u7ecf\u8fc7\u671f");
+                    result.setFailLoginError("登录已经过期");
                 } else if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    result.setFailBusinessError("\u83b7\u53d6\u670d\u52a1\u7aef\u4efb\u52a1\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    result.setFailBusinessError("获取服务端任务异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 } else {
                     result.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -238,7 +238,7 @@ implements MkTaskService {
                 }
                 boolean syncResult = this.syncTaskToLocal(userId, mkTaskInfos);
                 if (!syncResult) {
-                    result.setFailBusinessError("\u4efb\u52a1\u540c\u6b65\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    result.setFailBusinessError("任务同步失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 }
                 result = this.getLocalTaskList(mkTaskParams, userId);
                 MkTaskServiceImpl.classListSort(allTaskClassList);
@@ -246,8 +246,8 @@ implements MkTaskService {
             }
         }
         catch (Exception e) {
-            LOGGER.error("MkSerTaskServiceImpl\uff1agetSerTaskList Error,code={},message={}", -1, e.getMessage(), e);
-            result.setFailSystemError("\u83b7\u53d6\u670d\u52a1\u7aef\u4efb\u52a1\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            LOGGER.error("MkSerTaskServiceImpl：getSerTaskList Error,code={},message={}", -1, e.getMessage(), e);
+            result.setFailSystemError("获取服务端任务异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
         }
         return result;
     }
@@ -324,12 +324,12 @@ implements MkTaskService {
                     JsonResult<String> taskPaperAuthResult = MkConfig.ApiRequestUtil.PostForm("/jk/ems/testtask/listTaskPaperAuth", MkConfig.Token, strParam, 1);
                     Integer taskResultCode = taskPaperAuthResult.getCode();
                     if (!taskResultCode.equals(JsonResponseStatus.SUCCESS.getCode())) {
-                        LOGGER.error("MkSerTaskServiceImpl\uff1agetLocalTaskList Error,code={},message={}", (Object)taskResultCode, (Object)taskPaperAuthResult.getMessage());
+                        LOGGER.error("MkSerTaskServiceImpl：getLocalTaskList Error,code={},message={}", (Object)taskResultCode, (Object)taskPaperAuthResult.getMessage());
                         JSONObject resultObj = JSONObject.parseObject(taskPaperAuthResult.getMessage());
                         if (resultObj.get("ErrorCode").equals("SHD-0112")) {
-                            jsonResult.setFailLoginError("\u767b\u5f55\u5df2\u7ecf\u8fc7\u671f");
+                            jsonResult.setFailLoginError("登录已经过期");
                         } else if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                            jsonResult.setFailBusinessError("\u83b7\u53d6\u670d\u52a1\u7aef\u4efb\u52a1\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                            jsonResult.setFailBusinessError("获取服务端任务异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                         } else {
                             jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                         }
@@ -370,8 +370,8 @@ implements MkTaskService {
             jsonResult.setSuccess(result);
         }
         catch (Exception e) {
-            LOGGER.error("MkSerTaskServiceImpl\uff1agetLocalTaskList Error,code={},message={}", -1, e.getMessage(), e);
-            jsonResult.setFailSystemError("\u83b7\u53d6\u672c\u5730\u4efb\u52a1\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            LOGGER.error("MkSerTaskServiceImpl：getLocalTaskList Error,code={},message={}", -1, e.getMessage(), e);
+            jsonResult.setFailSystemError("获取本地任务异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -389,9 +389,9 @@ implements MkTaskService {
                 LOGGER.error("MkSerTaskServiceImpl:getSerTaskDetail Error,code={},massage={}", (Object)taskResultCode, (Object)taskDetail.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(taskDetail.getMessage());
                 if (resultObj.get("ErrorCode").equals("SHD-0112")) {
-                    jsonResult.setFailLoginError("\u767b\u5f55\u5df2\u7ecf\u8fc7\u671f");
+                    jsonResult.setFailLoginError("登录已经过期");
                 } else if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u8be6\u60c5\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("获取任务详情失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -400,33 +400,33 @@ implements MkTaskService {
             MkTaskDetail mkTaskDetail = JSONObject.parseObject(taskDetail.getData(), MkTaskDetail.class);
             if (mkTaskDetail.sourcePlanType != Constants.MkSourcePlanType.TASK) {
                 if (mkTaskDetail.examEnd.booleanValue()) {
-                    jsonResult.setFailBusinessError("\u672c\u4efb\u52a1\u5df2\u7ed3\u675f\uff0c\u65e0\u6cd5\u4e0b\u8f7d\u3002");
+                    jsonResult.setFailBusinessError("本任务已结束，无法下载。");
                     return jsonResult;
                 }
                 String curTime = this.getServerTime();
                 int flag = curTime.compareTo(mkTaskDetail.endTime);
                 if (flag > 0) {
-                    jsonResult.setFailBusinessError("\u672c\u4efb\u52a1\u5df2\u7ed3\u675f\uff0c\u65e0\u6cd5\u4e0b\u8f7d\u3002");
+                    jsonResult.setFailBusinessError("本任务已结束，无法下载。");
                     return jsonResult;
                 }
                 if (mkTaskDetail.taskState.equals("0")) {
-                    jsonResult.setFailBusinessError("\u672c\u4efb\u52a1\u672a\u63a5\u6536\uff0c\u65e0\u6cd5\u4e0b\u8f7d\u3002");
+                    jsonResult.setFailBusinessError("本任务未接收，无法下载。");
                     return jsonResult;
                 }
             }
             if (mkTaskDetail.taskState.equals("1")) {
-                jsonResult.setFailBusinessError("\u672c\u4efb\u52a1\u672a\u4e0b\u53d1\uff0c\u5df2\u65e0\u6cd5\u4e0b\u8f7d\uff0c\u8bf7\u5148\u5230\u6559\u8003\u5e73\u53f0\u5b8c\u6210\u4e0b\u53d1\uff0c\u70b9\u51fb\u786e\u5b9a\u540e\u5237\u65b0\u9875\u9762\u3002");
+                jsonResult.setFailBusinessError("本任务未下发，已无法下载，请先到教考平台完成下发，点击确定后刷新页面。");
                 return jsonResult;
             }
             if (!StringUtil.isNullOrEmpty(mkTaskDetail.clientMac) && !MkConfig.LocalMacMap.containsKey(mkTaskDetail.clientMac)) {
-                jsonResult.setFailBusinessError("\u8be5\u4efb\u52a1\u5df2\u5728\u5176\u4ed6\u673a\u623f\u4e0b\u8f7d\uff0c\u65e0\u6cd5\u91cd\u590d\u4e0b\u8f7d\uff0c\u8bf7\u8054\u7cfb\u5de5\u4f5c\u4eba\u5458\u5904\u7406\u3002");
+                jsonResult.setFailBusinessError("该任务已在其他机房下载，无法重复下载，请联系工作人员处理。");
                 return jsonResult;
             }
             jsonResult.setSuccess(mkTaskDetail);
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:getSerTaskDetail Error,massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u8be6\u60c5\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("获取任务详情失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -444,9 +444,9 @@ implements MkTaskService {
                 LOGGER.error("MkSerTaskServiceImpl:getSerTaskDetailForStart Error,code={},massage={}", (Object)taskResultCode, (Object)taskDetail.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(taskDetail.getMessage());
                 if (resultObj.get("ErrorCode").equals("SHD-0112")) {
-                    jsonResult.setFailLoginError("\u767b\u5f55\u5df2\u7ecf\u8fc7\u671f");
+                    jsonResult.setFailLoginError("登录已经过期");
                 } else if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u8be6\u60c5\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("获取任务详情失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -457,7 +457,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:getSerTaskDetailForStart Error,massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u8be6\u60c5\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("获取任务详情失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -475,9 +475,9 @@ implements MkTaskService {
                 LOGGER.error("MkSerTaskServiceImpl:getSerTaskDetailForUpload Error,code={},massage={}", (Object)taskResultCode, (Object)taskDetail.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(taskDetail.getMessage());
                 if (resultObj.get("ErrorCode").equals("SHD-0112")) {
-                    jsonResult.setFailLoginError("\u767b\u5f55\u5df2\u7ecf\u8fc7\u671f");
+                    jsonResult.setFailLoginError("登录已经过期");
                 } else if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u83b7\u53d6\u670d\u52a1\u7aef\u4efb\u52a1\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("获取服务端任务异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -485,12 +485,12 @@ implements MkTaskService {
             }
             MkTaskDetail mkTaskDetail = JSONObject.parseObject(taskDetail.getData(), MkTaskDetail.class);
             if (!mkTaskDetail.clientMac.isEmpty() && !MkConfig.LocalMacMap.containsKey(mkTaskDetail.clientMac)) {
-                jsonResult.setFailBusinessError("\u4efb\u52a1\u5df2\u5728\u5176\u4ed6\u673a\u623f" + (MkConfig.periodType.equals("1") ? "\u6d4b\u8bd5" : "\u8003\u8bd5") + "\uff0c\u672c\u673a\u623f\u6570\u636e\u4e0d\u80fd\u4e0a\u4f20\uff0c\u8bf7\u8054\u7cfb\u5de5\u4f5c\u4eba\u5458\u5904\u7406\u3002");
+                jsonResult.setFailBusinessError("任务已在其他机房" + (MkConfig.periodType.equals("1") ? "测试" : "考试") + "，本机房数据不能上传，请联系工作人员处理。");
                 return jsonResult;
             }
             if (mkTaskDetail.sourcePlanType != Constants.MkSourcePlanType.TASK) {
                 if (mkTaskDetail.taskState.equals("99") || mkTaskDetail.taskState.equals("100")) {
-                    jsonResult.setFailBusinessError("\u4efb\u52a1\u5df2\u5f03\u8003\u6216\u5220\u9664\uff01");
+                    jsonResult.setFailBusinessError("任务已弃考或删除！");
                     return jsonResult;
                 }
                 JsonResult<String> isUpoadResult = MkConfig.ApiRequestUtil.PostForm("/jk/ems/testtask/checkTestTaskUpload", MkConfig.Token, strParam, 1);
@@ -499,7 +499,7 @@ implements MkTaskService {
                     LOGGER.error("MkSerTaskServiceImpl:getSerTaskDetail Error,code={},massage={}", (Object)isUpoadResultCode, (Object)isUpoadResult.getMessage());
                     JSONObject resultObj = JSONObject.parseObject(isUpoadResult.getMessage());
                     if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                        jsonResult.setFailBusinessError("\u83b7\u53d6\u670d\u52a1\u7aef\u4efb\u52a1\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                        jsonResult.setFailBusinessError("获取服务端任务异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                     } else {
                         jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                     }
@@ -507,19 +507,19 @@ implements MkTaskService {
                 }
                 boolean isUploadAlow = Boolean.parseBoolean(isUpoadResult.getData());
                 if (!isUploadAlow) {
-                    jsonResult.setFailBusinessError("\u8be5\u8ba1\u5212\u5df2\u7ecf\u7ed3\u675f\uff0c\u8bf7\u6559\u7814\u5458\u5728\u5e73\u53f0\u70b9\u51fb\u5141\u8bb8\u4e0a\u4f20\u3002");
+                    jsonResult.setFailBusinessError("该计划已经结束，请教研员在平台点击允许上传。");
                     return jsonResult;
                 }
             }
             if (mkTaskDetail.taskState.equals("4") || mkTaskDetail.taskState.equals("5")) {
-                jsonResult.setFailBusinessError("\u4efb\u52a1\u5df2\u7ecf\u5728\u8bc4\u6d4b\u4e2d\u6216\u5df2\u7ecf\u5b8c\u6210\uff01");
+                jsonResult.setFailBusinessError("任务已经在评测中或已经完成！");
                 return jsonResult;
             }
             jsonResult.setSuccess(mkTaskDetail);
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:getSerTaskDetailForUpload Error,massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u8be6\u60c5\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("获取任务详情失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -556,7 +556,7 @@ implements MkTaskService {
                 LOGGER.error("MkSerTaskServiceImpl:getTaskPaper Error,code={},massage={}", (Object)paperListResultCode, (Object)paperListResult.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(paperListResult.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonPaperListResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u8bd5\u5377\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonPaperListResult.setFailBusinessError("获取任务试卷失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 } else {
                     jsonPaperListResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -583,14 +583,14 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:getTaskPaper Error,massage={}", (Object)e.getMessage(), (Object)e);
-            jsonPaperListResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u8bd5\u5377\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonPaperListResult.setFailBusinessError("获取任务试卷失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
         }
         return jsonPaperListResult;
     }
 
     @Override
     public JsonResult<Map<String, String>> dealTaskPapers(List<MkPaperInfo> mkPapers, String taskId) {
-        LOGGER.info("\u5f00\u59cb\u4e0b\u8f7d\u5904\u7406\u8bd5\u5377\u5305\uff0c\u8bd5\u5377\u6570\u91cf\uff1a{} ,taskID\uff1a{}", (Object)mkPapers.size(), (Object)taskId);
+        LOGGER.info("开始下载处理试卷包，试卷数量：{} ,taskID：{}", (Object)mkPapers.size(), (Object)taskId);
         JsonResult<Map<String, String>> jsonResult = new JsonResult<Map<String, String>>();
         ArrayList<ExamInfoPaper> listInsertExamPaper = new ArrayList<ExamInfoPaper>();
         ArrayList<ExamInfoPaper> listUpdateExamPaper = new ArrayList<ExamInfoPaper>();
@@ -602,22 +602,22 @@ implements MkTaskService {
             }
             boolean insertResult = this.insertOrUpDateLocalPaper(listInsertExamPaper, listUpdateExamPaper);
             if (!insertResult) {
-                LOGGER.error("MkSerTaskServiceImpl:dealTaskPapers Error,massage=\u65b0\u589e\u672c\u5730\u8bd5\u5377\u5931\u8d25\uff01");
-                jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkSerTaskServiceImpl:dealTaskPapers Error,massage=新增本地试卷失败！");
+                jsonResult.setFailBusinessError("任务下载失败，请尝试重新下载；若仍无法解决，请联系服务人员处理。");
                 return jsonResult;
             }
             jsonResult.setSuccess(firstPaperInfoMap);
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:dealTaskPapers Error,massage={}", (Object)e.getMessage());
-            jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("任务下载失败，请尝试重新下载；若仍无法解决，请联系服务人员处理。");
         }
         return jsonResult;
     }
 
     @Override
     public JsonResult<Boolean> dealFlowPackage(String paperTemplateCode, String firstPaperId, String firstPersonalPaperType, String taskId, String paperMode2) {
-        LOGGER.info("\u5f00\u59cb\u4e0b\u8f7d\u5904\u7406\u8003\u8bd5\u8d44\u6e90\u5305\uff0ctaskID\uff1a{}", (Object)taskId);
+        LOGGER.info("开始下载处理考试资源包，taskID：{}", (Object)taskId);
         JsonResult<Boolean> jsonResult = new JsonResult<Boolean>();
         try {
             JsonResult<String> templateResult;
@@ -643,11 +643,11 @@ implements MkTaskService {
                     if (resultObj != null && "QM-1000".equals(resultObj.get("ErrorCode"))) {
                         jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                     } else {
-                        jsonResult.setFailBusinessError("\u83b7\u53d6\u8bd5\u5377\u6a21\u7248\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                        jsonResult.setFailBusinessError("获取试卷模版失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                     }
                 }
                 catch (Exception ignore) {
-                    jsonResult.setFailBusinessError("\u83b7\u53d6\u8bd5\u5377\u6a21\u7248\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("获取试卷模版失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 }
                 return jsonResult;
             }
@@ -684,11 +684,11 @@ implements MkTaskService {
                 needUpdate = true;
             }
             if (!needUpdate) {
-                LOGGER.info("\u6a21\u7248\u5305{}\uff0c\u672c\u5730\u5df2\u7ecf\u5b58\u5728\uff0c\u542f\u7528\u672c\u5730\u7f13\u5b58flow\u3002", (Object)paperTemplateCode);
+                LOGGER.info("模版包{}，本地已经存在，启用本地缓存flow。", (Object)paperTemplateCode);
                 boolean result = this.handleTemplate(templateId, taskId, localTemplateInfo.getSalt(), serialNumMap, paperMode2);
                 if (!result) {
-                    LOGGER.error("MkSerTaskServiceImpl:dealFlowPackage Error,massage=\u5904\u7406\u8003\u8bd5\u8d44\u6e90\u5305\u5931\u8d25\uff01");
-                    jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    LOGGER.error("MkSerTaskServiceImpl:dealFlowPackage Error,massage=处理考试资源包失败！");
+                    jsonResult.setFailBusinessError("任务下载失败，请尝试重新下载；若仍无法解决，请联系服务人员处理。");
                     return jsonResult;
                 }
                 this.downloadAssessmentTestCss(aiResTemplateInfo, taskId);
@@ -714,7 +714,7 @@ implements MkTaskService {
                 upkUrl = flowGCH.getString("upkPath");
             }
             upkUrl = String.format("%s%s%s", baseUrl, upkUrl, baseSign);
-            LOGGER.info("\u83b7\u53d6\u6a21\u7248schema\u6587\u4ef6\uff0ctemplateCode\uff1a{}, schemaName: {}", (Object)paperTemplateCode, (Object)schemaName);
+            LOGGER.info("获取模版schema文件，templateCode：{}, schemaName: {}", (Object)paperTemplateCode, (Object)schemaName);
             HashMap<String, String> paperConvertParam = Maps.newHashMap();
             paperConvertParam.put("templateCode", paperTemplateCode);
             paperConvertParam.put("paperId", firstPaperId);
@@ -728,11 +728,11 @@ implements MkTaskService {
                     if (resultObj != null && "QM-1000".equals(resultObj.get("ErrorCode"))) {
                         jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                     } else {
-                        jsonResult.setFailBusinessError("\u83b7\u53d6\u8bd5\u5377\u6a21\u7248\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                        jsonResult.setFailBusinessError("获取试卷模版失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                     }
                 }
                 catch (Exception ignore) {
-                    jsonResult.setFailBusinessError("\u83b7\u53d6\u8bd5\u5377\u6a21\u7248\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("获取试卷模版失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 }
                 return jsonResult;
             }
@@ -742,20 +742,20 @@ implements MkTaskService {
             String tempUpkPath = saveTempPath + "support" + File.separator + upkName;
             long materialsStart = System.currentTimeMillis();
             HttpUtil.httpGet(materialsUrl, tempMaterialsPath);
-            LOGGER.info("[\u8017\u65f6\u7edf\u8ba1] dealFlowPackage \u4e0b\u8f7dmaterials(PaperStructure.zip) \u8017\u65f6={}ms", (Object)(System.currentTimeMillis() - materialsStart));
+            LOGGER.info("[耗时统计] dealFlowPackage 下载materials(PaperStructure.zip) 耗时={}ms", (Object)(System.currentTimeMillis() - materialsStart));
             long materialsDeCompressStart = System.currentTimeMillis();
             if (!Zip4jUtils.deCompress(tempMaterialsPath, saveTempPath, "")) {
-                LOGGER.error("MkSerTaskServiceImpl:dealFlowPackage Error, massage={}", (Object)"materials\u4e0d\u5b8c\u6574\u6216\u89e3\u538b\u5931\u8d25\uff01");
-                jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkSerTaskServiceImpl:dealFlowPackage Error, massage={}", (Object)"materials不完整或解压失败！");
+                jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
                 com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(saveTempPath);
                 return jsonResult;
             }
-            LOGGER.info("[\u8017\u65f6\u7edf\u8ba1] dealFlowPackage \u89e3\u538bmaterials \u8017\u65f6={}ms", (Object)(System.currentTimeMillis() - materialsDeCompressStart));
+            LOGGER.info("[耗时统计] dealFlowPackage 解压materials 耗时={}ms", (Object)(System.currentTimeMillis() - materialsDeCompressStart));
             com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(tempMaterialsPath);
             String schemaContent = paperConvertResult.getData();
             if (StringUtils.isNullOrEmpty(schemaContent).booleanValue()) {
-                LOGGER.error("MkSerTaskServiceImpl:dealFlowPackage paperConvert Error, massage={}", (Object)"\u8f6c\u6362\u540e\u7684paperSchema\u6587\u4ef6\u662f\u7a7a\u7684\uff01");
-                jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkSerTaskServiceImpl:dealFlowPackage paperConvert Error, massage={}", (Object)"转换后的paperSchema文件是空的！");
+                jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
                 com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(saveTempPath);
                 return jsonResult;
             }
@@ -763,7 +763,7 @@ implements MkTaskService {
             com.iflytek.utp.commons.util.FileUtils.writeStringToFile(new File(tempSchemaPath), schemaContent, StandardCharsets.UTF_8);
             long upkStart = System.currentTimeMillis();
             HttpUtil.httpGet(upkUrl, tempUpkPath);
-            LOGGER.info("[\u8017\u65f6\u7edf\u8ba1] dealFlowPackage \u4e0b\u8f7dupk \u8017\u65f6={}ms", (Object)(System.currentTimeMillis() - upkStart));
+            LOGGER.info("[耗时统计] dealFlowPackage 下载upk 耗时={}ms", (Object)(System.currentTimeMillis() - upkStart));
             if (com.iflytek.utp.commons.util.FileUtils.exist(templateSavePath)) {
                 com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(templateSavePath);
             }
@@ -773,12 +773,12 @@ implements MkTaskService {
             String curPaperPwd = KernelUtil.encryptSecretKey(templateId, randomSalt);
             long flowCompressStart = System.currentTimeMillis();
             if (!KernelUtil.compress(saveTempPath + "*", flowZipPath, curPaperPwd, "7z").booleanValue()) {
-                LOGGER.error("MkSerTaskServiceImpl:dealFlowPackage compress_PaperFlow Error, massage={}", (Object)"\u538b\u7f29paperFlow.zip\u5931\u8d25\uff01");
-                jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkSerTaskServiceImpl:dealFlowPackage compress_PaperFlow Error, massage={}", (Object)"压缩paperFlow.zip失败！");
+                jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
                 com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(saveTempPath);
                 return jsonResult;
             }
-            LOGGER.info("[\u8017\u65f6\u7edf\u8ba1] dealFlowPackage \u538b\u7f29paperflow.zip \u8017\u65f6={}ms", (Object)(System.currentTimeMillis() - flowCompressStart));
+            LOGGER.info("[耗时统计] dealFlowPackage 压缩paperflow.zip 耗时={}ms", (Object)(System.currentTimeMillis() - flowCompressStart));
             File templateFile = new File(flowZipPath);
             Date templateModifiedDate = new Date(templateFile.lastModified());
             String templateModifiedStr = DateUtils.getStringDate(templateModifiedDate, "yyy-MM-dd HH:mm:ss");
@@ -803,17 +803,17 @@ implements MkTaskService {
             this.examInfoDao.insertLocalPaper(examInfoPaper, isInsert);
             boolean result = this.handleTemplate(templateId, taskId, randomSalt, serialNumMap, paperMode2);
             if (!result) {
-                LOGGER.error("MkSerTaskServiceImpl:dealFlowPackage handleTemplate Error,massage=\u5904\u7406\u8003\u8bd5\u8d44\u6e90\u5305\u5931\u8d25\uff01");
-                jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkSerTaskServiceImpl:dealFlowPackage handleTemplate Error,massage=处理考试资源包失败！");
+                jsonResult.setFailBusinessError("任务下载失败，请尝试重新下载；若仍无法解决，请联系服务人员处理。");
                 return jsonResult;
             }
             this.downloadAssessmentTestCss(aiResTemplateInfo, taskId);
             jsonResult.setSuccess(true);
-            LOGGER.info("\u4e0b\u8f7d\u8003\u8bd5\u8d44\u6e90\u5305\u5b8c\u6bd5\u3002");
+            LOGGER.info("下载考试资源包完毕。");
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:dealFlowPackage Error,massage={}", (Object)e.getMessage());
-            jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("任务下载失败，请尝试重新下载；若仍无法解决，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -831,7 +831,7 @@ implements MkTaskService {
                 LOGGER.error("MkSerTaskServiceImpl:setTaskStateExaminee Error,code={},massage={}", (Object)resultCode, (Object)result.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(result.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("任务下载失败，请尝试重新下载；若仍无法解决，请联系服务人员处理。");
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -841,7 +841,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:setTaskStateExaminee Error,massage={}", (Object)e.getMessage());
-            jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002\u3002");
+            jsonResult.setFailBusinessError("任务下载失败，请尝试重新下载；若仍无法解决，请联系服务人员处理。。");
         }
         return jsonResult;
     }
@@ -859,7 +859,7 @@ implements MkTaskService {
                 LOGGER.error("MkSerTaskServiceImpl:getTaskStudentList Error,code={},massage={}", (Object)resultCode, (Object)result.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(result.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("任务下载失败，请尝试重新下载；若仍无法解决，请联系服务人员处理。");
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -875,7 +875,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:getTaskStudentList Error,massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("任务下载失败，请尝试重新下载；若仍无法解决，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -893,7 +893,7 @@ implements MkTaskService {
                 LOGGER.error("MkSerTaskServiceImpl:deleteTaskExamineesByTaskId Error,code={},massage={}", (Object)resultCode, (Object)result.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(result.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u5220\u9664\u4e0b\u8f7d\u8bb0\u5f55\u5931\u8d25\u3002");
+                    jsonResult.setFailBusinessError("删除下载记录失败。");
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -903,7 +903,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:deleteTaskExamineesByTaskId Error,massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u5220\u9664\u4e0b\u8f7d\u8bb0\u5f55\u5f02\u5e38\u3002");
+            jsonResult.setFailSystemError("删除下载记录异常。");
         }
         return jsonResult;
     }
@@ -927,7 +927,7 @@ implements MkTaskService {
                 LOGGER.error("MkSerTaskServiceImpl:setTaskStateById Error,code={},massage={}", (Object)resultCode, (Object)result.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(result.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u66f4\u65b0" + (MkConfig.periodType.equals("1") ? "\u6d4b\u8bd5" : "\u8003\u8bd5") + "\u72b6\u6001\u5931\u8d25\u3002");
+                    jsonResult.setFailBusinessError("更新" + (MkConfig.periodType.equals("1") ? "测试" : "考试") + "状态失败。");
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -941,7 +941,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:setTaskStateById Error,massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u66f4\u65b0" + (MkConfig.periodType.equals("1") ? "\u6d4b\u8bd5" : "\u8003\u8bd5") + "\u72b6\u6001\u5f02\u5e38\u3002");
+            jsonResult.setFailSystemError("更新" + (MkConfig.periodType.equals("1") ? "测试" : "考试") + "状态异常。");
         }
         return jsonResult;
     }
@@ -950,18 +950,18 @@ implements MkTaskService {
     public JsonResult<Boolean> setMonitorExamInfo(MkTaskDetail task, String ownerId) {
         JsonResult<Boolean> jsonResult = new JsonResult<Boolean>();
         try {
-            LOGGER.info("\u5f00\u59cb\u63d2\u5165examInfo.db3");
+            LOGGER.info("开始插入examInfo.db3");
             boolean examInfoResult = this.setExamInfo(task, ownerId);
             if (!examInfoResult) {
-                LOGGER.error("MkSerTaskServiceImpl:setMonitorExamInfo Error, massage={}", (Object)"examInfo.db3\u751f\u6210\u5931\u8d25");
-                jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkSerTaskServiceImpl:setMonitorExamInfo Error, massage={}", (Object)"examInfo.db3生成失败");
+                jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
                 return jsonResult;
             }
             jsonResult.setSuccess(true);
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:buildManagerTask Error, massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
             return jsonResult;
         }
         return jsonResult;
@@ -969,7 +969,7 @@ implements MkTaskService {
 
     @Override
     public JsonResult<Boolean> setMonitorTask(List<MkStudentInfo> studentList, MkTaskDetail task) {
-        LOGGER.info("\u5f00\u59cb\u5904\u7406\u6a21\u7248\u5305\u89e3\u6790\u3001taskDb3\u751f\u6210\u3002taskId={} ", (Object)task.taskId);
+        LOGGER.info("开始处理模版包解析、taskDb3生成。taskId={} ", (Object)task.taskId);
         JsonResult<Boolean> jsonResult = new JsonResult<Boolean>();
         String sourceMkTaskDir = Constants.ResourceContants.RESOURCE_KDXF + File.separator + task.taskId;
         try {
@@ -985,21 +985,21 @@ implements MkTaskService {
             if (clienttypeFile.exists() && (clientTypeAttribute = ((DefaultElement)(confNode = (document = (reader = new SAXReader()).read(clienttypeFile)).selectNodes("paper")).get(0)).attribute("clientType")) != null && !(clientType = clientTypeAttribute.getValue()).isEmpty()) {
                 clientTypeStr = String.format("%s.exe", clientType);
             }
-            LOGGER.info("\u5f00\u59cb\u63d2\u5165task.db3");
+            LOGGER.info("开始插入task.db3");
             boolean taskdbResult = this.setMoKaoTask(task, studentList, taskDbPath, clientTypeStr);
             if (!taskdbResult) {
-                LOGGER.error("MkSerTaskServiceImpl:setMonitorTask Error, massage={}", (Object)"task.db3\u751f\u6210\u5931\u8d25");
-                jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkSerTaskServiceImpl:setMonitorTask Error, massage={}", (Object)"task.db3生成失败");
+                jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
                 com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(sourceMkTaskDir);
                 return jsonResult;
             }
-            LOGGER.info("setMonitorTask\u5904\u7406\u6210\u529f");
+            LOGGER.info("setMonitorTask处理成功");
             jsonResult.setSuccess(true);
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:setMonitorTask Error, massage={}", (Object)e.getMessage(), (Object)e);
             com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(sourceMkTaskDir);
-            jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
             return jsonResult;
         }
         return jsonResult;
@@ -1030,20 +1030,20 @@ implements MkTaskService {
                 paperGroup.setEndTime(mkGroup.getPaperEndTime());
                 paperGroup.setActiveBeginTime(mkGroup.getPaperStartTime());
                 paperGroup.setBatchList("1");
-                paperGroup.setName(String.format("\u8bd5\u5377\u7ec4%d", i + 1));
-                LOGGER.info("\u5f00\u59cb\u63d2\u5165Resource->PaperGroup");
+                paperGroup.setName(String.format("试卷组%d", i + 1));
+                LOGGER.info("开始插入Resource->PaperGroup");
                 boolean setPaperGroupResult = this.paperDao.insertPaperGroup(paperGroup, taskId);
                 if (!setPaperGroupResult) {
-                    LOGGER.error("MkSerTaskServiceImpl:setResourcePaper Error, massage={}", (Object)"resource.db3=>PaperGroup\u8868\u63d2\u5165\u5931\u8d25");
-                    throw new BusinessError("PaperGroup\u8868\u63d2\u5165\u5931\u8d25");
+                    LOGGER.error("MkSerTaskServiceImpl:setResourcePaper Error, massage={}", (Object)"resource.db3=>PaperGroup表插入失败");
+                    throw new BusinessError("PaperGroup表插入失败");
                 }
                 ArrayList<PaperList> paperLists = new ArrayList<PaperList>();
                 for (int j = 0; j < mkGroup.getPaperList().size(); ++j) {
                     MkPaperInfo info = objectMapper.convertValue((Object)mkGroup.getPaperList().get(j), MkPaperInfo.class);
                     String srcPaperPath = paperResFolder + File.separator + info.getPaperId() + File.separator + "paperitem.zip";
                     if (!com.iflytek.utp.commons.util.FileUtils.exist(srcPaperPath)) {
-                        LOGGER.error("MkSerTaskServiceImpl:setResourcePaper Error, massage={}", (Object)("\u6307\u5b9a\u8bd5\u5377\u4e0d\u5b58\u5728" + info.getPaperCode()));
-                        throw new BusinessError("\u6307\u5b9a\u8bd5\u5377\u4e0d\u5b58\u5728");
+                        LOGGER.error("MkSerTaskServiceImpl:setResourcePaper Error, massage={}", (Object)("指定试卷不存在" + info.getPaperCode()));
+                        throw new BusinessError("指定试卷不存在");
                     }
                     PaperList paper = new PaperList();
                     paper.setCode(System.currentTimeMillis() / 1000L + String.valueOf(i) + j);
@@ -1056,8 +1056,8 @@ implements MkTaskService {
                 }
                 boolean insertResult = this.setResourcePaperList(paperLists, taskId);
                 if (insertResult) continue;
-                LOGGER.error("MkSerTaskServiceImpl:setResourcePaper Error, massage={}", (Object)"resource.db3\u751f\u6210\u5931\u8d25");
-                throw new BusinessError("resource.db3\u751f\u6210\u5931\u8d25");
+                LOGGER.error("MkSerTaskServiceImpl:setResourcePaper Error, massage={}", (Object)"resource.db3生成失败");
+                throw new BusinessError("resource.db3生成失败");
             }
             HashMap<String, String> configMap = new HashMap<String, String>();
             if (Constants.MkUsageType.PASSCODE.equals(usageType)) {
@@ -1072,7 +1072,7 @@ implements MkTaskService {
         catch (Exception ex) {
             LOGGER.error("MkSerTaskServiceImpl:setResourcePaper Error, massage={}", (Object)ex.getMessage(), (Object)ex);
             com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(sourceMkTaskDir);
-            jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
         }
         finally {
             com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(paperTempFolder);
@@ -1082,7 +1082,7 @@ implements MkTaskService {
 
     @Override
     public JsonResult<Boolean> getResourcePaper(MkPaperInfo paperInfo, String paperPassword, String taskId, ResourceInfo commResInfo, Boolean commFlag) {
-        LOGGER.info("\u5f00\u59cb\u8bbe\u7f6e\u8d44\u6e90\u4fe1\u606f\uff1acode:{}", (Object)paperInfo.paperCode);
+        LOGGER.info("开始设置资源信息：code:{}", (Object)paperInfo.paperCode);
         JsonResult<Boolean> jsonResult = new JsonResult<Boolean>();
         String sourceMkTaskDir = Constants.ResourceContants.RESOURCE_KDXF + File.separator + taskId;
         String paperTempFolder = Constants.ResourceContants.RESOURCE_TASKTEMP + File.separator + "mkTaskPaperTemp";
@@ -1094,22 +1094,22 @@ implements MkTaskService {
             String srcPaperPath = paperResFolder + File.separator + mkPaperInfo.paperCode + ".zip";
             ArrayList<PaperList> paperLists = new ArrayList<PaperList>();
             if (!com.iflytek.utp.commons.util.FileUtils.exist(srcPaperPath)) {
-                LOGGER.error("MkSerTaskServiceImpl:getResourcePaper Error, massage={}", (Object)("\u6307\u5b9a\u8bd5\u5377\u4e0d\u5b58\u5728" + mkPaperInfo.paperCode));
-                jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkSerTaskServiceImpl:getResourcePaper Error, massage={}", (Object)("指定试卷不存在" + mkPaperInfo.paperCode));
+                jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
                 com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(sourceMkTaskDir);
                 return jsonResult;
             }
-            LOGGER.info("\u5f00\u59cb\u8fdb\u884c\u8bd5\u5377\u89e3\u538b\uff1acode:{}", (Object)paperInfo.paperCode);
+            LOGGER.info("开始进行试卷解压：code:{}", (Object)paperInfo.paperCode);
             if (!KernelUtil.decryptBlob(srcPaperPath, paperTempFolder, paperPassword, "", false, false)) {
-                LOGGER.error("MkSerTaskServiceImpl:buildManagerTask Error, massage={}", (Object)"\u8bd5\u5377\u5305\u4e0d\u5b8c\u6574\u6216\u89e3\u538b\u5931\u8d25");
-                jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkSerTaskServiceImpl:buildManagerTask Error, massage={}", (Object)"试卷包不完整或解压失败");
+                jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
                 com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(sourceMkTaskDir);
                 return jsonResult;
             }
             PaperList paper = new PaperList();
             Map<String, String> cfg = this.parsePaperConfig(paperTempFolder);
             Map<String, String> resIds = this.parsePaperConfigResIds(paperTempFolder);
-            LOGGER.info("\u5f00\u59cb\u8fdb\u884c\u7ec4\u5efapaperGroup\uff1acode:{}", (Object)paperInfo.paperCode);
+            LOGGER.info("开始进行组建paperGroup：code:{}", (Object)paperInfo.paperCode);
             if (cfg.containsKey("papercode")) {
                 paper.setCode(cfg.get("papercode"));
             } else {
@@ -1148,8 +1148,8 @@ implements MkTaskService {
             com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(paperTempFolder);
             boolean insertResult = this.setResourcePaperList(paperLists, taskId);
             if (!insertResult) {
-                LOGGER.error("MkSerTaskServiceImpl:setMonitorResource Error, massage={}", (Object)"resource.db3\u751f\u6210\u5931\u8d25");
-                jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkSerTaskServiceImpl:setMonitorResource Error, massage={}", (Object)"resource.db3生成失败");
+                jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
                 com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(sourceMkTaskDir);
                 return jsonResult;
             }
@@ -1158,7 +1158,7 @@ implements MkTaskService {
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:getResourcePaper Error, massage={}", (Object)e.getMessage(), (Object)e);
             com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(sourceMkTaskDir);
-            jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
             return jsonResult;
         }
         return jsonResult;
@@ -1175,17 +1175,17 @@ implements MkTaskService {
             tempResourceInfo.setResourceId(tempResRandomId);
             PaperGroup paperGroup = new PaperGroup();
             paperGroup.setCode("025bae47-2ef6-4b90-9d2f-6c0753cc56b5");
-            paperGroup.setName("\u6a21\u8003\u8bd5\u5377\u7ec4");
+            paperGroup.setName("模考试卷组");
             paperGroup.setPassword("k4aM8AGK4oJd3yEUz7FZDDQ05dTVw21y+6a1kfrvG6+pe1YvEikezmwBNapv4plX");
             paperGroup.setBeginTime(DateUtils.getStringDate(DateTime.now().toDate(), "yyyy-MM-dd HH:mm:ss"));
             paperGroup.setEndTime(DateUtils.getStringDate(DateTime.now().toDate(), "yyyy-MM-dd HH:mm:ss"));
             paperGroup.setActiveBeginTime(DateUtils.getStringDate(DateTime.now().toDate(), "yyyy-MM-dd HH:mm:ss"));
             paperGroup.setBatchList("1");
-            LOGGER.info("\u5f00\u59cb\u63d2\u5165Resource->PaperGroup");
+            LOGGER.info("开始插入Resource->PaperGroup");
             boolean setPaperGroupResult = this.paperDao.insertPaperGroup(paperGroup, taskId);
             if (!setPaperGroupResult) {
-                LOGGER.error("MkSerTaskServiceImpl:setMonitorResource Error, massage={}", (Object)"resource.db3=>PaperGroup\u8868\u63d2\u5165\u5931\u8d25");
-                jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkSerTaskServiceImpl:setMonitorResource Error, massage={}", (Object)"resource.db3=>PaperGroup表插入失败");
+                jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
                 com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(sourceMkTaskDir);
                 return jsonResult;
             }
@@ -1194,7 +1194,7 @@ implements MkTaskService {
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:setMonitorResource Error, massage={}", (Object)e.getMessage(), (Object)e);
             com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(sourceMkTaskDir);
-            jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
             return jsonResult;
         }
         return jsonResult;
@@ -1246,7 +1246,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:getLocalTaskStudents  Error, massage={}", (Object)e.getMessage(), (Object)e);
-            result.setFailSystemError("\u83b7\u53d6\u672c\u5730\u8003\u751f\u5217\u8868\u5931\u8d25");
+            result.setFailSystemError("获取本地考生列表失败");
         }
         return result;
     }
@@ -1270,7 +1270,7 @@ implements MkTaskService {
                 String stuOefPath = Paths.get(Constants.ResourceContants.RESOURCE_KDXF, taskId, "Examinees", examineeInfo.getBatchNum().toString(), examineeInfo.getExamineeId() + ".oef").toString();
                 File oefFile = new File(stuOefPath);
                 if (oefFile.exists()) continue;
-                defectStuOefStr = String.format("%s\u3001%s", defectStuOefStr, examineeInfo.getExamineeName());
+                defectStuOefStr = String.format("%s、%s", defectStuOefStr, examineeInfo.getExamineeName());
                 ++defectCount;
             }
             if (defectCount > 0) {
@@ -1287,9 +1287,9 @@ implements MkTaskService {
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:getLocalExamInfo  Error, massage={}", (Object)e.getMessage(), (Object)e);
             if (MkConfig.periodType.equals("1")) {
-                result.setFailSystemError("\u83b7\u53d6\u5b66\u751f\u6d4b\u8bd5\u60c5\u51b5\u5931\u8d25");
+                result.setFailSystemError("获取学生测试情况失败");
             }
-            result.setFailSystemError("\u83b7\u53d6\u8003\u751f\u8003\u8bd5\u60c5\u51b5\u5931\u8d25");
+            result.setFailSystemError("获取考生考试情况失败");
         }
         return result;
     }
@@ -1305,7 +1305,7 @@ implements MkTaskService {
             }
         }
         catch (Exception e) {
-            throw new BusinessError("\u8bd5\u5377\u914d\u7f6econfig.xml\u6587\u4ef6\u4e0d\u5408\u6cd5");
+            throw new BusinessError("试卷配置config.xml文件不合法");
         }
         return cfg;
     }
@@ -1320,14 +1320,14 @@ implements MkTaskService {
                 List<Node> confNode = document.selectNodes("config/resource/*");
                 for (Node node : confNode) {
                     if (resIdDic.containsValue(node.getStringValue())) {
-                        throw new BusinessError("\u8bd5\u5377\u914d\u7f6econfig.xml\u6587\u4ef6resIndex\u542b\u6709\u91cd\u590d\u9879");
+                        throw new BusinessError("试卷配置config.xml文件resIndex含有重复项");
                     }
                     resIdDic.put(((DefaultElement)node).attribute("id").getValue(), node.getStringValue());
                 }
             }
         }
         catch (Exception e) {
-            throw new BusinessError("\u8bd5\u5377\u914d\u7f6econfig.xml\u6587\u4ef6\u4e0d\u5408\u6cd5");
+            throw new BusinessError("试卷配置config.xml文件不合法");
         }
         return resIdDic;
     }
@@ -1348,7 +1348,7 @@ implements MkTaskService {
             }
         }
         catch (Exception e) {
-            throw new BusinessError("\u8bd5\u5377\u914d\u7f6econfig.xml\u6587\u4ef6\u4e0d\u5408\u6cd5");
+            throw new BusinessError("试卷配置config.xml文件不合法");
         }
         return resourceInfos;
     }
@@ -1356,7 +1356,7 @@ implements MkTaskService {
     private Boolean setMoKaoTask(MkTaskDetail task, List<MkStudentInfo> studentList, String dbFilePath, String clientTypeStr) {
         HashMap<String, String> configMap = new HashMap<String, String>();
         configMap.put("PlanID", "1001");
-        configMap.put("PlanName", "\u6a21\u8003\u8003\u8bd5\u4efb\u52a1");
+        configMap.put("PlanName", "模考考试任务");
         configMap.put("TaskID", task.taskId);
         configMap.put("TaskName", task.taskName);
         configMap.put("VenueCode", task.paperTemplateCode);
@@ -1378,14 +1378,14 @@ implements MkTaskService {
         }
         boolean setConfigResult = this.configDao.setConfiguration(configMap, dbFilePath, this.taskPassword);
         if (!setConfigResult) {
-            LOGGER.error("MkSerTaskServiceImpl:setMoKaoTask Error, massage={}", (Object)"task.db3=>Configuration\u8868\u63d2\u5165\u5931\u8d25");
+            LOGGER.error("MkSerTaskServiceImpl:setMoKaoTask Error, massage={}", (Object)"task.db3=>Configuration表插入失败");
             return false;
         }
         ExamBatch examBatch = new ExamBatch();
         examBatch.setBatchCode("00001");
         examBatch.setBatchNum(1);
         examBatch.setBatchPeriod(1);
-        examBatch.setBatchName("\u6a21\u8003\u6d4b\u8bd5\u573a\u6b21");
+        examBatch.setBatchName("模考测试场次");
         examBatch.setBatchState(0);
         examBatch.setBatchType(0);
         examBatch.setAllowLoginTime(DateUtils.getStringDate(DateTime.now().toDate(), "yyyy-MM-dd HH:mm:ss"));
@@ -1396,7 +1396,7 @@ implements MkTaskService {
         examBatch.setCreateTime(DateUtils.getStringDate(DateTime.now().toDate(), "yyyy-MM-dd HH:mm:ss"));
         boolean examBathResult = this.examBatchDao.insertExamBatch(examBatch, task.taskId);
         if (!examBathResult) {
-            LOGGER.error("MkSerTaskServiceImpl:setMoKaoTask Error, massage={}", (Object)"task.db3=>examBath\u8868\u63d2\u5165\u5931\u8d25");
+            LOGGER.error("MkSerTaskServiceImpl:setMoKaoTask Error, massage={}", (Object)"task.db3=>examBath表插入失败");
             return false;
         }
         ArrayList<Examinee> examinees = new ArrayList<Examinee>();
@@ -1416,7 +1416,7 @@ implements MkTaskService {
         }
         boolean insertExamineeResult = this.examineeDao.insertExaminee(examinees, task.taskId);
         if (!insertExamineeResult) {
-            LOGGER.error("MkSerTaskServiceImpl:setMoKaoTask Error, massage={}", (Object)"task.db3=>examinee\u8868\u63d2\u5165\u5931\u8d25");
+            LOGGER.error("MkSerTaskServiceImpl:setMoKaoTask Error, massage={}", (Object)"task.db3=>examinee表插入失败");
             return false;
         }
         return true;
@@ -1425,7 +1425,7 @@ implements MkTaskService {
     private Boolean setResourcePaperList(List<PaperList> paperList, String taskId) {
         boolean setPaperListResult = this.paperDao.insertPapers(paperList, taskId);
         if (!setPaperListResult) {
-            LOGGER.error("MkSerTaskServiceImpl:setMoKaoResource Error, massage={}", (Object)"resource.db3=>PaperList\u8868\u63d2\u5165\u5931\u8d25");
+            LOGGER.error("MkSerTaskServiceImpl:setMoKaoResource Error, massage={}", (Object)"resource.db3=>PaperList表插入失败");
             return false;
         }
         return true;
@@ -1435,7 +1435,7 @@ implements MkTaskService {
         try {
             ExamInfoTask examInfoTask = new ExamInfoTask();
             examInfoTask.setPlanId("1001");
-            examInfoTask.setPlanName("\u6a21\u8003\u8003\u8bd5\u4efb\u52a1");
+            examInfoTask.setPlanName("模考考试任务");
             examInfoTask.setTaskName(task.taskName);
             examInfoTask.setPassword("");
             examInfoTask.setTaskId(task.taskId);
@@ -1464,7 +1464,7 @@ implements MkTaskService {
             }
         }
         catch (Exception e) {
-            throw new BusinessError("\u63d2\u5165\u672c\u5730\u4efb\u52a1\u5931\u8d25");
+            throw new BusinessError("插入本地任务失败");
         }
         return true;
     }
@@ -1496,8 +1496,8 @@ implements MkTaskService {
             }
             String uploadPath = this.getTaskUploadPath(taskId);
             if ("".equals(uploadPath)) {
-                LOGGER.error("MkTaskServiceImpl:getUploadInfo \u83b7\u53d6\u4e0a\u4f20\u8def\u5f84\u5931\u8d25\uff01");
-                jsonResult.setFailBusinessError("\u4e0a\u4f20\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0a\u4f20\uff0c\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkTaskServiceImpl:getUploadInfo 获取上传路径失败！");
+                jsonResult.setFailBusinessError("上传失败，请尝试重新上传，若仍无法解决，请联系服务人员处理。");
                 return jsonResult;
             }
             map.put("fileList", files);
@@ -1507,7 +1507,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkTaskServiceImpl:getUploadSrcFiles Error,Massage:{}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailBusinessError("\u4e0a\u4f20\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0a\u4f20\uff0c\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("上传失败，请尝试重新上传，若仍无法解决，请联系服务人员处理。");
             return jsonResult;
         }
         return jsonResult;
@@ -1526,14 +1526,14 @@ implements MkTaskService {
             if (exceptionOefExaminees.size() > 0) {
                 jsonResult.setCode(JsonResponseStatus.OefException.getCode());
                 jsonResult.setData(exceptionOefExaminees);
-                jsonResult.setMessage("\u7b54\u5377\u5305\u5f02\u5e38");
+                jsonResult.setMessage("答卷包异常");
                 return jsonResult;
             }
             jsonResult.setSuccess();
         }
         catch (Exception e) {
             LOGGER.error("MkTaskServiceImpl:checkLocalFile Error,Massage:{}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u4e0a\u4f20\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0a\u4f20\uff0c\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailSystemError("上传失败，请尝试重新上传，若仍无法解决，请联系服务人员处理。");
             return jsonResult;
         }
         return jsonResult;
@@ -1544,20 +1544,20 @@ implements MkTaskService {
         File stuOefFile = new File(oefPath);
         if (com.iflytek.utp.commons.util.FileUtils.exist(oefPath)) {
             if (stuOefFile.length() == 0L) {
-                LOGGER.error("MkTaskServiceImpl:checkLocalFile Error,Massage:\u7b54\u5377\u5305\u5927\u5c0f\u4e3a\u7a7a:{}\uff01", (Object)examineeId);
+                LOGGER.error("MkTaskServiceImpl:checkLocalFile Error,Massage:答卷包大小为空:{}！", (Object)examineeId);
                 exceptionState = true;
             } else if (stuOefFile.length() >= 0x1400000L) {
-                LOGGER.error("MkTaskServiceImpl:checkLocalFile Error,Massage:\u7b54\u5377\u5305\u5927\u5c0f\u8d85\u51fa\u9650\u5236:{}\uff01", (Object)examineeId);
+                LOGGER.error("MkTaskServiceImpl:checkLocalFile Error,Massage:答卷包大小超出限制:{}！", (Object)examineeId);
                 exceptionState = true;
             } else {
                 String crc32 = MD5Helper.getMD5(stuOefFile);
                 if (!crc32.equalsIgnoreCase(oefCrcCode)) {
-                    LOGGER.error("MkTaskServiceImpl:checkLocalFile Error,Massage:\u5b66\u751f{}\u8bed\u97f3\u5305\u635f\u574f\u6216\u4e22\u5931,\u6e90\u6587\u4ef6CRC\u6821\u9a8c\u7801:{}\uff0c\u751f\u6210CRC\u6821\u9a8c\u7801:{}\uff01", examineeId, oefCrcCode, crc32);
+                    LOGGER.error("MkTaskServiceImpl:checkLocalFile Error,Massage:学生{}语音包损坏或丢失,源文件CRC校验码:{}，生成CRC校验码:{}！", examineeId, oefCrcCode, crc32);
                     exceptionState = true;
                 }
             }
         } else {
-            LOGGER.error("MkTaskServiceImpl:checkLocalFile Error,Massage: \u7f3a\u5c11\u5b66\u751f\u7b54\u5377\u5305{}", (Object)examineeId);
+            LOGGER.error("MkTaskServiceImpl:checkLocalFile Error,Massage: 缺少学生答卷包{}", (Object)examineeId);
             exceptionState = true;
         }
         return exceptionState;
@@ -1568,7 +1568,7 @@ implements MkTaskService {
         JsonResult<Boolean> jsonResult = new JsonResult<Boolean>();
         try {
             String uploadTaskDbPath;
-            LOGGER.info("MkTaskServiceImpl:answerUpload begin.\u5f00\u59cb\u6587\u4ef6\u4e0a\u4f20");
+            LOGGER.info("MkTaskServiceImpl:answerUpload begin.开始文件上传");
             String oefPath = String.format("%s/%s", relUrl, "Examinees");
             File file = new File(sourceFilePath);
             String fileName = com.iflytek.utp.commons.util.FileUtils.getFileName(file);
@@ -1589,7 +1589,7 @@ implements MkTaskService {
             String result = "";
             while (i > 0) {
                 result = HttpUtil.sendHttpPost(String.format("%s/v2/files/upload", MkConfig.FileServiceUploadUrl), param, file);
-                LOGGER.info("MkTaskServiceImpl:answerUpload result\u7ed3\u679c\uff1a{},\u5269\u4f59\u91cd\u8bd5\u6b21\u6570\uff1a{}", (Object)result, (Object)i);
+                LOGGER.info("MkTaskServiceImpl:answerUpload result结果：{},剩余重试次数：{}", (Object)result, (Object)i);
                 JSONObject jsonObject = JSONObject.parseObject(result);
                 if (!jsonObject.getInteger("status").equals(2)) {
                     result = "";
@@ -1601,13 +1601,13 @@ implements MkTaskService {
                 }
                 if (jsonObject.getString("md5").equals(oefMd5Code)) break;
                 if (--i != 0) continue;
-                LOGGER.error("MkTaskServiceImpl:answerUpload Error,Massage: MD5\u6821\u9a8c\u5931\u8d25\uff0c\u6587\u4ef6\u518d\u4e0a\u4f20\u4e2d\u635f\u574f\u3002");
-                jsonResult.setFailBusinessError("\u4e0a\u4f20\u5931\u8d25\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkTaskServiceImpl:answerUpload Error,Massage: MD5校验失败，文件再上传中损坏。");
+                jsonResult.setFailBusinessError("上传失败，请联系服务人员处理。");
                 return jsonResult;
             }
             if (result.equals("")) {
-                LOGGER.error("MkTaskServiceImpl:answerUpload Error,Massage: \u4e0a\u4f20\u5931\u8d25");
-                jsonResult.setFailBusinessError("\u4e0a\u4f20\u5931\u8d25\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkTaskServiceImpl:answerUpload Error,Massage: 上传失败");
+                jsonResult.setFailBusinessError("上传失败，请联系服务人员处理。");
                 return jsonResult;
             }
             if (suffix.equals("oef")) {
@@ -1623,7 +1623,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkTaskServiceImpl:answerUpload Error,Massage:{}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u4e0a\u4f20\u5931\u8d25\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailSystemError("上传失败，请联系服务人员处理。");
             return jsonResult;
         }
         return jsonResult;
@@ -1635,7 +1635,7 @@ implements MkTaskService {
         try {
             String uploadTaskDbPath;
             String destPath;
-            LOGGER.info("MkTaskServiceImpl:answerUploadForAliyun begin.\u5f00\u59cb\u6587\u4ef6\u4e0a\u4f20");
+            LOGGER.info("MkTaskServiceImpl:answerUploadForAliyun begin.开始文件上传");
             String oefPath = String.format("%s/%s", relUrl, "Examinees");
             File file = new File(sourceFilePath);
             String fileName = com.iflytek.utp.commons.util.FileUtils.getFileName(file);
@@ -1655,8 +1655,8 @@ implements MkTaskService {
             while (i > 0) {
                 Map<String, Object> mossToken = this.synchronizeOssToken(relUrl, taskId, false);
                 if (mossToken.isEmpty()) {
-                    LOGGER.error("MkTaskServiceImpl:answerUploadForAliyun Error,Massage: \u83b7\u53d6OSS\u4e0a\u4f20\u9274\u6743\u5931\u8d25\u3002");
-                    jsonResult.setFailBusinessError("\u4e0a\u4f20\u5931\u8d25\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    LOGGER.error("MkTaskServiceImpl:answerUploadForAliyun Error,Massage: 获取OSS上传鉴权失败。");
+                    jsonResult.setFailBusinessError("上传失败，请联系服务人员处理。");
                     return jsonResult;
                 }
                 String accessKeyId = mossToken.get("AccessKeyId").toString();
@@ -1664,13 +1664,13 @@ implements MkTaskService {
                 String securityToken = mossToken.get("SecurityToken").toString();
                 AliyunUtils AliyunUtils2 = new AliyunUtils(MkConfig.ossEndpoint, accessKeyId, secretAccessKey, securityToken, MkConfig.ossBucketForFile);
                 JsonResult<String> aliyunResult = AliyunUtils2.uploadStuAnswer(file, destPath);
-                LOGGER.info("MkTaskServiceImpl:answerUploadForAliyun result\u7ed3\u679c\uff1a{},\u5269\u4f59\u91cd\u8bd5\u6b21\u6570\uff1a{}", (Object)aliyunResult.getData(), (Object)i);
+                LOGGER.info("MkTaskServiceImpl:answerUploadForAliyun result结果：{},剩余重试次数：{}", (Object)aliyunResult.getData(), (Object)i);
                 if (!StringUtils.isNullOrEmpty(aliyunResult.getData()).booleanValue()) {
-                    LOGGER.info("MkTaskServiceImpl:answerUploadForAliyun result\uff1a{}\uff0cData\uff1a{}", (Object)aliyunResult.getCode(), (Object)destPath);
+                    LOGGER.info("MkTaskServiceImpl:answerUploadForAliyun result：{}，Data：{}", (Object)aliyunResult.getCode(), (Object)destPath);
                     if (!aliyunResult.getData().equals(oefMd5Code.toUpperCase())) {
                         if (--i != 0) continue;
-                        LOGGER.error("MkTaskServiceImpl:answerUploadForAliyun Error,Massage: MD5\u6821\u9a8c\u5931\u8d25\uff0c\u6587\u4ef6\u518d\u4e0a\u4f20\u4e2d\u635f\u574f\u3002");
-                        jsonResult.setFailBusinessError("\u4e0a\u4f20\u5931\u8d25\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                        LOGGER.error("MkTaskServiceImpl:answerUploadForAliyun Error,Massage: MD5校验失败，文件再上传中损坏。");
+                        jsonResult.setFailBusinessError("上传失败，请联系服务人员处理。");
                         return jsonResult;
                     }
                     jsonResult.setSuccess(true);
@@ -1681,8 +1681,8 @@ implements MkTaskService {
                 this.synchronizeOssToken(relUrl, taskId, true);
             }
             if (result.equals("")) {
-                LOGGER.error("MkTaskServiceImpl:answerUploadForAliyun Error,Massage: \u4e0a\u4f20\u5931\u8d25\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
-                jsonResult.setFailBusinessError("\u4e0a\u4f20\u5931\u8d25\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkTaskServiceImpl:answerUploadForAliyun Error,Massage: 上传失败，请联系服务人员处理。");
+                jsonResult.setFailBusinessError("上传失败，请联系服务人员处理。");
                 return jsonResult;
             }
             if (suffix.equals("oef")) {
@@ -1697,7 +1697,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkTaskServiceImpl:answerUploadForAliyun Error,Massage:{}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u4e0a\u4f20\u5931\u8d25\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailSystemError("上传失败，请联系服务人员处理。");
             return jsonResult;
         }
         return jsonResult;
@@ -1745,11 +1745,11 @@ implements MkTaskService {
                     RBucket versionBucket = this.redissonClient.getBucket("ClientVersion");
                     Object versionObj = versionBucket.get();
                     clientVer = versionObj == null ? "" : String.valueOf(versionObj);
-                    LOGGER.info("MkSerTaskServiceImpl:uploadExamStudentList body\u672a\u4f20clientVer\uff0c\u4f7f\u7528\u672c\u5730\u7248\u672c\u53f7\uff1a{}", (Object)clientVer);
+                    LOGGER.info("MkSerTaskServiceImpl:uploadExamStudentList body未传clientVer，使用本地版本号：{}", (Object)clientVer);
                 }
                 catch (Exception e) {
                     clientVer = "";
-                    LOGGER.error("MkSerTaskServiceImpl:uploadExamStudentList \u8bfb\u53d6\u672c\u5730\u7248\u672c\u53f7\u7f13\u5b58\u5f02\u5e38\uff0c\u964d\u7ea7\u4e3a\u7a7a\uff1a{}", (Object)e.getMessage(), (Object)e);
+                    LOGGER.error("MkSerTaskServiceImpl:uploadExamStudentList 读取本地版本号缓存异常，降级为空：{}", (Object)e.getMessage(), (Object)e);
                 }
             }
             clientVer = clientVer + "_" + Constants.getClientType();
@@ -1795,7 +1795,7 @@ implements MkTaskService {
                 LOGGER.error("MkSerTaskServiceImpl:uploadExamStudentList Error,code={},massage={}", (Object)resultCode, (Object)result.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(result.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u66f4\u65b0\u5b66\u751f\u72b6\u6001\u5931\u8d25\uff01");
+                    jsonResult.setFailBusinessError("更新学生状态失败！");
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -1805,7 +1805,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:uploadExamStudentList Error,massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u66f4\u65b0\u5b66\u751f\u72b6\u6001\u5931\u8d25\uff01");
+            jsonResult.setFailSystemError("更新学生状态失败！");
         }
         return jsonResult;
     }
@@ -1818,14 +1818,14 @@ implements MkTaskService {
             com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(sourceMkTaskDir);
             boolean result = this.examInfoDao.deleteTask(taskId);
             if (!result) {
-                jsonResult.setFailBusinessError("\u5220\u9664\u672c\u5730\u5df2\u5b8c\u6210\u4efb\u52a1\u5931\u8d25\u3002");
+                jsonResult.setFailBusinessError("删除本地已完成任务失败。");
             } else {
                 jsonResult.setSuccess(true);
             }
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:deleteLocalTask Error,massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u5220\u9664\u672c\u5730\u5df2\u5b8c\u6210\u4efb\u52a1\u5f02\u5e38\u3002");
+            jsonResult.setFailSystemError("删除本地已完成任务异常。");
         }
         return jsonResult;
     }
@@ -1840,7 +1840,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:deleteDownLoadTempPath Error,massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u5220\u9664\u4e0b\u8f7d\u4e34\u65f6\u8def\u5f84\u5f02\u5e38\u3002");
+            jsonResult.setFailSystemError("删除下载临时路径异常。");
         }
         return jsonResult;
     }
@@ -1857,7 +1857,7 @@ implements MkTaskService {
                 LOGGER.error("MkSerTaskServiceImpl:saveExamTypeIcon Error,code={},massage={}", (Object)resultCode, (Object)result.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(result.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u7c7b\u578b\u56fe\u6807\u5931\u8d25\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("获取任务类型图标失败，请联系服务人员处理。");
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -1870,7 +1870,7 @@ implements MkTaskService {
                 dirIcon.mkdirs();
             }
             if (iconAr == null || iconAr.size() < 1) {
-                jsonResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u7c7b\u578b\u56fe\u6807\u5931\u8d25\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                jsonResult.setFailBusinessError("获取任务类型图标失败，请联系服务人员处理。");
                 return jsonResult;
             }
             for (int i = 0; i < iconAr.size(); ++i) {
@@ -1880,7 +1880,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:saveExamTypeIcon Error,massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u83b7\u53d6\u4efb\u52a1\u7c7b\u578b\u56fe\u6807\u5931\u8d25\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailSystemError("获取任务类型图标失败，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -1985,8 +1985,8 @@ implements MkTaskService {
         try {
             JsonResult<MkTaskDetail> jsonResult = this.getSerTaskDetail(taskId);
             if (!jsonResult.getCode().equals(JsonResponseStatus.SUCCESS.getCode())) {
-                LOGGER.info("MkTaskServiceImpl:: syncTaskToLocal:\u83b7\u53d6\u4efb\u52a1\u8be6\u7ec6\u4fe1\u606f\u5931\u8d25\uff01");
-                throw new Exception("\u540c\u6b65\u5f85\u4e0a\u4f20\u72b6\u6001\uff0c\u83b7\u53d6\u4efb\u52a1\u8be6\u7ec6\u4fe1\u606f\u5931\u8d25\uff01");
+                LOGGER.info("MkTaskServiceImpl:: syncTaskToLocal:获取任务详细信息失败！");
+                throw new Exception("同步待上传状态，获取任务详细信息失败！");
             }
             MkTaskDetail mkTaskDetail = jsonResult.getData();
             if (MkConfig.LocalMacMap.containsKey(mkTaskDetail.clientMac)) {
@@ -1994,8 +1994,8 @@ implements MkTaskService {
             }
         }
         catch (Exception e) {
-            LOGGER.info("MkTaskServiceImpl:: syncTaskToLocal:\u83b7\u53d6\u4efb\u52a1\u8be6\u7ec6\u4fe1\u606f\u5f02\u5e38\uff01");
-            throw new BusinessError("\u540c\u6b65\u5f85\u4e0a\u4f20\u72b6\u6001\uff0c\u83b7\u53d6\u4efb\u52a1\u8be6\u7ec6\u4fe1\u606f\u5931\u8d25\uff01");
+            LOGGER.info("MkTaskServiceImpl:: syncTaskToLocal:获取任务详细信息异常！");
+            throw new BusinessError("同步待上传状态，获取任务详细信息失败！");
         }
     }
 
@@ -2009,15 +2009,15 @@ implements MkTaskService {
                 return list;
             }
             try {
-                throw new BusinessError("\u89e3\u538b\u5931\u8d25\uff01");
+                throw new BusinessError("解压失败！");
             }
             catch (IOException e) {
                 LOGGER.error(e.getMessage());
-                throw new BusinessError("\u89e3\u538b\u5931\u8d25\uff01");
+                throw new BusinessError("解压失败！");
             }
             catch (DocumentException e) {
                 LOGGER.error(e.getMessage(), e);
-                throw new BusinessError("\u89e3\u6790\u5931\u8d25\uff01");
+                throw new BusinessError("解析失败！");
             }
         }
         finally {
@@ -2028,7 +2028,7 @@ implements MkTaskService {
     private boolean getZipFile(String taskId, Integer batchNum, String examineeId, String fileFilter) throws IOException {
         File answerFile = Paths.get(Constants.ResourceContants.RESOURCE_KDXF, taskId, "Examinees", batchNum.toString(), examineeId + ".oef").toFile();
         if (!answerFile.exists() || answerFile.isDirectory()) {
-            throw new BusinessError("\u8003\u751f\u8bed\u97f3\u4e0d\u5b58\u5728!");
+            throw new BusinessError("考生语音不存在!");
         }
         File tempPath = Paths.get(Constants.ResourceContants.RESOURCES_PLAY_BACK_ANSWER, taskId, batchNum.toString(), examineeId).toFile();
         if (!tempPath.exists() || tempPath.isFile()) {
@@ -2086,7 +2086,7 @@ implements MkTaskService {
                                 int questionIndex = StringUtil.isNullOrEmpty(tempIndex) ? 0 : Integer.parseInt(tempIndex);
                                 questionAudio.setId(id);
                                 questionAudio.setQuestionIndex(itemIndex * 10 + questionIndex);
-                                questionAudio.setAudioName(String.format("\u7b2c%d\u5c0f\u9898\uff1a\u95ee\u9898%d", itemIndex + 1, questionIndex + 1));
+                                questionAudio.setAudioName(String.format("第%d小题：问题%d", itemIndex + 1, questionIndex + 1));
                                 questionAudio.setAudioPath(wovName);
                                 questionAudio.setFlag(true);
                                 aqccode2 = "";
@@ -2097,7 +2097,7 @@ implements MkTaskService {
                                 break block25;
                             }
                             if (serialNumMap.isEmpty()) {
-                                throw new BusinessError("\u8bd5\u5377\u6a21\u677f\u5e8f\u53f7\u914d\u7f6e\u5f02\u5e38\uff0c\u65e0\u6cd5\u89e3\u6790\u8003\u751f\u7b54\u6848\uff01");
+                                throw new BusinessError("试卷模板序号配置异常，无法解析考生答案！");
                             }
                             questionAudio = new QuestionAudio();
                             wovName = node.getText().trim();
@@ -2107,7 +2107,7 @@ implements MkTaskService {
                             String serialNum = (String)serialNumMap.get(id);
                             String[] stringArray = split = StringUtil.isNullOrEmpty(serialNum) ? new String[]{} : serialNum.split("-");
                             if (split.length < 3) {
-                                LOGGER.warn("parseCode\uff1a\u4efb\u52a1{} \u9898\u76ee{} \u5e8f\u5217\u53f7\u683c\u5f0f\u5f02\u5e38 serialNum={}\uff0c\u6309\u9ed8\u8ba4\u5e8f\u53f7\u5904\u7406", taskId, id, serialNum);
+                                LOGGER.warn("parseCode：任务{} 题目{} 序列号格式异常 serialNum={}，按默认序号处理", taskId, id, serialNum);
                             }
                             String sectionIndexStr = split.length > 0 ? split[0] : "0";
                             String itemIndexStr = split.length >= 2 ? split[split.length - 2] : "0";
@@ -2117,7 +2117,7 @@ implements MkTaskService {
                             int questionIndex = StringUtil.isNullOrEmpty(questionIndexStr) ? 0 : Integer.parseInt(questionIndexStr);
                             questionAudio.setId(id);
                             questionAudio.setQuestionIndex(itemIndex * 10 + questionIndex);
-                            questionAudio.setAudioName(String.format("\u7b2c%d\u5c0f\u9898\uff1a\u95ee\u9898%d", itemIndex, questionIndex));
+                            questionAudio.setAudioName(String.format("第%d小题：问题%d", itemIndex, questionIndex));
                             questionAudio.setAudioPath(wovName);
                             questionAudio.setFlag(true);
                             aqccode = "";
@@ -2166,7 +2166,7 @@ implements MkTaskService {
         }
         catch (IOException e) {
             LOGGER.error(e.getMessage(), e);
-            throw new BusinessError("\u89e3\u6790\u6587\u4ef6\u5f02\u5e38\uff01");
+            throw new BusinessError("解析文件异常！");
         }
     }
 
@@ -2176,9 +2176,9 @@ implements MkTaskService {
         try {
             String pinCodeSign = this.getPaperPswFromService(taskId);
             if (pinCodeSign == null) {
-                ret.setFailBusinessError("\u7f51\u7edc\u672a\u8fde\u63a5\uff0c\u53ef\u624b\u52a8\u8f93\u5165\u5bc6\u7801\u51fd\u542f\u7528\u8bd5\u5377");
+                ret.setFailBusinessError("网络未连接，可手动输入密码函启用试卷");
             } else if (pinCodeSign.isEmpty()) {
-                ret.setFailBusinessError("\u672a\u5230" + (MkConfig.periodType.equals("1") ? "\u6d4b\u8bd5" : "\u8003\u8bd5") + "\u65f6\u95f4\uff0c\u53ef\u624b\u52a8\u8f93\u5165\u5bc6\u7801\u51fd\u542f\u7528\u8bd5\u5377");
+                ret.setFailBusinessError("未到" + (MkConfig.periodType.equals("1") ? "测试" : "考试") + "时间，可手动输入密码函启用试卷");
             } else {
                 PaperGroup group = this.paperService.getPaperGroupByPassword(taskId, pinCodeSign);
                 MkPaperGroupVo groupVo = new MkPaperGroupVo();
@@ -2189,8 +2189,8 @@ implements MkTaskService {
             return ret;
         }
         catch (Exception e) {
-            LOGGER.error("MkSerTaskServiceImpl\uff1agetSerTaskList Error,code={},message={}", -1, e.getMessage(), e);
-            throw new BusinessError("\u542f\u7528\u8bd5\u5377\u5931\u8d25\uff0c\u53ef\u624b\u52a8\u8f93\u5165\u5bc6\u7801\u51fd\u542f\u7528\u8bd5\u5377");
+            LOGGER.error("MkSerTaskServiceImpl：getSerTaskList Error,code={},message={}", -1, e.getMessage(), e);
+            throw new BusinessError("启用试卷失败，可手动输入密码函启用试卷");
         }
     }
 
@@ -2221,7 +2221,7 @@ implements MkTaskService {
             });
         }
         catch (Exception e) {
-            LOGGER.error("MkSerTaskServiceImpl\uff1asynUploadStuOef Error,message={}", (Object)e.getMessage(), (Object)e);
+            LOGGER.error("MkSerTaskServiceImpl：synUploadStuOef Error,message={}", (Object)e.getMessage(), (Object)e);
         }
     }
 
@@ -2242,7 +2242,7 @@ implements MkTaskService {
             JsonResult<Object> jsonResult = new JsonResult();
             jsonResult = MkConfig.answerUploadType.equals("1") ? this.answerUpload(stuOef, uploadPath, taskId, crc32) : this.answerUploadForAliyun(stuOef, uploadPath, taskId, crc32);
             if (!((Boolean)jsonResult.getData()).booleanValue()) continue;
-            LOGGER.info("\u7b54\u5377\u5305{}\u4e0a\u4f20\u6210\u529f\uff1a", (Object)stuOef);
+            LOGGER.info("答卷包{}上传成功：", (Object)stuOef);
             if (this.examInfoDao.getTaskStateById(taskId) != 0) continue;
             break;
         }
@@ -2260,8 +2260,8 @@ implements MkTaskService {
             jsonResult.setSuccess(result);
         }
         catch (Exception e) {
-            LOGGER.error("MkSerTaskServiceImpl\uff1agetAllLocalPaper Error,code={},message={}", -1, e.getMessage(), e);
-            jsonResult.setFailSystemError("\u83b7\u53d6\u672c\u5730\u8bd5\u5377\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            LOGGER.error("MkSerTaskServiceImpl：getAllLocalPaper Error,code={},message={}", -1, e.getMessage(), e);
+            jsonResult.setFailSystemError("获取本地试卷异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -2281,7 +2281,7 @@ implements MkTaskService {
             String serTime = this.getServerTime();
             if (StringUtils.isNullOrEmpty(serTime).booleanValue()) {
                 serTime = DateUtils.getStringDate(new Date(), "yyyy-MM-dd HH:mm:ss");
-                LOGGER.warn("MkTaskServiceImpl:getAllLocalPaperWithState \u670d\u52a1\u7aef\u65f6\u95f4\u83b7\u53d6\u5931\u8d25\uff0c\u964d\u7ea7\u4f7f\u7528\u672c\u5730\u65f6\u95f4");
+                LOGGER.warn("MkTaskServiceImpl:getAllLocalPaperWithState 服务端时间获取失败，降级使用本地时间");
             }
             List paperIds = list.stream().map(ExamInfoPaper::getPaperId).collect(Collectors.toList());
             HashMap<String, Object> param = Maps.newHashMap();
@@ -2298,11 +2298,11 @@ implements MkTaskService {
                     if (resultObj != null && "QM-1000".equals(resultObj.get("ErrorCode"))) {
                         jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                     } else {
-                        jsonResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u8bd5\u5377\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                        jsonResult.setFailBusinessError("获取任务试卷失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                     }
                 }
                 catch (Exception ignore) {
-                    jsonResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u8bd5\u5377\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("获取任务试卷失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 }
                 return jsonResult;
             }
@@ -2325,7 +2325,7 @@ implements MkTaskService {
                         }
                     }
                     catch (Exception e) {
-                        LOGGER.warn("MkTaskServiceImpl:getAllLocalPaperWithState \u89e3\u6790PaperList\u5931\u8d25, value={}, msg={}", (Object)paperListStr, (Object)e.getMessage());
+                        LOGGER.warn("MkTaskServiceImpl:getAllLocalPaperWithState 解析PaperList失败, value={}, msg={}", (Object)paperListStr, (Object)e.getMessage());
                     }
                 }
             }
@@ -2357,15 +2357,15 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkTaskServiceImpl:getAllLocalPaperWithState Error", e);
-            jsonResult.setFailSystemError("\u83b7\u53d6\u672c\u5730\u8bd5\u5377\u72b6\u6001\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailSystemError("获取本地试卷状态异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
         }
         return jsonResult;
     }
 
     @Override
     public void exportStudentData(String savePath, String taskId, String taskName, String clientVersion, String userId, String schoolName) {
-        LOGGER.info("[exportStudentData]::\u5bfc\u51fa\u8003\u8bd5\u6570\u636e" + taskId);
-        String destDirName = String.format("%s_%s_%s", taskName, "\u5f85\u4e0a\u4f20\u6570\u636e", LocalDateTime.now().toString("yyyyMMdd"));
+        LOGGER.info("[exportStudentData]::导出考试数据" + taskId);
+        String destDirName = String.format("%s_%s_%s", taskName, "待上传数据", LocalDateTime.now().toString("yyyyMMdd"));
         String destTaskPath = savePath + File.separator + destDirName;
         File exportTaskFilePath = new File(destTaskPath);
         try {
@@ -2408,13 +2408,13 @@ implements MkTaskService {
                 commonStudentList.add(student);
             }
             if (MapUtils.isEmpty(notUploadListMap)) {
-                throw new BusinessError("\u8003\u751f\u7b54\u5377\u5747\u5df2\u4e0a\u4f20\uff0c\u65e0\u9700\u5bfc\u51fa\u6570\u636e");
+                throw new BusinessError("考生答卷均已上传，无需导出数据");
             }
-            LOGGER.info("[exportStudentData]::\u5bfc\u51fa\u8003\u8bd5\u6570\u636e\u521d\u59cb\u5316\u5b8c\u6210,\u672c\u6b21\u5bfc\u51fa\u6570\u636e" + ((index - 1) * max + curCount) + "\u4efd");
+            LOGGER.info("[exportStudentData]::导出考试数据初始化完成,本次导出数据" + ((index - 1) * max + curCount) + "份");
             String taskDbFile = PackagePathUtil.getTaskPath(taskId);
             String uuid = UUID.randomUUID().toString();
             String uploadPath = this.getTaskUploadPath(taskId);
-            LOGGER.info("[exportStudentData]::\u5bfc\u51fa\u8003\u8bd5\u6570\u636e\uff0c\u4e0a\u4f20\u8def\u5f84" + uploadPath);
+            LOGGER.info("[exportStudentData]::导出考试数据，上传路径" + uploadPath);
             MkExportStudentData exportStudentData = new MkExportStudentData();
             exportStudentData.setTaskId(taskId);
             exportStudentData.setTaskName(taskName);
@@ -2451,27 +2451,27 @@ implements MkTaskService {
                 String destTaskJson = destTaskPath + File.separator + i + File.separator + "task.json";
                 if (com.iflytek.utp.commons.util.FileUtils.writeTxt(destTaskJson, JSON.toJSONString(exportStudentData), "UTF-8")) {
                     String destZipFile = destTaskPath + File.separator + taskName + "_" + schoolName + "_" + i + "_" + index + ".zip";
-                    LOGGER.info("[exportStudentData]::\u5bfc\u51fa\u8003\u8bd5\u6570\u636e\u5f00\u59cb\u538b\u5305");
+                    LOGGER.info("[exportStudentData]::导出考试数据开始压包");
                     boolean zipR = KernelUtil.compress(destTaskPath + File.separator + i + File.separator + "*", destZipFile, randomPwd, "7z");
-                    LOGGER.info("[exportStudentData]::\u5bfc\u51fa\u8003\u8bd5\u6570\u636e\u538b\u5305\u5b8c\u6210");
+                    LOGGER.info("[exportStudentData]::导出考试数据压包完成");
                     if (!zipR) {
-                        throw new BusinessError("\u538b\u7f29\u5bfc\u51fa\u6570\u636e\u5931\u8d25");
+                        throw new BusinessError("压缩导出数据失败");
                     }
                 } else {
-                    throw new BusinessError("\u4fdd\u5b58Json\u6570\u636e\u5931\u8d25");
+                    throw new BusinessError("保存Json数据失败");
                 }
                 com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(destTaskPath + File.separator + i);
                 Integer n = i;
                 Integer n3 = i = Integer.valueOf(i + 1);
             }
-            LOGGER.info("[exportStudentData]::\u5bfc\u51fa\u8003\u8bd5\u6570\u636e\u7ed3\u675f");
+            LOGGER.info("[exportStudentData]::导出考试数据结束");
         }
         catch (BusinessError be) {
             throw be;
         }
         catch (Exception ex) {
             LOGGER.error(Arrays.toString(ex.getStackTrace()));
-            throw new BusinessError("\u5bfc\u51fa\u6570\u636e\u5931\u8d25\uff0c\u53ef\u80fd\u662f\u78c1\u76d8\u7a7a\u95f4\u4e0d\u8db3\u5bfc\u81f4\uff0c\u8bf7\u786e\u8ba4\u540e\u91cd\u8bd5\u3002");
+            throw new BusinessError("导出数据失败，可能是磁盘空间不足导致，请确认后重试。");
         }
         finally {
             if (exportTaskFilePath.exists()) {
@@ -2494,12 +2494,12 @@ implements MkTaskService {
                 }
                 jsonResult.setSuccess(true);
             } else {
-                jsonResult.setFailBusinessError("\u672c\u5730\u8bd5\u5377\u5220\u9664\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                jsonResult.setFailBusinessError("本地试卷删除失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
             }
         }
         catch (Exception e) {
-            LOGGER.error("MkSerTaskServiceImpl\uff1adeleteLocalPaper Error,code={},message={}", -1, e.getMessage(), e);
-            jsonResult.setFailSystemError("\u672c\u5730\u8bd5\u5377\u5220\u9664\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            LOGGER.error("MkSerTaskServiceImpl：deleteLocalPaper Error,code={},message={}", -1, e.getMessage(), e);
+            jsonResult.setFailSystemError("本地试卷删除失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -2518,21 +2518,21 @@ implements MkTaskService {
         File filePath = new File(outlinePath);
         long freeSpace = filePaperListPath.getFreeSpace();
         if (freeSpace / (fileSize = filePath.length()) < 3L) {
-            LOGGER.info("[importOutLinePaper]\u78c1\u76d8\u7a7a\u95f4\u8fc7\u5c0f\u3002");
-            jsonResult.setFailBusinessError("\u8bd5\u5377\u5bfc\u5165\u5931\u8d25\uff0c\u5269\u4f59\u78c1\u76d8\u7a7a\u95f4\u8fc7\u5c0f\uff0c\u8bf7\u6e05\u7406\u540e\u91cd\u8bd5\u3002");
+            LOGGER.info("[importOutLinePaper]磁盘空间过小。");
+            jsonResult.setFailBusinessError("试卷导入失败，剩余磁盘空间过小，请清理后重试。");
             return jsonResult;
         }
         try {
             if (StringUtils.isNullOrEmpty(outlinePath).booleanValue()) {
-                LOGGER.info("[importOutLinePaper]\u6240\u9009\u8def\u5f84\u4e3a\u7a7a\u3002");
-                jsonResult.setFailBusinessError("\u8bd5\u5377\u5bfc\u5165\u5931\u8d25\uff0c\u8bf7\u91cd\u8bd5\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.info("[importOutLinePaper]所选路径为空。");
+                jsonResult.setFailBusinessError("试卷导入失败，请重试；若仍无法解决，请联系服务人员处理。");
                 JsonResult<Map<String, Object>> jsonResult2 = jsonResult;
                 return jsonResult2;
             }
             if (!KernelUtil.unCompress(outlinePath, tempPath, "ZmzxMDYMMDQ2UWYxYTQ3NTA5MDQyOTY0MjRkNGM5YTg").booleanValue()) {
                 com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(tempPath);
-                LOGGER.error("MkSerTaskServiceImpl:importOutLinePaper Error,massage=\u5bfc\u5165\u672c\u5730\u8bd5\u5377\u5931\u8d25\uff01");
-                jsonResult.setFailBusinessError("\u6240\u9009\u8bd5\u5377\u5305\u89e3\u538b\u5931\u8d25\uff01");
+                LOGGER.error("MkSerTaskServiceImpl:importOutLinePaper Error,massage=导入本地试卷失败！");
+                jsonResult.setFailBusinessError("所选试卷包解压失败！");
                 JsonResult<Map<String, Object>> jsonResult3 = jsonResult;
                 return jsonResult3;
             }
@@ -2561,14 +2561,14 @@ implements MkTaskService {
                 if (flag) {
                     String paperUnzipTemp;
                     File paperUnzipTempFile;
-                    LOGGER.info("\u5f00\u59cb\u5bfc\u5165\u8bd5\u5377\u5305\uff0cpaperCode:{}", (Object)paperId);
+                    LOGGER.info("开始导入试卷包，paperCode:{}", (Object)paperId);
                     String fileMd5 = MD5Helper.getMD5(new File(tempPath + File.separator + fileUrl));
                     if (serMd5Code.isEmpty()) {
                         serMd5Code = fileMd5;
                     }
                     if (!fileMd5.equals(serMd5Code)) {
-                        LOGGER.error("MkSerTaskServiceImpl:importOutLinePaper Error,massage=\u8bd5\u5377\u5305\u5bfc\u5165\u540emd5\u6821\u9a8c\u4e0d\u4e00\u81f4\uff01\uff0c\u8bd5\u5377id\uff1a{}", (Object)paperId);
-                        jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                        LOGGER.error("MkSerTaskServiceImpl:importOutLinePaper Error,massage=试卷包导入后md5校验不一致！，试卷id：{}", (Object)paperId);
+                        jsonResult.setFailBusinessError("任务下载失败，请尝试重新下载；若仍无法解决，请联系服务人员处理。");
                         JsonResult<Map<String, Object>> jsonResult4 = jsonResult;
                         return jsonResult4;
                     }
@@ -2587,16 +2587,16 @@ implements MkTaskService {
                     String srcPaperFile = tempPath + File.separator + fileUrl;
                     String zipPwd = CommUtils.getZipPassword(new File(srcPaperFile));
                     if (!Zip4jUtils.deCompress(srcPaperFile, paperUnzipTemp, zipPwd)) {
-                        LOGGER.error("MkSerTaskServiceImpl:importOutLinePaper Error,massage=\u8bd5\u5377\u5305\u89e3\u538b\u5931\u8d25\uff01paperId:{}", (Object)paperId);
+                        LOGGER.error("MkSerTaskServiceImpl:importOutLinePaper Error,massage=试卷包解压失败！paperId:{}", (Object)paperId);
                         com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(paperUnzipTemp);
-                        jsonResult.setFailBusinessError("\u8bd5\u5377\u5bfc\u5165\u5931\u8d25\uff0c\u8bf7\u91cd\u8bd5\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                        jsonResult.setFailBusinessError("试卷导入失败，请重试；若仍无法解决，请联系服务人员处理。");
                         JsonResult<Map<String, Object>> jsonResult5 = jsonResult;
                         return jsonResult5;
                     }
                     File paperDir = new File(paperUnzipTemp, paperId);
                     if (!this.writeItemXmlFiles(paperDir)) {
                         com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(paperUnzipTemp);
-                        jsonResult.setFailBusinessError("\u8bd5\u5377\u5bfc\u5165\u5931\u8d25\uff0c\u8bf7\u91cd\u8bd5\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                        jsonResult.setFailBusinessError("试卷导入失败，请重试；若仍无法解决，请联系服务人员处理。");
                         JsonResult<Map<String, Object>> jsonResult6 = jsonResult;
                         return jsonResult6;
                     }
@@ -2604,8 +2604,8 @@ implements MkTaskService {
                     if (!KernelUtil.compress(paperUnzipTemp + File.separator + paperId + File.separator + "*", destPaperPath, curPaperPwd, "7z").booleanValue()) {
                         com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(paperUnzipTemp);
                         com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(tempPath);
-                        LOGGER.error("MkSerTaskServiceImpl:importOutLinePaper Error,massage=\u672c\u5730\u8bd5\u5377\u4f7f\u7528\u52a8\u6001\u5bc6\u7801\u52a0\u5bc6\u5931\u8d25\uff01");
-                        jsonResult.setFailBusinessError("\u8bd5\u5377\u5bfc\u5165\u5931\u8d25\uff0c\u8bf7\u91cd\u8bd5\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                        LOGGER.error("MkSerTaskServiceImpl:importOutLinePaper Error,massage=本地试卷使用动态密码加密失败！");
+                        jsonResult.setFailBusinessError("试卷导入失败，请重试；若仍无法解决，请联系服务人员处理。");
                         JsonResult<Map<String, Object>> jsonResult7 = jsonResult;
                         return jsonResult7;
                     }
@@ -2632,10 +2632,10 @@ implements MkTaskService {
                         listUpdatePaper.add(examInfoPaper);
                     }
                     ++importCount;
-                    LOGGER.info("[importOutLinePaper]\u5bfc\u5165\u8bd5\u5377\u5305\u5b8c\u6bd5\u3002\u8bd5\u5377code{}", (Object)paperCode);
+                    LOGGER.info("[importOutLinePaper]导入试卷包完毕。试卷code{}", (Object)paperCode);
                     continue;
                 }
-                LOGGER.info("[importOutLinePaper]{}\u5bfc\u5165\u672c\u5730\u7f13\u5b58\u8bd5\u5377\u3002", (Object)paperCode);
+                LOGGER.info("[importOutLinePaper]{}导入本地缓存试卷。", (Object)paperCode);
             }
             boolean insetResult = true;
             if (!listUpdatePaper.isEmpty()) {
@@ -2645,8 +2645,8 @@ implements MkTaskService {
                 insetResult = this.examInfoDao.batchInsertLocalPaper(listInsertPaper);
             }
             if (!insetResult) {
-                LOGGER.error("MkSerTaskServiceImpl:importOutLinePaper Error,massage=\u5bfc\u5165\u672c\u5730\u8bd5\u5377\u5931\u8d25\uff01");
-                jsonResult.setFailBusinessError("\u8bd5\u5377\u5bfc\u5165\u5931\u8d25\uff0c\u8bf7\u91cd\u8bd5\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                LOGGER.error("MkSerTaskServiceImpl:importOutLinePaper Error,massage=导入本地试卷失败！");
+                jsonResult.setFailBusinessError("试卷导入失败，请重试；若仍无法解决，请联系服务人员处理。");
                 JsonResult<Map<String, Object>> jsonResult8 = jsonResult;
                 return jsonResult8;
             }
@@ -2656,7 +2656,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:importOutLinePaper Error,massage={}", (Object)e.getMessage());
-            jsonResult.setFailBusinessError("\u8bd5\u5377\u5bfc\u5165\u5931\u8d25\uff0c\u8bf7\u91cd\u8bd5\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("试卷导入失败，请重试；若仍无法解决，请联系服务人员处理。");
         }
         finally {
             if (com.iflytek.utp.commons.util.FileUtils.exist(tempPath)) {
@@ -2718,7 +2718,7 @@ implements MkTaskService {
         }
         catch (Exception e) {
             LOGGER.error("MkSerTaskServiceImpl:getLocalPaperExistState Error,massage={}", (Object)e.getMessage());
-            jsonResult.setFailBusinessError("\u83b7\u53d6\u672c\u5730\u8bd5\u5377\u72b6\u6001\u5931\u8d25\uff0c\u8bf7\u91cd\u8bd5\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailBusinessError("获取本地试卷状态失败，请重试；若仍无法解决，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -2735,7 +2735,7 @@ implements MkTaskService {
             }
             catch (IOException e) {
                 LOGGER.error(e.getMessage(), e);
-                throw new BusinessError("\u4fee\u6539app.json\u6587\u4ef6\u65f6\u53d1\u751f\u9519\u8bef");
+                throw new BusinessError("修改app.json文件时发生错误");
             }
         }
         return (examPhaseCodes = mConfig.get("ExamPhaseCodes")) != null ? examPhaseCodes.toString() : "";
@@ -2750,7 +2750,7 @@ implements MkTaskService {
         JSONObject jsonObject = JSONObject.parseObject(task);
         HSSFWorkbook workbook = new HSSFWorkbook();
         HSSFSheet sheet1 = null;
-        sheet1 = MkConfig.periodType.equals("1") ? workbook.createSheet("\u6d4b\u8bd5\u8be6\u60c5") : workbook.createSheet("\u8003\u8bd5\u8be6\u60c5");
+        sheet1 = MkConfig.periodType.equals("1") ? workbook.createSheet("测试详情") : workbook.createSheet("考试详情");
         CellRangeAddress firstRegion = new CellRangeAddress(0, 0, 0, 4);
         CellRangeAddress secondRegion = new CellRangeAddress(1, 1, 0, 4);
         CellRangeAddress thirdRegion = new CellRangeAddress(2, 2, 0, 4);
@@ -2764,7 +2764,7 @@ implements MkTaskService {
         sheet1.setColumnWidth(4, 2560);
         HSSFCellStyle cellStyle = workbook.createCellStyle();
         HSSFFont font = workbook.createFont();
-        font.setFontName("\u5fae\u8f6f\u96c5\u9ed1");
+        font.setFontName("微软雅黑");
         font.setFontHeightInPoints((short)10);
         cellStyle.setBorderBottom(BorderStyle.THIN);
         cellStyle.setBorderLeft(BorderStyle.THIN);
@@ -2811,26 +2811,26 @@ implements MkTaskService {
         StrBuilder strBuilder = new StrBuilder();
         int taskType = jsonObject.getInteger("taskType");
         if (taskType != Constants.MkSourcePlanType.TASK) {
-            strBuilder.append("\u76d1\u8003\u8001\u5e08\uff1a" + jsonObject.getString("teachers"));
+            strBuilder.append("监考老师：" + jsonObject.getString("teachers"));
         }
         strBuilder.append("\r\n");
         if (MkConfig.periodType.equals("1")) {
-            strBuilder.append("\u53ef\u6d4b\u8bd5\u65f6\u95f4\uff1a" + (taskType == Constants.MkSourcePlanType.TASK ? "\u968f\u65f6" : jsonObject.getString("startTime")));
+            strBuilder.append("可测试时间：" + (taskType == Constants.MkSourcePlanType.TASK ? "随时" : jsonObject.getString("startTime")));
             strBuilder.append("\r\n");
-            strBuilder.append("\u6d4b\u8bd5\u73ed\u7ea7\uff1a" + jsonObject.getString("strClassNames"));
+            strBuilder.append("测试班级：" + jsonObject.getString("strClassNames"));
         } else {
-            strBuilder.append("\u53ef\u8003\u8bd5\u65f6\u95f4\uff1a" + (taskType == Constants.MkSourcePlanType.TASK ? "\u968f\u65f6" : jsonObject.getString("startTime")));
+            strBuilder.append("可考试时间：" + (taskType == Constants.MkSourcePlanType.TASK ? "随时" : jsonObject.getString("startTime")));
             strBuilder.append("\r\n");
-            strBuilder.append("\u8003\u8bd5\u73ed\u7ea7\uff1a" + jsonObject.getString("strClassNames"));
+            strBuilder.append("考试班级：" + jsonObject.getString("strClassNames"));
         }
         strBuilder.append("\r\n");
-        strBuilder.append("\u521b\u5efa\u65f6\u95f4\uff1a" + jsonObject.getString("createTime"));
+        strBuilder.append("创建时间：" + jsonObject.getString("createTime"));
         taskInfoCell.setCellValue(strBuilder.toString());
         sheet1.getRow(1).setHeightInPoints(100.0f);
         taskInfoCell.setCellStyle(leftCellStyle);
-        String taskReportStr = String.format("\u8003\u751f\u8be6\u60c5\uff1a\u603b\u4eba\u6570 %s\u4eba | \u8003\u8bd5\u6210\u529f %s\u4eba | \u8003\u8bd5\u5931\u8d25 %s\u4eba | \u672a\u8003 %s\u4eba", allexamNum, successNum, failNum, allexamNum - successNum - failNum);
+        String taskReportStr = String.format("考生详情：总人数 %s人 | 考试成功 %s人 | 考试失败 %s人 | 未考 %s人", allexamNum, successNum, failNum, allexamNum - successNum - failNum);
         if (MkConfig.periodType.equals("1")) {
-            taskReportStr = String.format("\u5b66\u751f\u8be6\u60c5\uff1a\u603b\u4eba\u6570 %s\u4eba | \u6d4b\u8bd5\u6210\u529f %s\u4eba | \u6d4b\u8bd5\u5931\u8d25 %s\u4eba | \u672a\u6d4b %s\u4eba", allexamNum, successNum, failNum, allexamNum - successNum - failNum);
+            taskReportStr = String.format("学生详情：总人数 %s人 | 测试成功 %s人 | 测试失败 %s人 | 未测 %s人", allexamNum, successNum, failNum, allexamNum - successNum - failNum);
         }
         Cell taskReportCell = sheet1.createRow(2).createCell(0);
         taskReportCell.setCellValue(taskReportStr);
@@ -2861,16 +2861,16 @@ implements MkTaskService {
         Cell studentExamTimeHeaderCell = sheet1.getRow(3).createCell(2);
         Cell studentClassNameHeaderCell = sheet1.getRow(3).createCell(3);
         Cell studentExamStateHeaderCell = sheet1.getRow(3).createCell(4);
-        studentNameHeaderCell.setCellValue("\u59d3\u540d");
+        studentNameHeaderCell.setCellValue("姓名");
         if (MkConfig.periodType.equals("1")) {
-            studentNoHeaderCell.setCellValue("\u5b66\u53f7");
-            studentExamTimeHeaderCell.setCellValue("\u6d4b\u8bd5\u65f6\u95f4");
+            studentNoHeaderCell.setCellValue("学号");
+            studentExamTimeHeaderCell.setCellValue("测试时间");
         } else {
-            studentNoHeaderCell.setCellValue("\u8003\u53f7");
-            studentExamTimeHeaderCell.setCellValue("\u8003\u8bd5\u65f6\u95f4");
+            studentNoHeaderCell.setCellValue("考号");
+            studentExamTimeHeaderCell.setCellValue("考试时间");
         }
-        studentClassNameHeaderCell.setCellValue("\u73ed\u7ea7");
-        studentExamStateHeaderCell.setCellValue("\u72b6\u6001");
+        studentClassNameHeaderCell.setCellValue("班级");
+        studentExamStateHeaderCell.setCellValue("状态");
         studentNameHeaderCell.setCellStyle(headerCellStyle);
         studentNoHeaderCell.setCellStyle(headerCellStyle);
         studentExamTimeHeaderCell.setCellStyle(headerCellStyle);
@@ -2902,25 +2902,25 @@ implements MkTaskService {
                 int examState = Integer.parseInt(((Map)arrayList.get(i2)).get("examState").toString());
                 if (MkConfig.periodType.equals("1")) {
                     if (examState == Constants.ExamState.DEFAULT) {
-                        studentExamStateCell.setCellValue("\u672a\u6d4b");
+                        studentExamStateCell.setCellValue("未测");
                         continue;
                     }
                     if (examState == Constants.ExamState.EXAM_SUCCESS) {
-                        studentExamStateCell.setCellValue("\u6d4b\u8bd5\u6210\u529f");
+                        studentExamStateCell.setCellValue("测试成功");
                         continue;
                     }
-                    studentExamStateCell.setCellValue("\u6d4b\u8bd5\u5931\u8d25");
+                    studentExamStateCell.setCellValue("测试失败");
                     continue;
                 }
                 if (examState == Constants.ExamState.DEFAULT) {
-                    studentExamStateCell.setCellValue("\u672a\u8003");
+                    studentExamStateCell.setCellValue("未考");
                     continue;
                 }
                 if (examState == Constants.ExamState.EXAM_SUCCESS) {
-                    studentExamStateCell.setCellValue("\u8003\u8bd5\u6210\u529f");
+                    studentExamStateCell.setCellValue("考试成功");
                     continue;
                 }
-                studentExamStateCell.setCellValue("\u8003\u8bd5\u5931\u8d25");
+                studentExamStateCell.setCellValue("考试失败");
             }
         }
         return workbook;
@@ -2966,24 +2966,24 @@ implements MkTaskService {
             if (!isFlush && (cached = (mapCache = this.redissonClient.getMapCache("oss_token_data")).get(taskId)) != null) {
                 JSONObject jsonObject = JSON.parseObject(cached.toString());
                 this.extractOssCredentials(jsonObject, ossConfig);
-                LOGGER.debug("MkTaskServiceImpl::synchronizeOssToken \u4ece\u7f13\u5b58\u83b7\u53d6Token\u6210\u529f, taskId={}", (Object)taskId);
+                LOGGER.debug("MkTaskServiceImpl::synchronizeOssToken 从缓存获取Token成功, taskId={}", (Object)taskId);
                 return ossConfig;
             }
-            LOGGER.info("MkTaskServiceImpl::synchronizeOssToken \u8bf7\u6c42\u8fdc\u7aefToken, taskId={}, isFlush={}", (Object)taskId, (Object)isFlush);
+            LOGGER.info("MkTaskServiceImpl::synchronizeOssToken 请求远端Token, taskId={}, isFlush={}", (Object)taskId, (Object)isFlush);
             String key = TokenUtil.getOssAuthKey(objectPath + "/");
             HashMap<String, String> param = Maps.newHashMap();
             param.put("key", key);
             JsonResult<String> result = MkConfig.ApiRequestUtil.PostForm("/jk/user/user/sts/url/ticket", MkConfig.Token, JsonUtil.toJsonString(param), 1);
             Integer resultCode = result.getCode();
             if (!resultCode.equals(JsonResponseStatus.SUCCESS.getCode())) {
-                LOGGER.error("MkTaskServiceImpl::synchronizeOssToken \u8fdc\u7aef\u8bf7\u6c42\u5931\u8d25, resultCode={}", (Object)resultCode);
+                LOGGER.error("MkTaskServiceImpl::synchronizeOssToken 远端请求失败, resultCode={}", (Object)resultCode);
             } else {
                 String serData = result.getData();
                 JSONObject jsonObject = JSON.parseObject(serData);
                 this.extractOssCredentials(jsonObject, ossConfig);
                 RMapCache<String, String> mapCache2 = this.redissonClient.getMapCache("oss_token_data");
                 mapCache2.put(taskId, serData, 50L, TimeUnit.MINUTES);
-                LOGGER.info("MkTaskServiceImpl::synchronizeOssToken Token\u5df2\u7f13\u5b58, taskId={}, ttl={}min", (Object)taskId, (Object)50);
+                LOGGER.info("MkTaskServiceImpl::synchronizeOssToken Token已缓存, taskId={}, ttl={}min", (Object)taskId, (Object)50);
             }
         }
         catch (Exception e) {
@@ -3014,18 +3014,18 @@ implements MkTaskService {
                 if (resultObj != null && "QM-1000".equals(resultObj.get("ErrorCode"))) {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 } else {
-                    jsonResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u8bd5\u5377\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("获取任务试卷失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 }
             }
             catch (Exception ignore) {
-                jsonResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u8bd5\u5377\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                jsonResult.setFailBusinessError("获取任务试卷失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
             }
             return false;
         }
         List<AiResPaperInfo> aiResPaperInfos = JSONObject.parseArray(paperResult.getData(), AiResPaperInfo.class);
         if (aiResPaperInfos == null || aiResPaperInfos.isEmpty()) {
-            LOGGER.error("MkSerTaskServiceImpl:paper_findByIds \u8fd4\u56de\u4e3a\u7a7a, paperId={}", (Object)paperId);
-            jsonResult.setFailBusinessError("\u83b7\u53d6\u4efb\u52a1\u8bd5\u5377\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            LOGGER.error("MkSerTaskServiceImpl:paper_findByIds 返回为空, paperId={}", (Object)paperId);
+            jsonResult.setFailBusinessError("获取任务试卷失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
             return false;
         }
         AiResPaperInfo aiResPaperInfo = aiResPaperInfos.get(0);
@@ -3046,14 +3046,14 @@ implements MkTaskService {
             paperCreateData = localPaperInfo.getCreateDate();
         }
         if (!needUpdate) {
-            LOGGER.info("\u8bd5\u5377\u5305{}\uff0c\u672c\u5730\u5df2\u7ecf\u5b58\u5728\uff0c\u542f\u7528\u672c\u5730\u7f13\u5b58\u8bd5\u5377\u3002", (Object)paperCode);
+            LOGGER.info("试卷包{}，本地已经存在，启用本地缓存试卷。", (Object)paperCode);
             if (firstPaperInfoMap.isEmpty()) {
                 firstPaperInfoMap.put("paperId", paperId);
                 firstPaperInfoMap.put("personalPaperType", personalPaperType);
             }
             return true;
         }
-        LOGGER.info("\u5f00\u59cb\u4e0b\u8f7d\u8003\u8bd5\u5305\uff0c\u8bd5\u5377\u540d\u79f0:{}\uff0c\u8bd5\u5377code:{}", (Object)paperName, (Object)paperCode);
+        LOGGER.info("开始下载考试包，试卷名称:{}，试卷code:{}", (Object)paperName, (Object)paperCode);
         JSONArray itemIdsList = JSONArray.parseArray(aiResPaperInfo.getItems());
         ArrayList<String> itemIds = new ArrayList<String>();
         for (Object object : itemIdsList) {
@@ -3062,10 +3062,10 @@ implements MkTaskService {
         }
         long itemsStart = System.currentTimeMillis();
         List<MkItemConvertDto> itemsLst = this.getItemsInfo(itemIds, paperTemplateCode);
-        LOGGER.info("[\u8017\u65f6\u7edf\u8ba1] handleSinglePaper \u83b7\u53d6\u5e76\u8f6c\u6362\u8bd5\u9898 paperCode={} \u8017\u65f6={}ms, \u8bd5\u9898\u6570={}", paperCode, System.currentTimeMillis() - itemsStart, itemIds.size());
+        LOGGER.info("[耗时统计] handleSinglePaper 获取并转换试题 paperCode={} 耗时={}ms, 试题数={}", paperCode, System.currentTimeMillis() - itemsStart, itemIds.size());
         if (itemsLst.isEmpty()) {
-            LOGGER.error("MkSerTaskServiceImpl:handleSinglePaper Error, massage={}", (Object)"\u672a\u83b7\u53d6\u5230\u8bd5\u9898\uff01");
-            jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            LOGGER.error("MkSerTaskServiceImpl:handleSinglePaper Error, massage={}", (Object)"未获取到试题！");
+            jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
             return false;
         }
         String downloadUrl = String.format("%spaper.zip%s", baseUrl, baseSign);
@@ -3081,22 +3081,22 @@ implements MkTaskService {
         }
         long downloadStart = System.currentTimeMillis();
         HttpUtil.httpGet(downloadUrl, saveTempZip);
-        LOGGER.info("[\u8017\u65f6\u7edf\u8ba1] handleSinglePaper \u4e0b\u8f7d\u8bd5\u5377\u5305paper.zip paperCode={} \u8017\u65f6={}ms", (Object)paperCode, (Object)(System.currentTimeMillis() - downloadStart));
+        LOGGER.info("[耗时统计] handleSinglePaper 下载试卷包paper.zip paperCode={} 耗时={}ms", (Object)paperCode, (Object)(System.currentTimeMillis() - downloadStart));
         String zipPwd = CommUtils.getZipPassword(new File(saveTempZip));
         long deCompressStart = System.currentTimeMillis();
         if (!Zip4jUtils.deCompress(saveTempZip, saveTempPath, zipPwd)) {
-            LOGGER.error("MkSerTaskServiceImpl:handleSinglePaper Error, massage={}", (Object)"\u8bd5\u5377\u5305\u4e0d\u5b8c\u6574\u6216\u89e3\u538b\u5931\u8d25\uff01");
-            jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            LOGGER.error("MkSerTaskServiceImpl:handleSinglePaper Error, massage={}", (Object)"试卷包不完整或解压失败！");
+            jsonResult.setFailBusinessError("任务下载失败，请重新下载；若仍无法解决，请联系服务人员处理。");
             com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(saveTempPath);
             return false;
         }
-        LOGGER.info("[\u8017\u65f6\u7edf\u8ba1] handleSinglePaper \u89e3\u538b\u8bd5\u5377\u5305 paperCode={} \u8017\u65f6={}ms", (Object)paperCode, (Object)(System.currentTimeMillis() - deCompressStart));
+        LOGGER.info("[耗时统计] handleSinglePaper 解压试卷包 paperCode={} 耗时={}ms", (Object)paperCode, (Object)(System.currentTimeMillis() - deCompressStart));
         com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(saveTempZip);
         String paperFilesPath = saveTempPath + File.separator + paperId + File.separator;
         String universalFile = paperFilesPath + "universal.json";
         if (!com.iflytek.utp.commons.util.FileUtils.exist(universalFile)) {
-            LOGGER.error("MkSerTaskServiceImpl:handleSinglePaper Error,massage= \u7f3a\u5931universal.json\u6587\u4ef6\uff01");
-            jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            LOGGER.error("MkSerTaskServiceImpl:handleSinglePaper Error,massage= 缺失universal.json文件！");
+            jsonResult.setFailBusinessError("任务下载失败，请尝试重新下载；若仍无法解决，请联系服务人员处理。");
             return false;
         }
         for (MkItemConvertDto mkItemConvertDto : itemsLst) {
@@ -3110,11 +3110,11 @@ implements MkTaskService {
         String curPaperPwd = KernelUtil.encryptSecretKey(paperCode, randomSalt);
         long compressStart = System.currentTimeMillis();
         if (!KernelUtil.compress(paperFilesPath + "*", savePath, curPaperPwd, "7z").booleanValue()) {
-            LOGGER.error("MkSerTaskServiceImpl:handleSinglePaper Error,massage=\u672c\u5730\u8bd5\u5377\u4f7f\u7528\u52a8\u6001\u5bc6\u7801\u52a0\u5bc6\u5931\u8d25\uff01");
-            jsonResult.setFailBusinessError("\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u4e0b\u8f7d\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            LOGGER.error("MkSerTaskServiceImpl:handleSinglePaper Error,massage=本地试卷使用动态密码加密失败！");
+            jsonResult.setFailBusinessError("任务下载失败，请尝试重新下载；若仍无法解决，请联系服务人员处理。");
             return false;
         }
-        LOGGER.info("[\u8017\u65f6\u7edf\u8ba1] handleSinglePaper \u538b\u7f29paperitem.zip paperCode={} \u8017\u65f6={}ms", (Object)paperCode, (Object)(System.currentTimeMillis() - compressStart));
+        LOGGER.info("[耗时统计] handleSinglePaper 压缩paperitem.zip paperCode={} 耗时={}ms", (Object)paperCode, (Object)(System.currentTimeMillis() - compressStart));
         Date paperModifiedDate = new Date(paperFile.lastModified());
         String paperModifiedStr = DateUtils.getStringDate(paperModifiedDate, "yyy-MM-dd HH:mm:ss");
         ExamInfoPaper examInfoPaper = new ExamInfoPaper();
@@ -3141,7 +3141,7 @@ implements MkTaskService {
             firstPaperInfoMap.put("paperId", paperId);
             firstPaperInfoMap.put("personalPaperType", personalPaperType);
         }
-        LOGGER.info("\u4e0b\u8f7d\u66f4\u65b0\u8bd5\u5377\u5305\u5b8c\u6bd5\u3002\u8bd5\u5377code{}", (Object)paperCode);
+        LOGGER.info("下载更新试卷包完毕。试卷code{}", (Object)paperCode);
         return true;
     }
 
@@ -3155,8 +3155,8 @@ implements MkTaskService {
             JsonResult<String> itemListResult = MkConfig.ApiRequestUtil.PostForm("/jk/ems/v1/item/findByIds", MkConfig.Token, itemsParamStr, 1);
             Integer itemListResultCode = itemListResult.getCode();
             if (!itemListResultCode.equals(JsonResponseStatus.SUCCESS.getCode())) {
-                LOGGER.error("MkSerTaskServiceImpl: \u83b7\u53d6\u8bd5\u9898\u5217\u8868 Error,code={},massage={}", (Object)itemListResultCode, (Object)itemListResult.getMessage());
-                String tipsMsg = "\u83b7\u53d6\u8bd5\u5377\u8bd5\u9898\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002";
+                LOGGER.error("MkSerTaskServiceImpl: 获取试题列表 Error,code={},massage={}", (Object)itemListResultCode, (Object)itemListResult.getMessage());
+                String tipsMsg = "获取试卷试题失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。";
                 try {
                     JSONObject resultObj = JSONObject.parseObject(itemListResult.getMessage());
                     if (resultObj != null && "QM-1000".equals(resultObj.get("ErrorCode"))) {
@@ -3184,10 +3184,10 @@ implements MkTaskService {
             JsonResult<String> convertItemListResult = MkConfig.ApiRequestUtil.PostForm("/jk/resmake/paperitem/converterItem", MkConfig.Token, convertItemsParamStr, 1);
             Integer convertItemListResultCode = convertItemListResult.getCode();
             if (!convertItemListResultCode.equals(JsonResponseStatus.SUCCESS.getCode())) {
-                LOGGER.error("MkSerTaskServiceImpl: \u8bd5\u5377\u683c\u5f0f\u8f6c\u6362 Error,code={},massage={}", (Object)convertItemListResultCode, (Object)convertItemListResult.getMessage());
+                LOGGER.error("MkSerTaskServiceImpl: 试卷格式转换 Error,code={},massage={}", (Object)convertItemListResultCode, (Object)convertItemListResult.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(convertItemListResult.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    throw new BusinessError("\u8bd5\u5377\u8bd5\u9898\u8f6c\u6362\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    throw new BusinessError("试卷试题转换失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 }
                 throw new BusinessError(resultObj.get("ErrorMessage").toString());
             }
@@ -3209,19 +3209,19 @@ implements MkTaskService {
         try {
             String paperId;
             if (!universalFile.exists()) {
-                LOGGER.error("MkSerTaskServiceImpl:writeItemXmlFiles Error,path={},message=\u7f3a\u5931universal.json\u6587\u4ef6\uff01", (Object)universalFile);
+                LOGGER.error("MkSerTaskServiceImpl:writeItemXmlFiles Error,path={},message=缺失universal.json文件！", (Object)universalFile);
                 return false;
             }
             JSONObject universalJson = JSONObject.parseObject(com.iflytek.utp.commons.util.FileUtils.readFileToString(universalFile, "utf-8"));
             String string = paperId = universalJson == null ? null : universalJson.getString("id");
             if (universalJson == null) {
-                LOGGER.error("MkSerTaskServiceImpl:writeItemXmlFiles Error,path={},message=universal.json\u89e3\u6790\u5931\u8d25\uff01", (Object)universalFile);
+                LOGGER.error("MkSerTaskServiceImpl:writeItemXmlFiles Error,path={},message=universal.json解析失败！", (Object)universalFile);
                 return false;
             }
             String paperTemplateCode = universalJson.getString("templateCode");
             JSONArray itemArr = universalJson.getJSONArray("items");
             if (itemArr == null || itemArr.isEmpty()) {
-                LOGGER.error("MkSerTaskServiceImpl:writeItemXmlFiles Error,paperId={},message=universal.json\u4e2d\u672a\u53d6\u5230\u8bd5\u9898\u5217\u8868\uff01", (Object)paperId);
+                LOGGER.error("MkSerTaskServiceImpl:writeItemXmlFiles Error,paperId={},message=universal.json中未取到试题列表！", (Object)paperId);
                 return false;
             }
             ArrayList<String> itemIds = new ArrayList<String>(itemArr.size());
@@ -3230,7 +3230,7 @@ implements MkTaskService {
             }
             List<MkItemConvertDto> itemsLst = this.getItemsInfo(itemIds, paperTemplateCode);
             if (itemsLst.isEmpty()) {
-                LOGGER.error("MkSerTaskServiceImpl:writeItemXmlFiles Error,paperId={},message=\u672a\u83b7\u53d6\u5230\u8bd5\u9898\u8f6c\u6362\u7ed3\u679c\uff01", (Object)paperId);
+                LOGGER.error("MkSerTaskServiceImpl:writeItemXmlFiles Error,paperId={},message=未获取到试题转换结果！", (Object)paperId);
                 return false;
             }
             for (MkItemConvertDto dto : itemsLst) {
@@ -3281,20 +3281,20 @@ implements MkTaskService {
             JSONObject flowGCH = JSONObject.parseObject(templateInfo.getPaperFlowGCH());
             String string = xmlPath = flowGCH == null ? null : flowGCH.getString("xmlPath");
             if (StringUtils.isNullOrEmpty(xmlPath).booleanValue() || !xmlPath.contains("/")) {
-                LOGGER.warn("[CSS] paperFlowGCH.xmlPath \u7f3a\u5931\u6216\u65e0\u76ee\u5f55\u5c42\u7ea7\uff0c\u8df3\u8fc7\u6837\u5f0f\u8868\u4e0b\u8f7d, xmlPath={}", (Object)xmlPath);
+                LOGGER.warn("[CSS] paperFlowGCH.xmlPath 缺失或无目录层级，跳过样式表下载, xmlPath={}", (Object)xmlPath);
                 return;
             }
             String cssPath = xmlPath.substring(0, xmlPath.lastIndexOf(47) + 1) + "assessmentTest.css";
             boolean present = HttpUtil.httpGetFileIfPresent(templateInfo.getBaseUrl() + cssPath + templateInfo.getBaseSign(), cssSavePath);
             if (!present) {
-                LOGGER.warn("[CSS] \u8fdc\u7aef\u4e0d\u5b58\u5728\u6837\u5f0f\u8868\uff0c\u8df3\u8fc7, cssPath={}", (Object)cssPath);
+                LOGGER.warn("[CSS] 远端不存在样式表，跳过, cssPath={}", (Object)cssPath);
                 return;
             }
             File cssFile = new File(cssSavePath);
-            LOGGER.info("[CSS] \u6837\u5f0f\u8868\u4e0b\u8f7d\u5b8c\u6210, cssPath={}, \u843d\u4f4d={}, size={}B", cssPath, cssSavePath, cssFile.length());
+            LOGGER.info("[CSS] 样式表下载完成, cssPath={}, 落位={}, size={}B", cssPath, cssSavePath, cssFile.length());
         }
         catch (Exception e) {
-            LOGGER.warn("[CSS] \u6837\u5f0f\u8868\u4e0b\u8f7d\u5931\u8d25\uff0c\u4e0d\u963b\u65ad\u4efb\u52a1\u4e0b\u8f7d, taskId={}, massage={}", taskId, e.getMessage(), e);
+            LOGGER.warn("[CSS] 样式表下载失败，不阻断任务下载, taskId={}, massage={}", taskId, e.getMessage(), e);
             com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(new File(cssSavePath));
         }
     }
@@ -3308,11 +3308,11 @@ implements MkTaskService {
             com.iflytek.utp.commons.util.FileUtils.createNotExistsDirs(sourceMkTaskDir);
             String randomPwd = KernelUtil.encryptSecretKey(templateId, salt);
             if (!KernelUtil.unCompress(unzipPaperFlowPath + "paperflow.zip", tempUnzipFlowPath, randomPwd).booleanValue()) {
-                LOGGER.error("MkSerTaskServiceImpl:handleTemplate Error,Massage:{}", (Object)"\u672c\u5730flow\u5305\u89e3\u538b\u5931\u8d25\uff01");
+                LOGGER.error("MkSerTaskServiceImpl:handleTemplate Error,Massage:{}", (Object)"本地flow包解压失败！");
                 return false;
             }
             com.iflytek.utp.commons.util.FileUtils.copyDir(Constants.ResourceContants.RESOURCE_MKTEMPLATE, sourceMkTaskDir);
-            LOGGER.info("\u5f00\u59cb\u5904\u7406\u6d41\u7a0b\u6a21\u7248");
+            LOGGER.info("开始处理流程模版");
             String paperStructureWovPth = tempUnzipFlowPath + "PaperStructure" + File.separator + "wov";
             String destUpkPath = examDatePaperDir + File.separator + "Modules";
             String commonResPath = examDatePaperDir + File.separator + "PaperStructure";
@@ -3334,7 +3334,7 @@ implements MkTaskService {
                 String taskDbPath = sourceMkTaskDir + File.separator + "Task.db3";
                 boolean setConfigResult = this.configDao.setConfiguration(configMap, taskDbPath, this.taskPassword);
                 if (!setConfigResult) {
-                    LOGGER.error("MkSerTaskServiceImpl:handleTemplate Error, massage={}", (Object)"task.db3=>Configuration\u8868\u63d2\u5165\u5931\u8d25");
+                    LOGGER.error("MkSerTaskServiceImpl:handleTemplate Error, massage={}", (Object)"task.db3=>Configuration表插入失败");
                     return false;
                 }
             }
@@ -3414,7 +3414,7 @@ implements MkTaskService {
                 schemaContent = document.asXML();
             }
             catch (DocumentException e) {
-                LOGGER.error("\u542c\u529b\u3001\u53e3\u8bed\u6a21\u5f0fschema\u89e3\u6790\u5931\u8d25: {}", (Object)e.getMessage(), (Object)e);
+                LOGGER.error("听力、口语模式schema解析失败: {}", (Object)e.getMessage(), (Object)e);
             }
         }
         return schemaContent;
@@ -3435,10 +3435,10 @@ implements MkTaskService {
             Date threeMonthsAgo = calendar.getTime();
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
             String threeMonthsAgoStr = sdf.format(threeMonthsAgo);
-            LOGGER.info("\u5f00\u59cb\u6e05\u9664\u5386\u53f2\u4efb\u52a1\uff0c\u6e05\u9664\u65f6\u95f4\u70b9\uff1a{}", (Object)threeMonthsAgoStr);
+            LOGGER.info("开始清除历史任务，清除时间点：{}", (Object)threeMonthsAgoStr);
             List<Map<String, Object>> historyTasks = this.examInfoDao.listHistoryTasks(7, threeMonthsAgoStr);
             List<String> taskIdsToDelete = historyTasks.stream().map(task -> (String)task.get("TaskId")).filter(taskId -> taskId != null && !taskId.isEmpty()).collect(Collectors.toList());
-            LOGGER.info("\u627e\u5230 {} \u4e2a\u9700\u8981\u6e05\u9664\u7684\u5386\u53f2\u4efb\u52a1", (Object)taskIdsToDelete.size());
+            LOGGER.info("找到 {} 个需要清除的历史任务", (Object)taskIdsToDelete.size());
             for (String taskId2 : taskIdsToDelete) {
                 String taskDir = Constants.ResourceContants.RESOURCE_KDXF + File.separator + taskId2;
                 File[] taskDirFile = new File(taskDir);
@@ -3448,10 +3448,10 @@ implements MkTaskService {
                 if (deleted) {
                     ++clearedTaskCount;
                     clearedSize += dirSize;
-                    LOGGER.info("\u5220\u9664\u4efb\u52a1\u76ee\u5f55\u6210\u529f\uff1a{}, \u5927\u5c0f\uff1a{} bytes", (Object)taskDir, (Object)dirSize);
+                    LOGGER.info("删除任务目录成功：{}, 大小：{} bytes", (Object)taskDir, (Object)dirSize);
                     continue;
                 }
-                LOGGER.warn("\u5220\u9664\u4efb\u52a1\u76ee\u5f55\u5931\u8d25\uff1a{}", (Object)taskDir);
+                LOGGER.warn("删除任务目录失败：{}", (Object)taskDir);
             }
             String historyDir = Constants.ResourceContants.ROOT_PATH + File.separator + "~History";
             File historyDirFile = new File(historyDir);
@@ -3469,13 +3469,13 @@ implements MkTaskService {
                         if (deleted) {
                             ++clearedHistoryCount;
                             clearedSize += folderSize;
-                            LOGGER.info("\u5220\u9664\u5386\u53f2\u5907\u4efd\u6210\u529f\uff1a{}, \u5927\u5c0f\uff1a{} bytes", (Object)folderName, (Object)folderSize);
+                            LOGGER.info("删除历史备份成功：{}, 大小：{} bytes", (Object)folderName, (Object)folderSize);
                             continue;
                         }
-                        LOGGER.warn("\u5220\u9664\u5386\u53f2\u5907\u4efd\u5931\u8d25\uff1a{}", (Object)folderName);
+                        LOGGER.warn("删除历史备份失败：{}", (Object)folderName);
                     }
                     catch (Exception e) {
-                        LOGGER.warn("\u89e3\u6790\u5907\u4efd\u6587\u4ef6\u5939\u540d\u79f0\u5931\u8d25\uff1a{}", (Object)folderName);
+                        LOGGER.warn("解析备份文件夹名称失败：{}", (Object)folderName);
                     }
                 }
             }
@@ -3496,31 +3496,31 @@ implements MkTaskService {
                         if (deleted) {
                             ++clearedLogCount;
                             clearedSize += folderSize;
-                            LOGGER.info("\u5220\u9664\u5386\u53f2\u65e5\u5fd7\u6210\u529f\uff1a{}, \u5927\u5c0f\uff1a{} bytes", (Object)folderName, (Object)folderSize);
+                            LOGGER.info("删除历史日志成功：{}, 大小：{} bytes", (Object)folderName, (Object)folderSize);
                             continue;
                         }
-                        LOGGER.warn("\u5220\u9664\u5386\u53f2\u65e5\u5fd7\u5931\u8d25\uff1a{}", (Object)folderName);
+                        LOGGER.warn("删除历史日志失败：{}", (Object)folderName);
                     }
                     catch (Exception e) {
-                        LOGGER.warn("\u89e3\u6790\u65e5\u5fd7\u6587\u4ef6\u5939\u540d\u79f0\u5931\u8d25\uff1a{}", (Object)folderName);
+                        LOGGER.warn("解析日志文件夹名称失败：{}", (Object)folderName);
                     }
                 }
             }
             if (!taskIdsToDelete.isEmpty() && !(dbDeleted = this.examInfoDao.batchDeleteTask(taskIdsToDelete))) {
-                LOGGER.warn("\u4ece\u6570\u636e\u5e93\u5220\u9664\u4efb\u52a1\u8bb0\u5f55\u5931\u8d25");
+                LOGGER.warn("从数据库删除任务记录失败");
             }
             double clearedSizeMB = (double)clearedSize / 1048576.0;
-            String summaryMsg = String.format("\u6210\u529f\u6e05\u9664 %d \u4e2a\u5386\u53f2\u4efb\u52a1\u3001%d \u4e2a\u5386\u53f2\u5907\u4efd\u3001%d \u4e2a\u65e5\u5fd7\u6587\u4ef6\u5939\uff0c\u91ca\u653e\u7a7a\u95f4 %.2f MB", clearedTaskCount, clearedHistoryCount, clearedLogCount, clearedSizeMB);
-            LOGGER.info("\u5386\u53f2\u4efb\u52a1\u6e05\u9664\u5b8c\u6210 - {}", (Object)summaryMsg);
+            String summaryMsg = String.format("成功清除 %d 个历史任务、%d 个历史备份、%d 个日志文件夹，释放空间 %.2f MB", clearedTaskCount, clearedHistoryCount, clearedLogCount, clearedSizeMB);
+            LOGGER.info("历史任务清除完成 - {}", (Object)summaryMsg);
             result.setData(true);
             result.setSuccess(true);
             result.setMessage(summaryMsg);
         }
         catch (Exception e) {
-            LOGGER.error("\u6e05\u9664\u5386\u53f2\u4efb\u52a1\u5931\u8d25", e);
+            LOGGER.error("清除历史任务失败", e);
             result.setData(false);
             result.setSuccess(false);
-            result.setMessage("\u6e05\u9664\u5386\u53f2\u4efb\u52a1\u5931\u8d25\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            result.setMessage("清除历史任务失败；若仍无法解决，请联系服务人员处理。");
         }
         return result;
     }

@@ -115,13 +115,13 @@ public class EnvironmentCheckController {
     public JsonResult addCheckDataNL(@RequestBody CheckReport checkReport) {
         JsonResult result = new JsonResult();
         if (StringUtils.isEmpty(checkReport.getEcpKey())) {
-            throw new BusinessError("\u672a\u83b7\u53d6\u5230Mac\u5730\u5740");
+            throw new BusinessError("未获取到Mac地址");
         }
         if (Objects.isNull(checkReport.getType())) {
-            throw new BusinessError("\u672a\u83b7\u53d6\u5230\u673a\u5668\u7c7b\u578b");
+            throw new BusinessError("未获取到机器类型");
         }
         if (checkReport.getType() != 0 && checkReport.getType() != 1) {
-            throw new BusinessError("\u673a\u5668\u7c7b\u578b\u8bbe\u7f6e\u9519\u8bef");
+            throw new BusinessError("机器类型设置错误");
         }
         this.environmentCheckService.addCheckData(checkReport);
         result.setSuccess();
@@ -131,7 +131,7 @@ public class EnvironmentCheckController {
     @PostMapping(value={"/addDogNum"})
     public void addDogNum(@RequestParam(value="ecpKey") String ecpKey) {
         if (StringUtils.isEmpty(ecpKey)) {
-            throw new BusinessError("MAC\u5730\u5740\u4e0d\u80fd\u4e3a\u7a7a");
+            throw new BusinessError("MAC地址不能为空");
         }
         this.environmentCheckService.addDogNum(ecpKey);
     }

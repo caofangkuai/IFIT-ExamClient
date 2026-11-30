@@ -19,7 +19,7 @@ implements Serializable {
     }
 
     public String toString() {
-        return "Progress{\u5df2\u8bfb\u53d6\u957f\u5ea6=" + this.bytesRead + ", \u603b\u957f\u5ea6=" + this.contentLength + ", items=" + this.items + '}';
+        return "Progress{已读取长度=" + this.bytesRead + ", 总长度=" + this.contentLength + ", items=" + this.items + '}';
     }
 
     public long getBytesRead() {

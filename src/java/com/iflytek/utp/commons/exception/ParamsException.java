@@ -9,7 +9,7 @@ import com.iflytek.utp.commons.exception.BusinessError;
 public class ParamsException
 extends BusinessError {
     public ParamsException() {
-        super("\u5fc5\u586b\u53c2\u6570\u4e3a\u7a7a");
+        super("必填参数为空");
     }
 
     public ParamsException(String key, String[] args) {

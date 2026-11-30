@@ -42,7 +42,7 @@ public class ApiRequestUtil {
         long startTime = System.currentTimeMillis();
         boolean bl = needLog = !this.isPollingApi(relativeUrl) || LogSampler.shouldLog(relativeUrl, 10);
         if (needLog) {
-            LOGGER.info("[API\u8c03\u7528] [\u5f00\u59cb] \u5730\u5740={}", (Object)relativeUrl);
+            LOGGER.info("[API调用] [开始] 地址={}", (Object)relativeUrl);
         }
         JsonResult<String> jsonResult = new JsonResult<String>();
         try {
@@ -78,23 +78,23 @@ public class ApiRequestUtil {
             String strResult = HttpUtil.doPostJson(_host + postUrl, param, headers);
             JSONObject jsonObject = JSONObject.parseObject(strResult);
             if (needLog) {
-                LOGGER.info("[API\u8c03\u7528] [\u7ed3\u675f] \u5730\u5740={} \u8017\u65f6={}ms statusCode={}", relativeUrl, System.currentTimeMillis() - startTime, jsonObject == null ? "null" : jsonObject.getString("statusCode"));
+                LOGGER.info("[API调用] [结束] 地址={} 耗时={}ms statusCode={}", relativeUrl, System.currentTimeMillis() - startTime, jsonObject == null ? "null" : jsonObject.getString("statusCode"));
             }
             if (jsonObject == null) {
-                LOGGER.error("ApiRequestUtil:PostForm:\u5730\u5740={},\u54cd\u5e94\u4e3a\u7a7a\u6216\u975eJSON,\u539f\u59cb\u54cd\u5e94=[{}]", (Object)relativeUrl, (Object)strResult);
+                LOGGER.error("ApiRequestUtil:PostForm:地址={},响应为空或非JSON,原始响应=[{}]", (Object)relativeUrl, (Object)strResult);
                 HashMap<String, String> errMap = new HashMap<String, String>();
                 errMap.put("ErrorCode", "QM-EMPTY");
-                errMap.put("ErrorMessage", "\u8d44\u6e90\u63a5\u53e3\u8fd4\u56de\u7a7a\u54cd\u5e94");
+                errMap.put("ErrorMessage", "资源接口返回空响应");
                 jsonResult.setFailBusinessError(JsonUtil.toJsonString(errMap));
                 return jsonResult;
             }
             if (jsonObject.getString("statusCode").equals("1")) {
                 jsonResult.setSuccess(jsonObject.getString("data"));
             } else if (requestCount > 3) {
-                LOGGER.error("ApiRequestUtil:PostForm:errCode:{},Msg:\u91cd\u5237Token\u5931\u8d25\u3002", (Object)jsonObject.getString("statusCode"));
+                LOGGER.error("ApiRequestUtil:PostForm:errCode:{},Msg:重刷Token失败。", (Object)jsonObject.getString("statusCode"));
                 HashMap<String, String> errMap = new HashMap<String, String>();
                 errMap.put("ErrorCode", "SHD-0112");
-                errMap.put("ErrorMessage", "token\u83b7\u53d6\u5931\u8d25");
+                errMap.put("ErrorMessage", "token获取失败");
                 jsonResult.setFailBusinessError(JsonUtil.toJsonString(errMap));
                 MkConfig.Token = "";
             } else {
@@ -102,7 +102,7 @@ public class ApiRequestUtil {
                     if (!this.FlushToken().booleanValue()) {
                         HashMap<String, String> errMap = new HashMap<String, String>();
                         errMap.put("ErrorCode", "SHD-0112");
-                        errMap.put("ErrorMessage", "token\u83b7\u53d6\u5931\u8d25");
+                        errMap.put("ErrorMessage", "token获取失败");
                         jsonResult.setFailBusinessError(JsonUtil.toJsonString(errMap));
                     }
                     return this.PostForm(relativeUrl, MkConfig.Token, param, ++requestCount);
@@ -115,8 +115,8 @@ public class ApiRequestUtil {
             }
         }
         catch (Throwable e) {
-            LOGGER.error("ApiRequestUtil:PostForm:errCode:-1,\u5730\u5740={},\u8017\u65f6={}ms,Msg:{}", relativeUrl, System.currentTimeMillis() - startTime, e.getMessage(), e);
-            jsonResult.setFailSystemError("\u7f51\u7edc\u8bf7\u6c42\u5f02\u5e38," + e.getMessage());
+            LOGGER.error("ApiRequestUtil:PostForm:errCode:-1,地址={},耗时={}ms,Msg:{}", relativeUrl, System.currentTimeMillis() - startTime, e.getMessage(), e);
+            jsonResult.setFailSystemError("网络请求异常," + e.getMessage());
         }
         return jsonResult;
     }
@@ -129,7 +129,7 @@ public class ApiRequestUtil {
             return false;
         }
         MkConfig.Token = newToken = result.getData();
-        LOGGER.info("[FlushToken]\u5237\u65b0token:{}", (Object)newToken);
+        LOGGER.info("[FlushToken]刷新token:{}", (Object)newToken);
         return true;
     }
 

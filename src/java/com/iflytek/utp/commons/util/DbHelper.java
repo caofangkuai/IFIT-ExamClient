@@ -45,7 +45,7 @@ public class DbHelper {
                 threadLocal.remove();
             }
             catch (SQLException throwables) {
-                LOGGER.error("\u5173\u95eddb\u8fde\u63a5\u5f02\u5e38\uff1b" + throwables.getMessage());
+                LOGGER.error("关闭db连接异常；" + throwables.getMessage());
             }
         }
     }
@@ -75,10 +75,10 @@ public class DbHelper {
             }
             catch (SQLException throwables) {
                 LOGGER.error(throwables.getMessage());
-                throw new BusinessError("\u63d2\u5165\u5f02\u5e38\uff01");
+                throw new BusinessError("插入异常！");
             }
             LOGGER.error(e.getMessage());
-            throw new BusinessError("\u63d2\u5165\u5f02\u5e38\uff01");
+            throw new BusinessError("插入异常！");
         }
         finally {
             try {
@@ -147,7 +147,7 @@ public class DbHelper {
         }
         catch (SQLException e) {
             LOGGER.error(e.getMessage());
-            throw new BusinessError("\u67e5\u8be2\u6216\u8f6c\u6362\u6570\u636e\u5f02\u5e38\uff01");
+            throw new BusinessError("查询或转换数据异常！");
         }
         finally {
             try {
@@ -199,7 +199,7 @@ public class DbHelper {
         }
         catch (SQLException e) {
             LOGGER.error(e.getMessage());
-            throw new BusinessError("\u67e5\u8be2\u6216\u8f6c\u6362\u6570\u636e\u5f02\u5e38\uff01");
+            throw new BusinessError("查询或转换数据异常！");
         }
         finally {
             try {
@@ -240,7 +240,7 @@ public class DbHelper {
         }
         catch (SQLException e) {
             LOGGER.error(e.getMessage());
-            throw new BusinessError("\u67e5\u8be2\u6570\u91cf\u5f02\u5e38\uff01");
+            throw new BusinessError("查询数量异常！");
         }
         finally {
             try {

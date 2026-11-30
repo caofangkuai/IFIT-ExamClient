@@ -6,13 +6,13 @@ package com.iflytek.utp.dao.pojo;
 import javax.validation.constraints.NotNull;
 
 public class LoginParams {
-    @NotNull(message="\u7528\u6237\u540d\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotNull(message="\u7528\u6237\u540d\u4e0d\u80fd\u4e3a\u7a7a") String username;
-    @NotNull(message="\u5bc6\u7801\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotNull(message="\u5bc6\u7801\u4e0d\u80fd\u4e3a\u7a7a") String password;
+    @NotNull(message="用户名不能为空")
+    private @NotNull(message="用户名不能为空") String username;
+    @NotNull(message="密码不能为空")
+    private @NotNull(message="密码不能为空") String password;
     private String validCode;
-    @NotNull(message="\u5bc6\u7801\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotNull(message="\u5bc6\u7801\u4e0d\u80fd\u4e3a\u7a7a") Integer type;
+    @NotNull(message="密码不能为空")
+    private @NotNull(message="密码不能为空") Integer type;
 
     public String toString() {
         return "LoginParams{username='" + this.username + '\'' + ", validCode='" + this.validCode + '\'' + ", type=" + this.type + '}';

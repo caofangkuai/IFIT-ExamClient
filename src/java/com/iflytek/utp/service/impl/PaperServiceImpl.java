@@ -80,21 +80,21 @@ implements PaperService {
             if (task != null) {
                 List<ExamBatch> examingBatchList = this.examBatchDao.getExamingBatch(taskId);
                 if (task.getStatus().equals(Constants.TaskStatus.EXAMING) || task.getStatus().equals(Constants.TaskStatus.EXAMED) || CollectionUtils.isNotEmpty(examingBatchList)) {
-                    throw new BusinessError("\u8fdb\u884c\u4e2d\u6216\u5df2\u7ed3\u675f\u7684\u4efb\u52a1\uff0c\u4e0d\u80fd\u5220\u9664\u8bd5\u5377\uff01");
+                    throw new BusinessError("进行中或已结束的任务，不能删除试卷！");
                 }
                 try {
                     String paperPath = Constants.ResourceContants.RESOURCE_KDXF + File.separator + task.getTaskId() + File.separator + "Papers";
                     FileUtils.deleteFolderOrFile(paperPath);
                     if (!this.examInfoDao.updatePaperStatus(task.getTaskId(), "", false)) {
-                        throw new BusinessError("\u66f4\u65b0\u8bd5\u5377\u72b6\u6001\u5931\u8d25");
+                        throw new BusinessError("更新试卷状态失败");
                     }
                     break block5;
                 }
                 catch (Exception e) {
-                    throw new BusinessError("\u5220\u9664\u8bd5\u5377\u5305\u5931\u8d25");
+                    throw new BusinessError("删除试卷包失败");
                 }
             }
-            throw new BusinessError("\u4efb\u52a1Id\u4e0d\u5b58\u5728");
+            throw new BusinessError("任务Id不存在");
         }
         return true;
     }
@@ -103,7 +103,7 @@ implements PaperService {
     public List<PaperPackageVo> getPaperPackage(String taskId) {
         List<PaperGroup> list = this.paperDao.getPaperGroup(taskId);
         if (CollectionUtils.isEmpty(list)) {
-            throw new BusinessError("\u672a\u627e\u5230\u76f8\u5173\u8bd5\u5377\u7ec4");
+            throw new BusinessError("未找到相关试卷组");
         }
         ArrayList<PaperPackageVo> paperPackageVos = Lists.newArrayList();
         List<PaperList> allPapers = this.paperDao.getAllPapers(taskId);

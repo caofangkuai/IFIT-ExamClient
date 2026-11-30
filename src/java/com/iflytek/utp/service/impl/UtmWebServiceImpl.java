@@ -91,11 +91,11 @@ implements UtmWebService {
     private ManagerCenters getUtmManagerCenter() {
         List<ManagerCenters> managerCentersList = this.loginDao.getCenterByType(PackagePathUtil.getExamInfoPath(), 0);
         if (CollectionUtils.isEmpty(managerCentersList)) {
-            throw new BusinessError("\u8bf7\u914d\u7f6e\u7ba1\u7406\u4e2d\u5fc3\u5730\u5740\uff01");
+            throw new BusinessError("请配置管理中心地址！");
         }
         String address = managerCentersList.get(0).getAddress();
         if (StringUtils.isEmpty(address)) {
-            throw new BusinessError("\u672a\u914d\u7f6e\u5728\u7ebf\u767b\u5f55\u5730\u5740\uff01");
+            throw new BusinessError("未配置在线登录地址！");
         }
         return managerCentersList.get(0);
     }
@@ -110,7 +110,7 @@ implements UtmWebService {
         if ("1000".equals(jsonObject.getString("code"))) {
             return jsonObject.getJSONObject("data");
         }
-        LOGGER.error("\u5f02\u5e38\u4fe1\u606fcode{}\uff1a{}", (Object)jsonObject.getString("code"), (Object)jsonObject.getString("message"));
+        LOGGER.error("异常信息code{}：{}", (Object)jsonObject.getString("code"), (Object)jsonObject.getString("message"));
         throw new BusinessError(jsonObject.getString("message"));
     }
 
@@ -120,7 +120,7 @@ implements UtmWebService {
         if ("1000".equals(jsonObject.getString("code"))) {
             return jsonObject.getJSONObject("data");
         }
-        LOGGER.error("\u5f02\u5e38\u4fe1\u606fcode{}\uff1a{}", (Object)jsonObject.getString("code"), (Object)jsonObject.getString("message"));
+        LOGGER.error("异常信息code{}：{}", (Object)jsonObject.getString("code"), (Object)jsonObject.getString("message"));
         throw new BusinessError(jsonObject.getString("message"));
     }
 
@@ -131,7 +131,7 @@ implements UtmWebService {
             String dataStr = jsonObject.getString("data");
             return JSON.parseObject(dataStr, tClass);
         }
-        LOGGER.error("\u5f02\u5e38\u4fe1\u606fcode{}\uff1a{}", (Object)jsonObject.getString("code"), (Object)jsonObject.getString("message"));
+        LOGGER.error("异常信息code{}：{}", (Object)jsonObject.getString("code"), (Object)jsonObject.getString("message"));
         throw new BusinessError(jsonObject.getString("message"));
     }
 }

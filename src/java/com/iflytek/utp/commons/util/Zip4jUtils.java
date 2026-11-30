@@ -48,7 +48,7 @@ public class Zip4jUtils {
             return true;
         }
         catch (ZipException e) {
-            log.error(destFileName + "\u6587\u4ef6\u538b\u7f29\u5931\u8d25", e);
+            log.error(destFileName + "文件压缩失败", e);
             return false;
         }
     }
@@ -125,7 +125,7 @@ public class Zip4jUtils {
         ZipFile zFile = new ZipFile(zipFile);
         zFile.setFileNameCharset(charserStr);
         if (!zFile.isValidZipFile()) {
-            throw new ZipException("\u538b\u7f29\u6587\u4ef6\u4e0d\u5408\u6cd5,\u53ef\u80fd\u88ab\u635f\u574f.");
+            throw new ZipException("压缩文件不合法,可能被损坏.");
         }
         if (zFile.isEncrypted()) {
             zFile.setPassword(passwd.toCharArray());
@@ -156,7 +156,7 @@ public class Zip4jUtils {
         try {
             File zipFile = new File(zipFilePath);
             if (!zipFile.exists()) {
-                throw new ZipException("\u538b\u7f29\u6587\u4ef6\u4e0d\u5b58\u5728,\u53ef\u80fd\u88ab\u635f\u574f.");
+                throw new ZipException("压缩文件不存在,可能被损坏.");
             }
             Zip4jUtils.deCompress(zipFile, dest, passwd, "UTF-8");
         }
@@ -171,13 +171,13 @@ public class Zip4jUtils {
         try {
             File zipFile = new File(zipFilePath);
             if (!zipFile.exists()) {
-                throw new ZipException("\u538b\u7f29\u6587\u4ef6\u4e0d\u5b58\u5728,\u53ef\u80fd\u88ab\u635f\u574f.");
+                throw new ZipException("压缩文件不存在,可能被损坏.");
             }
             String charset = Zip4jUtils.detectZipCharset(zipFilePath);
             Zip4jUtils.deCompress(zipFile, dest, passwd, charset);
         }
         catch (ZipException e) {
-            log.error("[OEE][\u5c0f\u9898\u89e3\u538b] Zip4jUtil deCompress error, zip=" + zipFilePath, e);
+            log.error("[OEE][小题解压] Zip4jUtil deCompress error, zip=" + zipFilePath, e);
             return false;
         }
         return true;
@@ -209,7 +209,7 @@ lbl7:
                 }
             }
             catch (IOException e) {
-                Zip4jUtils.log.warn("[OEE][\u7f16\u7801\u68c0\u6d4b] {} \u68c0\u6d4b\u5931\u8d25\uff0c\u6309\u5b58\u91cf\u9ed8\u8ba4GBK\u5904\u7406: {}", (Object)zipFilePath, (Object)e.getMessage());
+                Zip4jUtils.log.warn("[OEE][编码检测] {} 检测失败，按存量默认GBK处理: {}", (Object)zipFilePath, (Object)e.getMessage());
                 return "GBK";
             }
         }
@@ -223,18 +223,18 @@ lbl-1000:
 
             {
                 result = hasNonAsciiName != false ? "UTF-8" : "GBK";
-                Zip4jUtils.log.info("[OEE][\u7f16\u7801\u68c0\u6d4b] {} \u2192 {} (L2\u904d\u5386\u5b8c\u6210)", (Object)zipFilePath, (Object)result);
+                Zip4jUtils.log.info("[OEE][编码检测] {} → {} (L2遍历完成)", (Object)zipFilePath, (Object)result);
                 return result;
 lbl22:
                 // 2 sources
 
                 for (i = 0; i < name.length(); ++i) {
-                    if (name.charAt(i) <= '\u00ff') continue;
+                    if (name.charAt(i) <= 'ÿ') continue;
                     wide = true;
                     break;
                 }
                 if (wide) {
-                    Zip4jUtils.log.info("[OEE][\u7f16\u7801\u68c0\u6d4b] {} \u2192 UTF-8 (L0: \u6761\u76ee\u540d\u542bEFS\u5bbd\u5b57\u7b26)", (Object)zipFilePath);
+                    Zip4jUtils.log.info("[OEE][编码检测] {} → UTF-8 (L0: 条目名含EFS宽字符)", (Object)zipFilePath);
                     return "UTF-8";
                 }
                 raw = name.getBytes(StandardCharsets.ISO_8859_1);
@@ -242,7 +242,7 @@ lbl22:
                 hasNonAsciiName = true;
                 if (!Zip4jUtils.isValidUtf8(raw)) ** break;
                 continue;
-                Zip4jUtils.log.info("[OEE][\u7f16\u7801\u68c0\u6d4b] {} \u2192 GBK (L2: \u4e2d\u6587\u540d\u4e0d\u7b26\u5408UTF-8\u7ed3\u6784)", (Object)zipFilePath);
+                Zip4jUtils.log.info("[OEE][编码检测] {} → GBK (L2: 中文名不符合UTF-8结构)", (Object)zipFilePath);
                 return "GBK";
 lbl36:
                 // 1 sources

@@ -140,7 +140,7 @@ implements ExamineeService {
         examineeInfo.setExamineeId(examineeInfo.getExamineeId().toUpperCase());
         List<ExamineeInfo> examineeInfoList = this.examineeDao.getExamineeByExamineeId(taskId, examineeInfo.getExamineeId());
         if (CollectionUtils.isNotEmpty(examineeInfoList)) {
-            throw new BusinessError("\u8be5\u51c6\u8003\u8bc1\u53f7\u5df2\u5b58\u5728\uff01");
+            throw new BusinessError("该准考证号已存在！");
         }
         return this.examineeDao.saveOriginOnSite(taskId, examineeInfo);
     }
@@ -158,7 +158,7 @@ implements ExamineeService {
             for (OnSiteExcelTemplateVo vo : batchOnSiteList) {
                 this.isEmptyData(vo);
                 if (!batchMaps.containsKey(vo.getBatchNum())) {
-                    new BusinessError("\u4e0d\u5b58\u5728\u573a\u6b21\u7f16\u53f7\u4e3a[" + vo.getBatchNum() + "]\u7684\u573a\u6b21");
+                    new BusinessError("不存在场次编号为[" + vo.getBatchNum() + "]的场次");
                 }
                 if (examineesMap.containsKey(vo.getExamineeId())) {
                     examineeInfo = (ExamineeInfo)examineesMap.get(vo.getExamineeId());
@@ -175,29 +175,29 @@ implements ExamineeService {
             if (examineeInfo == null) {
                 return this.examineeDao.batchInsertOnSite(taskId, batchOnSiteList);
             }
-            throw new BusinessError("\u8868\u683c\u4e2d[" + examineeInfo.getExamineeId() + "]\u4e3a\u5df2\u5b58\u5728\u7684\u51c6\u8003\u8bc1\u53f7\uff01");
+            throw new BusinessError("表格中[" + examineeInfo.getExamineeId() + "]为已存在的准考证号！");
         }
-        throw new BusinessError("\u8868\u683c\u4e2d\u5b58\u5728\u91cd\u590d\u7684\u51c6\u8003\u8bc1\u53f7\uff01");
+        throw new BusinessError("表格中存在重复的准考证号！");
     }
 
     private void isEmptyData(OnSiteExcelTemplateVo vo) {
         if (StringUtils.isEmpty(vo.getExamineeId())) {
-            throw new BusinessError("\u8868\u683c\u4e2d\u51c6\u8003\u8bc1\u53f7\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("表格中准考证号不能为空！");
         }
         if (StringUtils.isEmpty(vo.getCardId())) {
-            throw new BusinessError("\u8868\u683c\u4e2d\u8bc1\u4ef6\u53f7\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("表格中证件号不能为空！");
         }
         if (StringUtils.isEmpty(vo.getExamineeName())) {
-            throw new BusinessError("\u8868\u683c\u4e2d\u59d3\u540d\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("表格中姓名不能为空！");
         }
         if (StringUtils.isEmpty(vo.getSchoolName())) {
-            throw new BusinessError("\u8868\u683c\u4e2d\u751f\u6e90\u6821\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("表格中生源校不能为空！");
         }
         if (vo.getBatchNum() == null) {
-            throw new BusinessError("\u8868\u683c\u4e2d" + (MkConfig.periodType.equals("1") ? "\u6d4b\u8bd5" : "\u8003\u8bd5") + "\u573a\u6b21\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("表格中" + (MkConfig.periodType.equals("1") ? "测试" : "考试") + "场次不能为空！");
         }
         if (vo.getGender() == null) {
-            throw new BusinessError("\u8868\u683c\u4e2d\u6027\u522b\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("表格中性别不能为空！");
         }
     }
 
@@ -219,10 +219,10 @@ implements ExamineeService {
         String taskId = this.configDao.getConfigByKey(this.examInfoPassword, PackagePathUtil.getExamInfoPath(), "TaskId");
         ExamBatch examBatch = this.examBatchService.currentBatchAndCount(taskId);
         if (Objects.isNull(examBatch)) {
-            throw new BusinessError((MkConfig.periodType.equals("1") ? "\u6d4b\u8bd5" : "\u8003\u8bd5") + "\u6279\u6b21\u4e0d\u5b58\u5728\uff01");
+            throw new BusinessError((MkConfig.periodType.equals("1") ? "测试" : "考试") + "批次不存在！");
         }
         if (!Constants.ResumeState.RESUME.equals(examineeDto.getResumeFlag()) && !Constants.BatchState.PREPARE.equals(examBatch.getBatchState())) {
-            throw new BusinessError("\u5f53\u524d\u9636\u6bb5\u7981\u6b62\u8003\u751f\u767b\u5f55\uff01");
+            throw new BusinessError("当前阶段禁止考生登录！");
         }
         ExamineeLoginVo examineeLoginVo = new ExamineeLoginVo();
         ExamineeInfo examineeById = this.examineeDao.getEnabledExamineeByExamineeId(taskId, examineeDto.getExamineeId().toUpperCase());
@@ -230,25 +230,25 @@ implements ExamineeService {
             RMap allLoginedMap;
             if (Constants.ExamResultFlag.SUCCEED_EXAM.equals(examineeById.getResultFlag())) {
                 if (MkConfig.periodType.equals("1")) {
-                    throw new BusinessError("\u8be5\u5b66\u751f\u5df2\u5b8c\u6210\u6d4b\u8bd5\uff0c\u4e0d\u5141\u8bb8\u91cd\u6d4b\uff01");
+                    throw new BusinessError("该学生已完成测试，不允许重测！");
                 }
-                throw new BusinessError("\u8be5\u8003\u751f\u5df2\u5b8c\u6210\u8003\u8bd5\uff0c\u4e0d\u5141\u8bb8\u91cd\u8003\uff01");
+                throw new BusinessError("该考生已完成考试，不允许重考！");
             }
             if (Constants.ExamResultFlag.RECOVER_EXAM.equals(examineeById.getResultFlag())) {
                 if (MkConfig.periodType.equals("1")) {
-                    throw new BusinessError("\u8be5\u5b66\u751f\u4e3a\u5f85\u56de\u6536\u5b66\u751f\uff0c\u4e0d\u5141\u8bb8\u767b\u5f55\uff01");
+                    throw new BusinessError("该学生为待回收学生，不允许登录！");
                 }
-                throw new BusinessError("\u8be5\u8003\u751f\u4e3a\u5f85\u56de\u6536\u8003\u751f\uff0c\u4e0d\u5141\u8bb8\u767b\u5f55\uff01");
+                throw new BusinessError("该考生为待回收考生，不允许登录！");
             }
             String arrangeCategory = this.configDao.getConfigByKey(this.taskPs, PackagePathUtil.getTaskPath(taskId), "ArrangeCategory");
             if (!"1".equals(arrangeCategory) && "2".equals(arrangeCategory) && !examineeById.getBatchNum().equals(examBatch.getBatchNum())) {
-                throw new BusinessError("\u8003\u751f\u4fe1\u606f\u4e0d\u5b58\u5728\uff01");
+                throw new BusinessError("考生信息不存在！");
             }
             if (!Constants.ResumeState.RESUME.equals(examineeDto.getResumeFlag()) && (allLoginedMap = this.redissonClient.getMap("taskExamineeLoginedList")) != null && Objects.nonNull(allLoginedMap.get(examineeDto.getExamineeId())) && !((ExamineeInfo)allLoginedMap.get(examineeDto.getExamineeId())).getSeatCode().equals(examineeDto.getEcpId())) {
-                throw new BusinessError("\u8003\u751f\u5df2\u767b\u5f55\uff01");
+                throw new BusinessError("考生已登录！");
             }
         } else {
-            throw new BusinessError("\u8003\u751f\u4fe1\u606f\u4e0d\u5b58\u5728\uff01");
+            throw new BusinessError("考生信息不存在！");
         }
         examineeLoginVo.setExamineeId(examineeById.getExamineeId());
         examineeLoginVo.setExamineeName(examineeById.getExamineeName());
@@ -287,10 +287,10 @@ implements ExamineeService {
     public ExamineeLoginVo login(ExamineeDto examineeDto) {
         ExamBatch examBatch = this.examBatchService.currentBatchAndCount(examineeDto.getTaskId());
         if (Objects.isNull(examBatch)) {
-            throw new BusinessError("\u65e0\u53ef\u7528\u573a\u6b21\uff01");
+            throw new BusinessError("无可用场次！");
         }
         if (!Constants.ResumeState.RESUME.equals(examineeDto.getResumeFlag()) && !Constants.BatchState.PREPARE.equals(examBatch.getBatchState())) {
-            throw new BusinessError("\u5f53\u524d\u9636\u6bb5\u7981\u6b62\u8003\u751f\u767b\u5f55\uff01");
+            throw new BusinessError("当前阶段禁止考生登录！");
         }
         RLock lock = this.redissonClient.getLock(examineeDto.getExamineeId());
         try {
@@ -298,19 +298,19 @@ implements ExamineeService {
                 ExamineeInfo examineeById = this.examineeDao.getEnabledExamineeByExamineeId(examineeDto.getTaskId(), examineeDto.getExamineeId().toUpperCase());
                 if (Objects.isNull(examineeById)) {
                     if (MkConfig.periodType.equals("1")) {
-                        throw new BusinessError("\u5b66\u751f\u4fe1\u606f\u4e0d\u5b58\u5728\uff01");
+                        throw new BusinessError("学生信息不存在！");
                     }
-                    throw new BusinessError("\u8003\u751f\u4fe1\u606f\u4e0d\u5b58\u5728\uff01");
+                    throw new BusinessError("考生信息不存在！");
                 }
                 if (Constants.ExamResultFlag.SUCCEED_EXAM.equals(examineeById.getResultFlag())) {
                     if (MkConfig.periodType.equals("1")) {
-                        throw new BusinessError("\u5b66\u751f\u6d4b\u8bd5\u5df2\u5b8c\u6210\uff01");
+                        throw new BusinessError("学生测试已完成！");
                     }
-                    throw new BusinessError("\u8003\u751f\u8003\u8bd5\u5df2\u5b8c\u6210\uff01");
+                    throw new BusinessError("考生考试已完成！");
                 }
                 RMap<String, ExamineeInfo> allLoginedMap = this.redissonClient.getMap("taskExamineeLoginedList");
                 if (allLoginedMap != null && Objects.nonNull(allLoginedMap.get(examineeDto.getExamineeId())) && !((ExamineeInfo)allLoginedMap.get(examineeDto.getExamineeId())).getSeatCode().equals(examineeDto.getEcpId())) {
-                    throw new BusinessError((MkConfig.periodType.equals("1") ? "\u5b66\u751f" : "\u8003\u751f") + "\u5df2\u767b\u5f55\uff01");
+                    throw new BusinessError((MkConfig.periodType.equals("1") ? "学生" : "考生") + "已登录！");
                 }
                 String arrangeCategory = this.configDao.getConfigByKey(this.taskPs, PackagePathUtil.getTaskPath(examineeDto.getTaskId()), "ArrangeCategory");
                 if ("1".equals(arrangeCategory) && !examineeById.getBatchNum().equals(examBatch.getBatchNum())) {
@@ -332,14 +332,14 @@ implements ExamineeService {
                 } else {
                     paperList = this.paperService.getPaperListByCode(examineeDto.getTaskId(), examineeById.getPaperCode());
                     if (Objects.isNull(paperList)) {
-                        throw new BusinessError("\u7eed\u8003\u8bd5\u5377\u4e0d\u5b58\u5728\uff01\u8bf7\u91cd\u65b0\u767b\u5f55\uff01");
+                        throw new BusinessError("续考试卷不存在！请重新登录！");
                     }
                     examineeLoginVo.setPaperCode(examineeById.getPaperCode());
                     examineeLoginVo.setPrimitiveCode(paperList.getPrimitiveCode());
                 }
                 ExamInfoTask curTask = this.examInfoDao.getTaskByTaskIdNoExc(examineeDto.getTaskId());
                 if (Objects.isNull(curTask)) {
-                    throw new BusinessError("\u8003\u8bd5\u4efb\u52a1\u4fe1\u606f\u4e0d\u5b58\u5728\uff01\u8bf7\u91cd\u65b0\u767b\u5f55\uff01");
+                    throw new BusinessError("考试任务信息不存在！请重新登录！");
                 }
                 examineeLoginVo.setBatchNum(examBatch.getBatchNum());
                 examineeLoginVo.setTaskId(curTask.getTaskId());
@@ -356,11 +356,11 @@ implements ExamineeService {
                 return examineeLoginVo2;
             }
             try {
-                throw new BusinessError("\u767b\u5f55\u5931\u8d25\uff01\u8bf7\u91cd\u65b0\u767b\u5f55\uff01");
+                throw new BusinessError("登录失败！请重新登录！");
             }
             catch (InterruptedException e) {
                 LOGGER.error(e.getMessage(), e);
-                throw new BusinessError("\u767b\u5f55\u5931\u8d25\uff01\u8bf7\u91cd\u65b0\u767b\u5f55\uff01");
+                throw new BusinessError("登录失败！请重新登录！");
             }
         }
         finally {
@@ -423,7 +423,7 @@ implements ExamineeService {
         try {
             ExamineeInfo examineeById = this.examineeDao.getEnabledExamineeByExamineeId(taskId, examineeId.toUpperCase());
             if (ObjectUtils.isEmpty(examineeById)) {
-                throw new BusinessError("\u672a\u67e5\u8be2\u5230\u8003\u751f\u4fe1\u606f\uff01");
+                throw new BusinessError("未查询到考生信息！");
             }
             String photoName = examineeById.getPhotograph();
             String photoPath = null;
@@ -468,16 +468,16 @@ implements ExamineeService {
         LOGGER.debug("currentGroup: {}", (Object)currentGroup);
         PaperGroup paperGroup = this.paperService.getPaperGroupByCode(examineeDto.getTaskId(), currentGroup);
         if (Objects.isNull(paperGroup)) {
-            throw new BusinessError("\u65e0\u53ef\u7528\u8bd5\u5377");
+            throw new BusinessError("无可用试卷");
         }
         if (CollectionUtils.isEmpty(paperGroup.getPapers())) {
-            throw new BusinessError("\u65e0\u53ef\u7528\u8bd5\u5377");
+            throw new BusinessError("无可用试卷");
         }
         String type = this.configDao.getConfigByKey(this.taskPs, PackagePathUtil.getTaskPath(examineeDto.getTaskId()), "AssignRegulationType");
         type = Objects.isNull(type) ? "0" : type;
         Integer paperIndex = this.getPaperCodeByType(Integer.valueOf(type), paperGroup.getPapers(), examineeDto);
         if (Objects.isNull(paperIndex)) {
-            throw new BusinessError("\u7ec4\u5377\u914d\u7f6e\u9519\u8bef");
+            throw new BusinessError("组卷配置错误");
         }
         paperGroup.getPapers().get(paperIndex).setPassword(paperGroup.getPassword());
         return paperGroup.getPapers().get(paperIndex);

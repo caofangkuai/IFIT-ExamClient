@@ -122,7 +122,7 @@ public class ZipUtils {
     @Deprecated
     public static void zip(File sourceFile, String zipFileName) throws Exception {
         if (!sourceFile.exists()) {
-            throw new FileNotFoundException("\u6587\u4ef6\u4e0d\u5b58\u5728");
+            throw new FileNotFoundException("文件不存在");
         }
         ZipOutputStream out = new ZipOutputStream(new FileOutputStream(zipFileName));
         ZipUtils.compress(out, sourceFile, sourceFile.getName());
@@ -139,7 +139,7 @@ public class ZipUtils {
             out = new ZipOutputStream(new FileOutputStream(zipFileName));
             for (File file : fileList) {
                 if (!file.exists()) {
-                    throw new FileNotFoundException("\u6587\u4ef6\u4e0d\u5b58\u5728");
+                    throw new FileNotFoundException("文件不存在");
                 }
                 if (file.isDirectory()) {
                     File[] flist = file.listFiles();

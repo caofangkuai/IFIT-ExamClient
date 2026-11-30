@@ -158,23 +158,23 @@ public class ActivationLibMgr {
                     authResult = true;
                 } else if (Constants.SeviceActivationStatus.YISHIXIAO.equals(status)) {
                     authResult = false;
-                    LOGGER.error("\u6fc0\u6d3b\u7801\u5df2\u7ecf\u8fc7\u671f");
+                    LOGGER.error("激活码已经过期");
                     errCode = Constants.AuthCodeAuthErrorCode.expire;
                     MkConfig.isOverdue = true;
                     MkConfig.isIsOverdueType = "activationCode";
                 } else if (Constants.SeviceActivationStatus.YIJINYONG.equals(status)) {
                     authResult = false;
                     errCode = Constants.AuthCodeAuthErrorCode.other;
-                    LOGGER.error("\u8be5\u6fc0\u6d3b\u7801\u5df2\u7981\u7528");
+                    LOGGER.error("该激活码已禁用");
                 } else {
                     authResult = false;
                     errCode = Constants.AuthCodeAuthErrorCode.notActive;
-                    LOGGER.error("\u8be5\u673a\u5668\u672a\u6fc0\u6d3b");
+                    LOGGER.error("该机器未激活");
                 }
             } else {
                 authResult = false;
                 errCode = Constants.AuthCodeAuthErrorCode.other;
-                LOGGER.error("\u83b7\u53d6\u6fc0\u6d3b\u72b6\u6001\u5931\u8d25");
+                LOGGER.error("获取激活状态失败");
             }
         }
         catch (Exception e) {

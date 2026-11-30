@@ -63,7 +63,7 @@ implements ExamBatchDao {
         String path = PackagePathUtil.getTaskPath(taskId);
         String examBatchNum = this.configDao.getConfigByKey(this.password, path, "CurExamBatch");
         if (examBatchNum == null) {
-            throw new BusinessError("\u672a\u67e5\u627e\u5230\u5f53\u524d\u573a\u6b21\u53f7\uff01");
+            throw new BusinessError("未查找到当前场次号！");
         }
         String examSql = "select * from ExamBatch where BatchNum = ?";
         DBParam dbParam = new DBParam();
@@ -96,7 +96,7 @@ implements ExamBatchDao {
         DBParam dbParam = new DBParam();
         dbParam.addParam(Constants.BatchState.PREPARE);
         dbParam.addParam(Constants.BatchState.EXAMING);
-        LOGGER.info("\u83b7\u53d6\u5df2\u8003\u6216\u672a\u8003\u573a\u6b21\u5217\u8868\u6570\u636e\u5e93\u8def\u5f84\u548csql\u5206\u522b\u4e3a\uff1a{},{}", (Object)path, (Object)sql);
+        LOGGER.info("获取已考或未考场次列表数据库路径和sql分别为：{},{}", (Object)path, (Object)sql);
         ArrayList<ExamBatch> examBatches = Lists.newArrayList();
         List<Map<String, Object>> list = DbHelper.dbConnectionSelect(sql, this.password, path, dbParam);
         for (Map<String, Object> m : list) {
@@ -131,7 +131,7 @@ implements ExamBatchDao {
         if (result > 0) {
             return true;
         }
-        throw new BusinessError("\u66f4\u65b0\u573a\u6b21\u72b6\u6001\u5931\u8d25\uff01");
+        throw new BusinessError("更新场次状态失败！");
     }
 
     @Override
@@ -157,7 +157,7 @@ implements ExamBatchDao {
         if (result > 0) {
             return true;
         }
-        throw new BusinessError("\u66f4\u65b0\u573a\u6b21\u5b9e\u9645\u5f00\u8003\u65f6\u95f4\u5931\u8d25\uff01");
+        throw new BusinessError("更新场次实际开考时间失败！");
     }
 
     @Override
@@ -196,7 +196,7 @@ implements ExamBatchDao {
         if (result > 0) {
             return true;
         }
-        LOGGER.error("\u65b0\u589eExamBath\u5931\u8d25\uff01");
+        LOGGER.error("新增ExamBath失败！");
         return false;
     }
 

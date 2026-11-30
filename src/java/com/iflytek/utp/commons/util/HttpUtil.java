@@ -90,7 +90,7 @@ public class HttpUtil {
             HttpEntity entity = response.getEntity();
             InputStream is = entity.getContent();
             if (StringUtils.isBlank(filepath)) {
-                throw new BusinessError("\u4e0b\u8f7d\u8def\u5f84\u4e3a\u7a7a\uff01");
+                throw new BusinessError("下载路径为空！");
             }
             File file = new File(filepath);
             file.getParentFile().mkdirs();
@@ -116,7 +116,7 @@ public class HttpUtil {
         FileOutputStream fileout;
         block6: {
             if (StringUtils.isBlank(filepath)) {
-                throw new BusinessError("\u4e0b\u8f7d\u8def\u5f84\u4e3a\u7a7a\uff01");
+                throw new BusinessError("下载路径为空！");
             }
             CloseableHttpClient httpClient = HttpClients.custom().setConnectionManager(cm).build();
             HttpGet httpGet = new HttpGet(url);
@@ -126,7 +126,7 @@ public class HttpUtil {
             response = httpClient.execute(httpGet);
             int statusCode = response.getStatusLine().getStatusCode();
             if (statusCode >= 200 && statusCode < 300) break block6;
-            LOGGER.warn("httpGetFileIfPresent \u8d44\u6e90\u4e0d\u53ef\u7528\uff0c\u54cd\u5e94\u7801={}, filepath={}", (Object)statusCode, (Object)filepath);
+            LOGGER.warn("httpGetFileIfPresent 资源不可用，响应码={}, filepath={}", (Object)statusCode, (Object)filepath);
             EntityUtils.consume(response.getEntity());
             boolean bl2 = false;
             HttpUtil.close(response, fileout);
@@ -170,7 +170,7 @@ public class HttpUtil {
             HttpEntity entity = response.getEntity();
             InputStream is = entity.getContent();
             if (StringUtils.isBlank(filepath)) {
-                throw new BusinessError("\u4e0b\u8f7d\u8def\u5f84\u4e3a\u7a7a\uff01");
+                throw new BusinessError("下载路径为空！");
             }
             File file = new File(filepath);
             file.getParentFile().mkdirs();
@@ -222,7 +222,7 @@ public class HttpUtil {
         CloseableHttpResponse response = httpClient.execute(request);
         int statusCode = response.getStatusLine().getStatusCode();
         if (statusCode != 200) {
-            throw new FileNotFoundException("\u6587\u4ef6\u4e0d\u5b58\u5728");
+            throw new FileNotFoundException("文件不存在");
         }
         return response.getEntity().getContent();
     }
@@ -263,7 +263,7 @@ public class HttpUtil {
     public static String httpPostForm(String url, String name, String pathName, Map<String, Object> map) throws FileNotFoundException {
         File file = new File(pathName);
         if (!file.isFile() || !file.exists()) {
-            throw new FileNotFoundException("HttpClient Post/Form\u6a21\u62df\u8868\u5355\u8bf7\u6c42\u7684\u6587\u4ef6\u540d\u4e0d\u5408\u6cd5\u6216\u6587\u4ef6\u4e0d\u5b58\u5728");
+            throw new FileNotFoundException("HttpClient Post/Form模拟表单请求的文件名不合法或文件不存在");
         }
         return HttpUtil.httpPostForm(url, name, file, map);
     }
@@ -403,7 +403,7 @@ public class HttpUtil {
             registry = RegistryBuilder.create().register("http", new PlainConnectionSocketFactory()).register("https", (PlainConnectionSocketFactory)((Object)HttpUtil.getSSLFactory())).build();
         }
         catch (Exception e) {
-            LOGGER.error("\u83b7\u53d6 HTTPClient\u6ce8\u518c\u5668\u5931\u8d25");
+            LOGGER.error("获取 HTTPClient注册器失败");
         }
         return registry;
     }
@@ -637,7 +637,7 @@ public class HttpUtil {
 
     public static void handlerException(Throwable e, String url, HttpResponse response, String paramBody) {
         String responseCode = response == null ? null : String.valueOf(response.getStatusLine());
-        String msg = "Http\u8bf7\u6c42\u5f02\u5e38, url:" + url + ", responseCode:" + responseCode + ", error:" + e.getMessage();
+        String msg = "Http请求异常, url:" + url + ", responseCode:" + responseCode + ", error:" + e.getMessage();
         if (paramBody != null) {
             msg = msg + "\nparamBody:" + paramBody;
         }

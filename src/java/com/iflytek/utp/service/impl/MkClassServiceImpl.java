@@ -37,7 +37,7 @@ implements MkClassService {
                 LOGGER.error("MkClassServiceImpl:getServiceClassList error,code={}.message={}", (Object)classResultCode, (Object)classListResult.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(classListResult.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonClassListResult.setFailBusinessError("\u83b7\u53d6\u73ed\u7ea7\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonClassListResult.setFailBusinessError("获取班级异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 } else {
                     jsonClassListResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -71,7 +71,7 @@ implements MkClassService {
         }
         catch (Exception e) {
             LOGGER.error("MkClassServiceImpl:getServiceClassList Error, massage={}", (Object)e.getMessage(), (Object)e);
-            jsonClassListResult.setFail(-1, "\u83b7\u53d6\u73ed\u7ea7\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonClassListResult.setFail(-1, "获取班级异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
         }
         return jsonClassListResult;
     }
@@ -96,7 +96,7 @@ implements MkClassService {
                 LOGGER.error("MkClassServiceImpl:getServiceGradeList error,code={}.message={}", (Object)gradeListResult.getCode(), (Object)gradeListResult.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(gradeListResult.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonGradelistResult.setFailBusinessError("\u83b7\u53d6\u5e74\u7ea7\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonGradelistResult.setFailBusinessError("获取年级异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 } else {
                     jsonGradelistResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -116,7 +116,7 @@ implements MkClassService {
         }
         catch (Exception e) {
             LOGGER.error("MkClassServiceImpl:getServiceGradeList Error, massage={}", (Object)e.getMessage(), (Object)e);
-            jsonGradelistResult.setFailSystemError("\u83b7\u53d6\u5e74\u7ea7\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonGradelistResult.setFailSystemError("获取年级异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
         }
         return jsonGradelistResult;
     }

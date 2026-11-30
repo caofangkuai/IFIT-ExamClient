@@ -98,8 +98,8 @@ implements MkLoginService {
             File configFile;
             MkConfigInfo mkConfigInfo = JSONObject.parseObject(configStr, MkConfigInfo.class);
             if (Arrays.stream(new String[]{mkConfigInfo.appKey, mkConfigInfo.appSecret, mkConfigInfo.authStage, mkConfigInfo.client, mkConfigInfo.serviceUrl, mkConfigInfo.ssoUrl, mkConfigInfo.loginKey, mkConfigInfo.fileServiceAppKey, mkConfigInfo.fileServiceAppSecret, mkConfigInfo.fileServiceUploadUrl, mkConfigInfo.fileServiceDownloadUrl, mkConfigInfo.idataAppKey}).anyMatch(StringUtil::isNullOrEmpty)) {
-                LOGGER.error("\u83b7\u53d6\u6a21\u8003\u914d\u7f6e\u4fe1\u606f\u4e0d\u5b8c\u6574");
-                jsonResult.setFailBusinessError("\u914d\u7f6e\u4fe1\u606f\u4e0d\u5b8c\u6574\uff0c\u8bf7\u68c0\u67e5\u914d\u7f6e\u670d\u52a1\u3002");
+                LOGGER.error("获取模考配置信息不完整");
+                jsonResult.setFailBusinessError("配置信息不完整，请检查配置服务。");
                 return jsonResult;
             }
             MkConfig.AppKey = mkConfigInfo.appKey;
@@ -134,14 +134,14 @@ implements MkLoginService {
                     mConfig = JSON.parseObject(new String(fileContent, StandardCharsets.UTF_8));
                 }
                 catch (IOException e) {
-                    LOGGER.error("\u8bfb\u53d6 app.json \u5931\u8d25: {}", (Object)e.getMessage());
+                    LOGGER.error("读取 app.json 失败: {}", (Object)e.getMessage());
                 }
             }
             String ip = mConfig.get("ExamServerIP") != null ? mConfig.get("ExamServerIP").toString() : "";
             String periodType = mConfig.get("PeriodType") != null ? mConfig.get("PeriodType").toString() : "";
             String string = answerUploadType = mConfig.get("AnswerUploadType") != null ? mConfig.get("AnswerUploadType").toString() : "";
             if (ip.isEmpty()) {
-                LOGGER.warn("ExamServerIP \u672a\u914d\u7f6e\uff1aRedis \u4e0e app.json \u5747\u7f3a\u5931");
+                LOGGER.warn("ExamServerIP 未配置：Redis 与 app.json 均缺失");
             }
             String mac = "";
             Map<Object, Object> localMacMap = new HashMap<String, String>();
@@ -204,8 +204,8 @@ implements MkLoginService {
             jsonResult.setSuccess(mkConfigInfo);
         }
         catch (Exception e) {
-            LOGGER.error("\u8bbe\u7f6e\u6a21\u8003\u914d\u7f6e\u5931\u8d25\uff1a{}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailBusinessError("\u914d\u7f6e\u4fe1\u606f\u521d\u59cb\u5316\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u542f\u52a8\u3002");
+            LOGGER.error("设置模考配置失败：{}", (Object)e.getMessage(), (Object)e);
+            jsonResult.setFailBusinessError("配置信息初始化失败，请尝试重新启动。");
         }
         return jsonResult;
     }
@@ -213,7 +213,7 @@ implements MkLoginService {
     @Override
     public JsonResult<Integer> checkUpdate() {
         JsonResult<Integer> jsonResult = new JsonResult<Integer>();
-        LOGGER.info("\u5f00\u59cb\u68c0\u67e5\u81ea\u52a8\u66f4\u65b0");
+        LOGGER.info("开始检查自动更新");
         try {
             File file = Paths.get(Constants.ResourceContants.UPDATE_PRODUCT_EXE_PATH, new String[0]).toFile();
             if (file.exists()) {
@@ -222,12 +222,12 @@ implements MkLoginService {
                 Integer exitcode = p.waitFor();
                 jsonResult.setSuccess(exitcode);
             } else {
-                LOGGER.info("\u81ea\u52a8\u66f4\u65b0exe\u4e0d\u5b58\u5728" + Constants.ResourceContants.UPDATE_PRODUCT_EXE_PATH);
+                LOGGER.info("自动更新exe不存在" + Constants.ResourceContants.UPDATE_PRODUCT_EXE_PATH);
                 jsonResult.setSuccess(0);
             }
         }
         catch (Exception e) {
-            LOGGER.error("\u68c0\u67e5\u81ea\u52a8\u66f4\u65b0\u5931\u8d25\uff1a{}", (Object)e.getMessage());
+            LOGGER.error("检查自动更新失败：{}", (Object)e.getMessage());
             jsonResult.setSuccess(0);
         }
         return jsonResult;
@@ -280,7 +280,7 @@ implements MkLoginService {
                 param.put("version", versionStr);
             }
         } else {
-            LOGGER.warn("\u672a\u80fd\u4ece Redis \u83b7\u53d6\u7248\u672c\u53f7");
+            LOGGER.warn("未能从 Redis 获取版本号");
         }
         param.put("clientType", Constants.getClientType());
         JsonResult<String> userInfoResult = MkConfig.ApiRequestUtil.PostForm("/jk/user/user/loginUser", MkConfig.Token, JsonUtil.toJsonString(param), 1);
@@ -290,9 +290,9 @@ implements MkLoginService {
             JSONObject resultObj = JSONObject.parseObject(userInfoResult.getMessage());
             if (!resultObj.get("ErrorCode").equals("QM-1000")) {
                 if (resultObj.get("ErrorCode").equals("QM-1003")) {
-                    result.setFailLoginError("\u8be5\u89d2\u8272\u4e0d\u5141\u8bb8\u767b\u5f55\u672c\u7cfb\u7edf\uff0c\u8bf7\u4f7f\u7528\u82f1\u8bed\u8001\u5e08\u8d26\u53f7\u767b\u5f55\u3002\uff08\u53ef\u80fd\u539f\u56e0\uff1a1.\u975e\u8001\u5e08\u89d2\u8272\uff1b2.\u8001\u5e08\u65e0\u6388\u8bfe\u73ed\u7ea7\uff1b3.\u8001\u5e08\u6240\u6559\u5b66\u79d1\u65e0\u82f1\u8bed\u5b66\u79d1\u3002\uff09");
+                    result.setFailLoginError("该角色不允许登录本系统，请使用英语老师账号登录。（可能原因：1.非老师角色；2.老师无授课班级；3.老师所教学科无英语学科。）");
                 } else {
-                    result.setFailLoginError("\u767b\u5f55\u670d\u52a1\u94fe\u63a5\u5931\u8d25\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    result.setFailLoginError("登录服务链接失败，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 }
             } else {
                 result.setFailLoginError(resultObj.get("ErrorMessage").toString());
@@ -309,7 +309,7 @@ implements MkLoginService {
                 isAlowLogin = true;
             }
             if (!isAlowLogin) {
-                result.setFailLoginError("\u8be5\u89d2\u8272\u4e0d\u5141\u8bb8\u767b\u5f55\u672c\u7cfb\u7edf\uff0c\u8bf7\u4f7f\u7528\u82f1\u8bed\u8001\u5e08\u8d26\u53f7\u767b\u5f55\u3002\uff08\u53ef\u80fd\u539f\u56e0\uff1a1.\u975e\u8001\u5e08\u89d2\u8272\uff1b2.\u8001\u5e08\u65e0\u6388\u8bfe\u73ed\u7ea7\uff1b3.\u8001\u5e08\u6240\u6559\u5b66\u79d1\u65e0\u82f1\u8bed\u5b66\u79d1\u3002\uff09");
+                result.setFailLoginError("该角色不允许登录本系统，请使用英语老师账号登录。（可能原因：1.非老师角色；2.老师无授课班级；3.老师所教学科无英语学科。）");
                 MkConfig.Token = "";
             } else {
                 result.setSuccess(mkUserInfo);
@@ -346,7 +346,7 @@ implements MkLoginService {
                     }
                     catch (IOException e) {
                         LOGGER.error(e.getMessage());
-                        throw new BusinessError("\u4fee\u6539update.json\u6587\u4ef6\u65f6\u53d1\u751f\u9519\u8bef");
+                        throw new BusinessError("修改update.json文件时发生错误");
                     }
                     JSONObject updateTag = (JSONObject)mConfig.get("UpdateTag");
                     updateTag.put("clientCode", MkConfig.LocalMac);
@@ -370,7 +370,7 @@ implements MkLoginService {
     public JsonResult<Boolean> logsUpload(String interceptTime, String objectName) {
         JsonResult<Boolean> jsonResult = new JsonResult<Boolean>();
         if (StringUtil.isNullOrEmpty(interceptTime)) {
-            jsonResult.setFailBusinessError("interceptTime \u4e0d\u80fd\u4e3a\u7a7a\u3002");
+            jsonResult.setFailBusinessError("interceptTime 不能为空。");
             return jsonResult;
         }
         String logsPath = Constants.ResourceContants.ROOT_PATH + File.separator + "Logs";
@@ -405,13 +405,13 @@ implements MkLoginService {
                 }
             }
             if (!Zip4jUtils.compress(desTipPath, null, tempLogsFile)) {
-                jsonResult.setFailBusinessError("\u65e5\u5fd7\u6587\u4ef6\u538b\u7f29\u5931\u8d25\u3002");
+                jsonResult.setFailBusinessError("日志文件压缩失败。");
                 JsonResult<Boolean> jsonResult2 = jsonResult;
                 return jsonResult2;
             }
             Map<String, Object> map = this.setOssTokenData(objectName);
             if (map.isEmpty()) {
-                jsonResult.setFailBusinessError("\u83b7\u53d6\u4e0a\u4f20\u65e5\u5fd7\u6388\u6743\u4fe1\u606f\u5931\u8d25\u3002");
+                jsonResult.setFailBusinessError("获取上传日志授权信息失败。");
                 JsonResult<Boolean> jsonResult3 = jsonResult;
                 return jsonResult3;
             }
@@ -422,12 +422,12 @@ implements MkLoginService {
                 jsonResult.setSuccess(true);
                 LOGGER.info("MkLoginServiceImpl::logsUpload success, ossKey={}", (Object)(objectName + zipName + ".zip"));
             } else {
-                jsonResult.setFailBusinessError("\u65e5\u5fd7\u4e0a\u4f20\u81f3OSS\u5931\u8d25\u3002");
+                jsonResult.setFailBusinessError("日志上传至OSS失败。");
             }
         }
         catch (Exception e) {
             LOGGER.error("MkLoginServiceImpl::logsUpload error", e);
-            jsonResult.setFailBusinessError("\u4e0a\u4f20\u65e5\u5fd7\u5931\u8d25\u3002\u8bf7\u68c0\u67e5\u7f51\u7edc\u540e\u91cd\u8bd5\uff01");
+            jsonResult.setFailBusinessError("上传日志失败。请检查网络后重试！");
         }
         finally {
             if (tempLogsFile.exists()) {
@@ -464,12 +464,12 @@ implements MkLoginService {
                 }
             } else {
                 LOGGER.info("MkLoginServiceImpl::syncConfigServerTime Fail!");
-                jsonResult.setFailBusinessError("\u83b7\u53d6\u670d\u52a1\u5668\u65f6\u95f4\u5931\u8d25\uff01");
+                jsonResult.setFailBusinessError("获取服务器时间失败！");
             }
         }
         catch (Exception e) {
             LOGGER.info("MkLoginServiceImpl::syncConfigServerTime Error {}", (Object)e.getMessage());
-            jsonResult.setFailSystemError("\u8bbe\u7f6e\u670d\u52a1\u5668\u65f6\u95f4\u5931\u8d25\uff01");
+            jsonResult.setFailSystemError("设置服务器时间失败！");
         }
         return jsonResult;
     }
@@ -524,13 +524,13 @@ implements MkLoginService {
                     break;
                 }
                 default: {
-                    jsonResult.setFailBusinessError("phaseCode\u53c2\u6570\u9519\u8bef\uff01");
+                    jsonResult.setFailBusinessError("phaseCode参数错误！");
                     break;
                 }
             }
         }
         catch (Exception e) {
-            jsonResult.setFailBusinessError("phaseCode\u53c2\u6570\u9519\u8bef\uff01");
+            jsonResult.setFailBusinessError("phaseCode参数错误！");
         }
         return jsonResult;
     }
@@ -580,8 +580,8 @@ implements MkLoginService {
             this.studentReportDao.deleteStudentReport(taskId);
             boolean dealResult = this.studentReportDao.insertStudentReport(studentReportInfoList, taskId);
             if (!dealResult) {
-                LOGGER.error("MkSerTaskServiceImpl:jumpStudentReportPage Error, massage={}", (Object)"Report.db3=>StudentReportInfo\u8868\u63d2\u5165\u5931\u8d25");
-                throw new BusinessError("\u5b66\u751f\u62a5\u544a\u6587\u4ef6\u6570\u636e\u5904\u7406\u5931\u8d25\uff01");
+                LOGGER.error("MkSerTaskServiceImpl:jumpStudentReportPage Error, massage={}", (Object)"Report.db3=>StudentReportInfo表插入失败");
+                throw new BusinessError("学生报告文件数据处理失败！");
             }
             this.redissonClient.getMap("task_configurations").delete();
             this.examClientRestartGuard.clear();
@@ -592,7 +592,7 @@ implements MkLoginService {
         }
         catch (Exception e2) {
             LOGGER.info("MkLoginServiceImpl::jumpStudentReportPage Error {}", (Object)e2.getMessage());
-            jsonResult.setFailSystemError("\u8df3\u8f6c\u7f51\u9875\u5931\u8d25\u3002");
+            jsonResult.setFailSystemError("跳转网页失败。");
         }
         return jsonResult;
     }
@@ -628,12 +628,12 @@ implements MkLoginService {
             }
             boolean setConfigResult = this.configDao.setConfiguration(configMap, taskDbPath, this.taskPassword);
             if (!setConfigResult) {
-                throw new BusinessError("\u8bbe\u7f6e\u62a5\u544a\u4efb\u52a1\u5931\u8d25\uff01");
+                throw new BusinessError("设置报告任务失败！");
             }
         }
         catch (Exception e) {
-            LOGGER.error("\u8bbe\u7f6e\u62a5\u544a\u4efb\u52a1\u5931\u8d25: {}", (Object)e.getMessage(), (Object)e);
-            throw new BusinessError("\u8bbe\u7f6e\u62a5\u544a\u4efb\u52a1\u5931\u8d25\uff01");
+            LOGGER.error("设置报告任务失败: {}", (Object)e.getMessage(), (Object)e);
+            throw new BusinessError("设置报告任务失败！");
         }
     }
 }

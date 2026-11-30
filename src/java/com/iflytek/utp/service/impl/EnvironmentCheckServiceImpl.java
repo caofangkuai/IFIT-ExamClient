@@ -104,15 +104,15 @@ implements EnvironmentCheckService {
         ArrayList<Examinee> examinees = new ArrayList<Examinee>();
         File file = new File(Constants.EnvironmentConstants.DEFAULT_TASK_DIR);
         if (!file.exists()) {
-            throw new BusinessError("\u672a\u627e\u5230\u73af\u5883\u68c0\u6d4b\u6240\u9700\u6587\u4ef6\u5939\uff01");
+            throw new BusinessError("未找到环境检测所需文件夹！");
         }
         List<Client> uesfulClients = this.examClientsDao.getAllUsefulClients();
         if (CollectionUtils.isEmpty(uesfulClients)) {
-            throw new BusinessError("\u672a\u67e5\u8be2\u5230\u53ef\u7528" + (MkConfig.periodType.equals("1") ? "\u5b66\u751f\u673a" : "\u8003\u8bd5\u673a"));
+            throw new BusinessError("未查询到可用" + (MkConfig.periodType.equals("1") ? "学生机" : "考试机"));
         }
         List<PaperGroup> paperGroupList = this.paperService.getAllPaperGroup("1000");
         if (paperGroupList.size() == 0) {
-            throw new BusinessError("\u73af\u5883\u68c0\u6d4b\u8bd5\u5377\u4fe1\u606f\u7f3a\u5931");
+            throw new BusinessError("环境检测试卷信息缺失");
         }
         LocalDateTime flagTime = LocalDateTime.now();
         List<ExamBatch> unExaminedBatches = this.examBatchDao.getUnExaminedBatch("1000");
@@ -128,7 +128,7 @@ implements EnvironmentCheckService {
             examBatch.setBatchCode(String.format("%06d", i));
             examBatch.setBatchNum(i);
             examBatch.setBatchPeriod(i);
-            examBatch.setBatchName("\u7b2c" + i + "\u573a\u6b21");
+            examBatch.setBatchName("第" + i + "场次");
             examBatch.setPaperGroupCode(paperGroupList.get(0).getCode());
             LocalDateTime beginTime = i == maxBatchNum + 1 ? flagTime.plusSeconds(5) : flagTime.plusMinutes(this.endTimeMin);
             flagTime = endTime = beginTime.plusMinutes(this.prepareTimeMin + this.beginTimeMin);
@@ -142,7 +142,7 @@ implements EnvironmentCheckService {
                 String examineeId = i + String.format("%03d", client.getEcpId());
                 examinee.setExamineeId(examineeId);
                 examinee.setCardId(examineeId);
-                examinee.setExamineeName("\u8003\u751f" + examineeId);
+                examinee.setExamineeName("考生" + examineeId);
                 examinee.setPhotograph(examineeId + ".jpg");
                 examinee.setBatchNum(i);
                 examinee.setArrangedCode(client.getEcpId());
@@ -153,11 +153,11 @@ implements EnvironmentCheckService {
         }
         boolean batchFlag = this.examBatchDao.batchInsertExamBatches(batches, "1000");
         if (!batchFlag) {
-            throw new BusinessError("\u63d2\u5165\u6279\u6b21\u4fe1\u606f\u5931\u8d25");
+            throw new BusinessError("插入批次信息失败");
         }
         boolean examineeFlag = this.examineeDao.batchInsertExamineesForEC(examinees, "1000");
         if (!examineeFlag) {
-            throw new BusinessError("\u63d2\u5165\u8003\u751f\u4fe1\u606f\u5931\u8d25");
+            throw new BusinessError("插入考生信息失败");
         }
         return true;
     }
@@ -174,7 +174,7 @@ implements EnvironmentCheckService {
             this.redissonClient.getBucket("environment_" + unExaminedBatch.get(i).getBatchNum() + "_end").set("ok", (this.prepareTimeMin + this.beginTimeMin + this.endTimeMin) * i * 60 + this.prepareTimeMin * 60 + this.beginTimeMin * 60 + 3, TimeUnit.SECONDS);
         }
         RMap<String, String> map = this.redissonClient.getMap("1000_paperGroup");
-        PaperGroup paperGroup = (PaperGroup)this.paperService.getAllPaperGroup("1000").stream().findFirst().orElseThrow(() -> new BusinessError("\u65e0\u53ef\u7528\u8bd5\u5377\uff01"));
+        PaperGroup paperGroup = (PaperGroup)this.paperService.getAllPaperGroup("1000").stream().findFirst().orElseThrow(() -> new BusinessError("无可用试卷！"));
         map.put(paperGroup.getCode(), "55555555");
         map.put("currentGroup", paperGroup.getCode());
         return unExaminedBatch.size();
@@ -215,13 +215,13 @@ implements EnvironmentCheckService {
             FileUtils.deleteFolderOrFile(Constants.EnvironmentConstants.DEFAULT_TASK_DIR);
         }
         if (!new File(Constants.EnvironmentConstants.DEFAULT_ZIPFILE).exists()) {
-            throw new BusinessError("\u73af\u5883\u68c0\u6d4b\u6240\u9700\u6587\u4ef6\u4e0d\u5b58\u5728\uff01");
+            throw new BusinessError("环境检测所需文件不存在！");
         }
         try {
             boolean blob = KernelUtil.decryptBlob(Constants.EnvironmentConstants.DEFAULT_ZIPFILE, Constants.EnvironmentConstants.DEFAULT_TASK_DIR, this.defaultZipPassword, "", false, false);
             if (!blob) {
                 FileUtils.deleteFolderOrFile(Constants.EnvironmentConstants.DEFAULT_TASK_DIR);
-                throw new BusinessError("\u73af\u5883\u68c0\u6d4b\u6587\u4ef6\u89e3\u538b\u5931\u8d25\uff01");
+                throw new BusinessError("环境检测文件解压失败！");
             }
         }
         catch (IOException e) {
@@ -264,7 +264,7 @@ implements EnvironmentCheckService {
             flag = this.checkReportDao.insert(checkReport);
         }
         if (!flag) {
-            throw new BusinessError("\u6dfb\u52a0\u6216\u66f4\u65b0\u6570\u636e\u5931\u8d25");
+            throw new BusinessError("添加或更新数据失败");
         }
     }
 
@@ -273,7 +273,7 @@ implements EnvironmentCheckService {
     public void addDogNum(String ecpKey) {
         Integer flag = this.checkReportDao.addDogNum(ecpKey);
         if (flag == 0) {
-            throw new BusinessError("\u672a\u627e\u5230\u76d1\u8003\u673a\u4fe1\u606f");
+            throw new BusinessError("未找到监考机信息");
         }
     }
 
@@ -282,7 +282,7 @@ implements EnvironmentCheckService {
         EnviornmentCheckReportVo enviornmentCheckReportVo = new EnviornmentCheckReportVo();
         List<CheckReport> allReportInfo = this.checkReportDao.getAllReportInfo();
         if (CollectionUtils.isEmpty(allReportInfo)) {
-            throw new BusinessError("checkReport\u8868\u4e2d\u6570\u636e\u4e3a\u7a7a\uff01");
+            throw new BusinessError("checkReport表中数据为空！");
         }
         List<ExamineeInfo> examineeInfoList = this.examineeDao.getAllExaminees("1000");
         List<RunTimeSituationVo> runTimeSituationVos = this.setRunTimeData(examineeInfoList);
@@ -333,7 +333,7 @@ implements EnvironmentCheckService {
         }
         catch (Exception e) {
             LOGGER.error(e.getMessage());
-            throw new BusinessError("\u8bf7\u6c42UTM\u8ba1\u5212\u5217\u8868\u51fa\u9519\uff01");
+            throw new BusinessError("请求UTM计划列表出错！");
         }
         Integer status = response.getStatusCodeValue();
         if (status.equals(Constants.UtmValue.RESPONSE_SUCCESS_CODE)) {
@@ -343,7 +343,7 @@ implements EnvironmentCheckService {
                 throw new BusinessError(jsonObject.getString("message"));
             }
         } else {
-            throw new BusinessError("UTM\u7cfb\u7edf\u670d\u52a1\u51fa\u9519\uff0c\u72b6\u6001\u7801\u4e3a\uff1a" + status);
+            throw new BusinessError("UTM系统服务出错，状态码为：" + status);
         }
         List<UtmPlanDto> result = JSONArray.parseArray(jsonObject.getString("data"), UtmPlanDto.class);
         return result;
@@ -363,7 +363,7 @@ implements EnvironmentCheckService {
         }
         catch (Exception e) {
             LOGGER.error(e.getMessage());
-            throw new BusinessError("\u8bf7\u6c42UTM\u8003\u573a\u5217\u8868\u51fa\u9519\uff01");
+            throw new BusinessError("请求UTM考场列表出错！");
         }
         Integer status = response.getStatusCodeValue();
         if (status.equals(Constants.UtmValue.RESPONSE_SUCCESS_CODE)) {
@@ -373,7 +373,7 @@ implements EnvironmentCheckService {
                 throw new BusinessError(jsonObject.getString("message"));
             }
         } else {
-            throw new BusinessError("UTM\u7cfb\u7edf\u670d\u52a1\u51fa\u9519\uff0c\u72b6\u6001\u7801\u4e3a\uff1a" + status);
+            throw new BusinessError("UTM系统服务出错，状态码为：" + status);
         }
         List<UtmPlanOrganizationExamRoomDto> result = JSONArray.parseArray(jsonObject.getString("data"), UtmPlanOrganizationExamRoomDto.class);
         return result;
@@ -392,7 +392,7 @@ implements EnvironmentCheckService {
         }
         catch (Exception e) {
             LOGGER.error(e.getMessage());
-            throw new BusinessError("\u4e0a\u4f20\u73af\u5883\u68c0\u6d4b\u62a5\u544a\u51fa\u9519\uff01");
+            throw new BusinessError("上传环境检测报告出错！");
         }
         Integer status = response.getStatusCodeValue();
         if (status.equals(Constants.UtmValue.RESPONSE_SUCCESS_CODE)) {
@@ -402,18 +402,18 @@ implements EnvironmentCheckService {
                 throw new BusinessError(jsonObject.getString("message"));
             }
         } else {
-            throw new BusinessError("UTM\u7cfb\u7edf\u670d\u52a1\u51fa\u9519\uff0c\u72b6\u6001\u7801\u4e3a\uff1a" + status);
+            throw new BusinessError("UTM系统服务出错，状态码为：" + status);
         }
     }
 
     private String getUTMAddress() {
         List<ManagerCenters> managerCentersList = this.loginDao.getCenterByType(PackagePathUtil.getExamInfoPath(), 0);
         if (CollectionUtils.isEmpty(managerCentersList)) {
-            throw new BusinessError("\u8bf7\u914d\u7f6e\u7ba1\u7406\u4e2d\u5fc3\u5730\u5740\uff01");
+            throw new BusinessError("请配置管理中心地址！");
         }
         String address = managerCentersList.get(0).getAddress();
         if (StringUtils.isEmpty(address)) {
-            throw new BusinessError("\u672a\u914d\u7f6e\u5728\u7ebf\u767b\u5f55\u5730\u5740\uff01");
+            throw new BusinessError("未配置在线登录地址！");
         }
         return address;
     }
@@ -440,7 +440,7 @@ implements EnvironmentCheckService {
         configMap.put("UploadAddress", address);
         boolean flag = this.configDao.setConfiguration(configMap, PackagePathUtil.getTaskPath("1000"), this.taskPassword);
         if (!flag) {
-            throw new BusinessError("\u66f4\u65b0\u4e0a\u4f20\u5730\u5740\u5931\u8d25\uff01");
+            throw new BusinessError("更新上传地址失败！");
         }
     }
 
@@ -458,7 +458,7 @@ implements EnvironmentCheckService {
         }
         catch (Exception e) {
             LOGGER.error(e.getMessage());
-            throw new BusinessError("\u8bf7\u6c42UTM\u5730\u533a\u5217\u8868\u51fa\u9519\uff01");
+            throw new BusinessError("请求UTM地区列表出错！");
         }
         Integer status = response.getStatusCodeValue();
         if (status.equals(Constants.UtmValue.RESPONSE_SUCCESS_CODE)) {
@@ -468,7 +468,7 @@ implements EnvironmentCheckService {
                 throw new BusinessError(jsonObject.getString("message"));
             }
         } else {
-            throw new BusinessError("UTM\u7cfb\u7edf\u670d\u52a1\u51fa\u9519\uff0c\u72b6\u6001\u7801\u4e3a\uff1a" + status);
+            throw new BusinessError("UTM系统服务出错，状态码为：" + status);
         }
         List<UtmPlanOrganizationDto> result = JSONArray.parseArray(jsonObject.getString("data"), UtmPlanOrganizationDto.class);
         return result;
@@ -497,7 +497,7 @@ implements EnvironmentCheckService {
             }
             if ("firewallinfo".equals(entry.getKey())) {
                 monitorDetailsVo.setFirewall((String)entry.getValue());
-                if ("\u5f00\u542f".equals(entry.getValue())) {
+                if ("开启".equals(entry.getValue())) {
                     monitorDetailsVo.setFirewallState(Constants.FwAndAsStatus.OPEN_INT);
                 } else {
                     monitorDetailsVo.setFirewallState(Constants.FwAndAsStatus.CLOSE_INT);
@@ -516,7 +516,7 @@ implements EnvironmentCheckService {
             }
             if ("Mixing".equals(entry.getKey())) {
                 monitorDetailsVo.setMixing((String)entry.getValue());
-                if ("\u5f00\u542f".equals(entry.getValue())) {
+                if ("开启".equals(entry.getValue())) {
                     monitorDetailsVo.setMixingState(Constants.FwAndAsStatus.OPEN_INT);
                 } else {
                     monitorDetailsVo.setMixingState(Constants.FwAndAsStatus.CLOSE_INT);
@@ -572,7 +572,7 @@ implements EnvironmentCheckService {
             }
             if ("firewallinfo".equals(entry.getKey())) {
                 ecpDetail.setFirewall((String)entry.getValue());
-                if ("\u5f00\u542f".equals(entry.getValue())) {
+                if ("开启".equals(entry.getValue())) {
                     ecpDetail.setFirewallState(Constants.FwAndAsStatus.OPEN_INT);
                 } else {
                     ecpDetail.setFirewallState(Constants.FwAndAsStatus.CLOSE_INT);
@@ -600,7 +600,7 @@ implements EnvironmentCheckService {
             }
             if ("Mixing".equals(entry.getKey())) {
                 ecpDetail.setMixing((String)entry.getValue());
-                if ("\u5f00\u542f".equals(entry.getValue())) {
+                if ("开启".equals(entry.getValue())) {
                     ecpDetail.setMixingState(Constants.FwAndAsStatus.OPEN_INT);
                 } else {
                     ecpDetail.setMixingState(Constants.FwAndAsStatus.CLOSE_INT);

@@ -66,7 +66,7 @@ public class MkDongleController {
             result.setSuccess(aesBakAuthResult);
         }
         catch (Exception e) {
-            result.setFailSystemError("\u52a0\u5bc6\u9501\u68c0\u67e5\u5f02\u5e38\uff01");
+            result.setFailSystemError("加密锁检查异常！");
         }
         return result;
     }
@@ -91,7 +91,7 @@ public class MkDongleController {
             result.setSuccess(aesBakAuthResult);
         }
         catch (Exception e) {
-            result.setFailSystemError("\u52a0\u5bc6\u9501\u68c0\u67e5\u5f02\u5e38\uff01");
+            result.setFailSystemError("加密锁检查异常！");
         }
         return result;
     }
@@ -100,7 +100,7 @@ public class MkDongleController {
     public JsonResult<MkDonlgeInfo> getDongleInfo() {
         JsonResult<MkDonlgeInfo> result = new JsonResult<MkDonlgeInfo>();
         if (!KernelUtil.isDongleExist().booleanValue()) {
-            result.setFailBusinessError("\u672a\u68c0\u6d4b\u5230\u52a0\u5bc6\u9501\uff0c\u8bf7\u68c0\u67e5\u52a0\u5bc6\u9501\u662f\u5426\u63d2\u597d\u6216\u9a71\u52a8\u662f\u5426\u5b89\u88c5\u5b8c\u6210\u3002");
+            result.setFailBusinessError("未检测到加密锁，请检查加密锁是否插好或驱动是否安装完成。");
             return result;
         }
         String dogId = MD5Helper.getMD5(Objects.requireNonNull(KernelUtil.getDongleSN()));
@@ -134,14 +134,14 @@ public class MkDongleController {
             if (status.equals(Constants.ActivateResultStatus.CHENGGONG)) {
                 result.setSuccess(true);
             } else if (status.equals(Constants.ActivateResultStatus.WUXIAO)) {
-                result.setFailBusinessError("\u6fc0\u6d3b\u7801\u65e0\u6548\uff0c\u8bf7\u4f7f\u7528\u6b63\u786e\u7684\u6fc0\u6d3b\u7801\u91cd\u8bd5\u3002");
+                result.setFailBusinessError("激活码无效，请使用正确的激活码重试。");
             } else if (status.equals(Constants.ActivateResultStatus.YIJIHUO)) {
-                result.setFailBusinessError("\u673a\u5668\u5df2\u6fc0\u6d3b\uff0c\u8bf7\u52ff\u91cd\u590d\u6fc0\u6d3b\u3002");
+                result.setFailBusinessError("机器已激活，请勿重复激活。");
             } else {
-                result.setFailBusinessError("\u6fc0\u6d3b\u5931\u8d25\uff0c\u8bf7\u4f7f\u7528\u6b63\u786e\u7684\u6fc0\u6d3b\u7801\u91cd\u8bd5\u3002");
+                result.setFailBusinessError("激活失败，请使用正确的激活码重试。");
             }
         } else {
-            result.setFailBusinessError("\u6fc0\u6d3b\u5931\u8d25\uff0c\u8bf7\u68c0\u67e5\u7f51\u7edc\u662f\u5426\u6b63\u5e38\u3002");
+            result.setFailBusinessError("激活失败，请检查网络是否正常。");
         }
         return result;
     }
@@ -191,7 +191,7 @@ public class MkDongleController {
                         isAuthBindState = true;
                     } else {
                         returnResult = false;
-                        errMsg = StringUtils.isNotBlank(MkConfig.AuthBindSchoolName) ? "\u8be5\u6fc0\u6d3b\u7801\u6388\u6743\u4fe1\u606f\u4e0e\u767b\u5f55\u8d26\u53f7\u4e0d\u5728\u540c\u4e00\u6240\u5b66\u6821\u3002</br>\u5f53\u524d\u7ed1\u5b9a\u5b66\u6821\uff1a" + MkConfig.AuthBindSchoolName : "\u8be5\u6fc0\u6d3b\u7801\u6388\u6743\u4fe1\u606f\u4e0e\u767b\u5f55\u8d26\u53f7\u4e0d\u5728\u540c\u4e00\u6240\u5b66\u6821\u3002";
+                        errMsg = StringUtils.isNotBlank(MkConfig.AuthBindSchoolName) ? "该激活码授权信息与登录账号不在同一所学校。</br>当前绑定学校：" + MkConfig.AuthBindSchoolName : "该激活码授权信息与登录账号不在同一所学校。";
                     }
                 } else {
                     returnResult = false;
@@ -201,7 +201,7 @@ public class MkDongleController {
                 hardwareCode = mchineId;
             } else if (!KernelUtil.isDongleExist().booleanValue()) {
                 returnResult = false;
-                errMsg = "\u672a\u68c0\u6d4b\u5230\u52a0\u5bc6\u9501\uff0c\u8bf7\u68c0\u67e5\u52a0\u5bc6\u9501\u662f\u5426\u63d2\u597d\u6216\u9a71\u52a8\u662f\u5426\u5b89\u88c5\u5b8c\u6210\u3002";
+                errMsg = "未检测到加密锁，请检查加密锁是否插好或驱动是否安装完成。";
             } else {
                 String dogId = MD5Helper.getMD5(Objects.requireNonNull(KernelUtil.getDongleSN()));
                 isAuthBindState = MkConfig.IsAuthBindState;
@@ -217,7 +217,7 @@ public class MkDongleController {
             jsonResult.setSuccess(aesMap);
         }
         catch (Exception e) {
-            jsonResult.setFailSystemError("\u52a0\u5bc6\u9501\u68c0\u67e5\u5f02\u5e38\uff01");
+            jsonResult.setFailSystemError("加密锁检查异常！");
         }
         return jsonResult;
     }
@@ -242,8 +242,8 @@ public class MkDongleController {
                         JsonResult<MkDonlgeInfo> dogResult = this.dongleService.getDongleInfo(AESUtil.mkAesEncrypt(dogKey + "_" + new Date().getTime(), "efe19b7f6d824362"));
                         MkDonlgeInfo donlgeInfo = dogResult.getData();
                         MkConfig.DogId = donlgeInfo.dogKey;
-                        MkConfig.DogOverTime = DateUtils.timeStamp2Date(donlgeInfo.overdueTime, "yyyy\u5e74MM\u6708dd\u65e5");
-                        MkConfig.dogSalesExtTime = DateUtils.timeStamp2Date(donlgeInfo.salesExtTime, "yyyy\u5e74MM\u6708dd\u65e5");
+                        MkConfig.DogOverTime = DateUtils.timeStamp2Date(donlgeInfo.overdueTime, "yyyy年MM月dd日");
+                        MkConfig.dogSalesExtTime = DateUtils.timeStamp2Date(donlgeInfo.salesExtTime, "yyyy年MM月dd日");
                         MkConfig.authToken = donlgeInfo.authToken;
                         overTime = MkConfig.DogOverTime;
                         schoolName = donlgeInfo.schoolName;

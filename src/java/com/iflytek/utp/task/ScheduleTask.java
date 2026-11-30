@@ -32,7 +32,7 @@ public class ScheduleTask {
             }
         }
         catch (Exception e) {
-            log.error("\u4e0a\u4f20\u8003\u751f\u7b54\u5377\u5305\u5f02\u5e38", e);
+            log.error("上传考生答卷包异常", e);
         }
     }
 
@@ -42,7 +42,7 @@ public class ScheduleTask {
             this.monitorService.syncAnswerProgress();
         }
         catch (Exception e) {
-            log.error("\u540c\u6b65\u7b54\u9898\u8fdb\u5ea6\u5f02\u5e38", e);
+            log.error("同步答题进度异常", e);
         }
     }
 

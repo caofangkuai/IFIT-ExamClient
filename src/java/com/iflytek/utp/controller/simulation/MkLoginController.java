@@ -47,7 +47,7 @@ public class MkLoginController {
             jsonResult = this.mkLoginService.syncConfigServerTime();
         }
         catch (Exception e) {
-            jsonResult.setFailSystemError("\u540c\u6b65\u670d\u52a1\u5668\u65f6\u95f4\u5931\u8d25\uff01");
+            jsonResult.setFailSystemError("同步服务器时间失败！");
         }
         return jsonResult;
     }
@@ -99,10 +99,10 @@ public class MkLoginController {
 
     @GetMapping(value={"/exportManual"})
     public void exportManual(HttpServletResponse response) {
-        ClassPathResource resource = new ClassPathResource("/Templates/\u4ea7\u54c1\u5e2e\u52a9\u6587\u6863.zip");
+        ClassPathResource resource = new ClassPathResource("/Templates/产品帮助文档.zip");
         try {
             InputStream inputStream = resource.getInputStream();
-            FileUtils.downloadFile(response, "\u4ea7\u54c1\u5e2e\u52a9\u6587\u6863", inputStream);
+            FileUtils.downloadFile(response, "产品帮助文档", inputStream);
         }
         catch (IOException e) {
             e.printStackTrace();
@@ -128,7 +128,7 @@ public class MkLoginController {
             jsonResult.setSuccess(true);
         }
         catch (Exception e) {
-            jsonResult.setFailSystemError("\u8df3\u8f6c\u7f51\u9875\u5931\u8d25\u3002");
+            jsonResult.setFailSystemError("跳转网页失败。");
         }
         return jsonResult;
     }
@@ -150,7 +150,7 @@ public class MkLoginController {
             jsonResult.setSuccess(true);
         }
         catch (Exception e) {
-            jsonResult.setFailSystemError("\u8df3\u8f6c\u7f51\u9875\u5931\u8d25\u3002");
+            jsonResult.setFailSystemError("跳转网页失败。");
         }
         return jsonResult;
     }
@@ -165,11 +165,11 @@ public class MkLoginController {
             if (upResult.getData().booleanValue()) {
                 jsonResult.setSuccess(true);
             } else {
-                jsonResult.setFailBusinessError("\u4e0a\u4f20\u65e5\u5fd7\u5931\u8d25\u3002\u8bf7\u68c0\u67e5\u7f51\u7edc\u540e\u91cd\u8bd5\uff01");
+                jsonResult.setFailBusinessError("上传日志失败。请检查网络后重试！");
             }
         }
         catch (Exception e) {
-            jsonResult.setFailBusinessError("\u4e0a\u4f20\u65e5\u5fd7\u5931\u8d25\u3002\u8bf7\u68c0\u67e5\u7f51\u7edc\u540e\u91cd\u8bd5\uff01");
+            jsonResult.setFailBusinessError("上传日志失败。请检查网络后重试！");
         }
         return jsonResult;
     }

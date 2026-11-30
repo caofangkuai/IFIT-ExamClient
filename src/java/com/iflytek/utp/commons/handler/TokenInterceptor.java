@@ -47,7 +47,7 @@ implements HandlerInterceptor {
             json.put("msg", (Object)"token verify fail");
             json.put("code", (Object)400);
             response.getWriter().append(json.toString());
-            LOGGER.warn("token\u5931\u6548!");
+            LOGGER.warn("token失效!");
         }
         catch (Exception e) {
             return false;

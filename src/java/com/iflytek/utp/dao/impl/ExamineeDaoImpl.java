@@ -204,7 +204,7 @@ implements ExamineeDao {
         List<Map<String, Object>> list = DbHelper.dbConnectionSelect(sb.toString(), this.password, path, dbParam);
         ArrayList<ExamineeInfo> examinees = Lists.newArrayList();
         if (CollectionUtils.isEmpty(list)) {
-            throw new BusinessError("\u672a\u627e\u5230\u8003\u751f\u4fe1\u606f\uff01");
+            throw new BusinessError("未找到考生信息！");
         }
         List<ExamBatch> examBatches = this.examBatchDao.getAllBatchList(selectExamineeDto.getTaskId());
         for (Map<String, Object> m : list) {
@@ -317,7 +317,7 @@ implements ExamineeDao {
         List<Map<String, Object>> list = DbHelper.dbConnectionSelect(sql, this.password, path);
         ArrayList<ExamineeInfo> examinees = Lists.newArrayList();
         if (CollectionUtils.isEmpty(list)) {
-            throw new BusinessError("\u672a\u627e\u5230\u8003\u751f" + examineeId + "\u4fe1\u606f\uff01");
+            throw new BusinessError("未找到考生" + examineeId + "信息！");
         }
         List<ExamBatch> examBatches = this.examBatchDao.getAllBatchList(taskId);
         for (Map<String, Object> m : list) {
@@ -433,7 +433,7 @@ implements ExamineeDao {
             dbParam.addParam(vo.getExamineeId().toUpperCase().trim());
             dbParam.addParam(vo.getExamineeName().trim());
             dbParam.addParam(vo.getArrangedCode());
-            if ("\u7537".equals(vo.getGender())) {
+            if ("男".equals(vo.getGender())) {
                 dbParam.addParam(1);
             } else {
                 dbParam.addParam(0);

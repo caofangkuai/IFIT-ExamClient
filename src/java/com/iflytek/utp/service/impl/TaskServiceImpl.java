@@ -114,7 +114,7 @@ implements TaskService {
     public List<ExamInfoTask> listTask(String token) {
         String venueCode = TokenUtil.getVenueCode(token);
         if (StringUtils.isBlank(venueCode)) {
-            throw new BusinessError("\u7528\u6237\u4fe1\u606f\u6709\u8bef\uff01");
+            throw new BusinessError("用户信息有误！");
         }
         if ("-1".equals(venueCode)) {
             return this.examInfoDao.listTask(null);
@@ -125,7 +125,7 @@ implements TaskService {
     @Override
     public TaskDetailVo getTaskDetail(TaskDetailParams taskDetailParams) {
         ExamInfoTask examInfoTask = this.examInfoDao.getTaskByTaskId(taskDetailParams.getTaskId());
-        LOGGER.info("\u83b7\u53d6\u4efb\u52a1{}\u7684\u8be6\u60c5", (Object)examInfoTask.getTaskName());
+        LOGGER.info("获取任务{}的详情", (Object)examInfoTask.getTaskName());
         if (examInfoTask != null) {
             TaskDetailVo taskDetailVo = new TaskDetailVo();
             taskDetailVo.setTaskId(examInfoTask.getTaskId());
@@ -151,7 +151,7 @@ implements TaskService {
             taskDetailVo.setBatchDetailVoList(voList);
             return taskDetailVo;
         }
-        throw new BusinessError("\u8be5\u4efb\u52a1\u4e0d\u5b58\u5728");
+        throw new BusinessError("该任务不存在");
     }
 
     @Override
@@ -165,11 +165,11 @@ implements TaskService {
     public boolean deleteTask(String taskId) {
         List<ExamInfoTask> examInfoTasks = this.examInfoDao.listTask(taskId);
         if (CollectionUtils.isEmpty(examInfoTasks)) {
-            throw new BusinessError("\u672a\u627e\u5230\u8be5\u4efb\u52a1\uff01");
+            throw new BusinessError("未找到该任务！");
         }
         ExamInfoTask examInfoTask = examInfoTasks.get(0);
         if (examInfoTask.getStatus().equals(Constants.TaskStatus.EXAMING) || examInfoTask.getStatus().equals(Constants.TaskStatus.EXAMED)) {
-            throw new BusinessError("\u8fdb\u884c\u4e2d\u6216\u5df2\u7ed3\u675f\u7684\u4efb\u52a1\u4e0d\u53ef\u5220\u9664\uff01");
+            throw new BusinessError("进行中或已结束的任务不可删除！");
         }
         if (this.examInfoDao.deleteTask(taskId)) {
             String taskDir = Constants.ResourceContants.RESOURCE_KDXF + File.separator + taskId;
@@ -181,7 +181,7 @@ implements TaskService {
                 FileUtils.copyDirectory(new File(taskDir), new File(historyDir));
                 boolean flag = com.iflytek.utp.commons.util.FileUtils.deleteQuietly(new File(taskDir));
                 if (!flag) {
-                    throw new BusinessError("\u4efb\u52a1\u8d44\u6e90\u88ab\u5360\u7528");
+                    throw new BusinessError("任务资源被占用");
                 }
             }
             catch (IOException e) {
@@ -239,7 +239,7 @@ implements TaskService {
     @Override
     public void exportAnswerPackage(String taskId, String answerPath, String savePath, HttpServletResponse response) {
         ExamInfoTask taskInfo = this.taskDao.getTaskInfoById(taskId);
-        if (!new File(savePath = savePath + File.separator + taskInfo.getVenueName() + "_" + taskInfo.getExamRoomName() + "_\u7b54\u5377\u5305").exists()) {
+        if (!new File(savePath = savePath + File.separator + taskInfo.getVenueName() + "_" + taskInfo.getExamRoomName() + "_答卷包").exists()) {
             new File(savePath).mkdirs();
         }
         List examineeInfos = this.examineeDao.getAllExaminees(taskId).stream().filter(s -> s.getCrcCode() != null).collect(Collectors.toList());
@@ -268,7 +268,7 @@ implements TaskService {
                     com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(ansFile);
                 }
             } else {
-                throw new BusinessError("\u4efb\u52a1\u6570\u636e\u5e93\u6587\u4ef6\u4e0d\u5b58\u5728");
+                throw new BusinessError("任务数据库文件不存在");
             }
             this.createdExamPdf(taskId, savePath);
             com.iflytek.utp.commons.util.FileUtils.copyFileToDirectory(taskDb, new File(tempPath));
@@ -283,12 +283,12 @@ implements TaskService {
             FileUtils.deleteQuietly(new File(zipFilePath));
             com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(tempPath);
             if (!this.updateTaskStatus(taskId).booleanValue()) {
-                throw new BusinessError("\u66f4\u65b0\u4efb\u52a1\u72b6\u6001\u5931\u8d25\uff01");
+                throw new BusinessError("更新任务状态失败！");
             }
         }
         catch (IOException e) {
             LOGGER.error(e.getMessage(), e);
-            throw new BusinessError("\u5bfc\u51fa\u7b54\u5377\u5305\u5931\u8d25\uff01");
+            throw new BusinessError("导出答卷包失败！");
         }
     }
 
@@ -380,7 +380,7 @@ implements TaskService {
                 taskUnAudioDto.setBatch(examinee.getBatchNum());
                 taskUnAudioDto.setName(examinee.getExamineeName());
                 taskUnAudioDto.setSeat(examinee.getSeatCode());
-                taskUnAudioDto.setState("\u8bed\u97f3\u5f02\u5e38");
+                taskUnAudioDto.setState("语音异常");
                 taskUnAudioDto.setDeal(this.monitor.dealResultState(examinee.getResultState()));
                 taskUnAudioDto.setReExam(examinee.getChangingBatchName());
                 unAudioList.add(taskUnAudioDto);
@@ -489,7 +489,7 @@ implements TaskService {
         String examRoomName = this.configDao.getConfigByKey(this.taskPassword, PackagePathUtil.getTaskPath(taskId), "ExamRoomName");
         try {
             if (StringUtils.isAnyEmpty(planId, examRoomId, examRoomName)) {
-                throw new BusinessError("task\u6570\u636e\u5e93\u4e2dPlanID\u3001ExamRoomID\u3001ExamRoomName\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+                throw new BusinessError("task数据库中PlanID、ExamRoomID、ExamRoomName不能为空！");
             }
             uploadAnsDto.setPlanId(Integer.valueOf(planId));
             uploadAnsDto.setExamRoomId(Integer.valueOf(examRoomId));
@@ -497,7 +497,7 @@ implements TaskService {
         }
         catch (NumberFormatException e) {
             LOGGER.error(e.getMessage());
-            throw new BusinessError("task\u6570\u636e\u5e93\u4e2dPlanID\u6216ExamRoomID\u7c7b\u578b\u9519\u8bef\uff01");
+            throw new BusinessError("task数据库中PlanID或ExamRoomID类型错误！");
         }
         String answerPath = Constants.ResourceContants.RESOURCE_KDXF + File.separator + taskId;
         File examinees = new File(answerPath + File.separator + "Examinees");
@@ -520,7 +520,7 @@ implements TaskService {
             }
             catch (IOException e) {
                 LOGGER.error(e.getMessage());
-                throw new BusinessError("\u538b\u7f29\u6587\u4ef6\u5931\u8d25");
+                throw new BusinessError("压缩文件失败");
             }
             this.uploadAnsToUtm(uploadAnsDto, zipFilePath);
             this.taskDao.updateTaskStatus(taskId, Constants.TaskStatus.EXAM_RECOVERED);
@@ -528,7 +528,7 @@ implements TaskService {
             com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(tempPath);
             return ansPackVo;
         }
-        throw new BusinessError("\u4efb\u52a1\u6570\u636e\u5e93\u6587\u4ef6\u4e0d\u5b58\u5728");
+        throw new BusinessError("任务数据库文件不存在");
     }
 
     /*
@@ -540,7 +540,7 @@ implements TaskService {
         String address;
         RBucket utmUploadFlag = this.redissonClient.getBucket(taskInfoDto.getPlanId() + "_" + taskInfoDto.getTaskId() + "_" + taskInfoDto.getOrgId() + "_" + taskInfoDto.getExamRoomId() + "_utmUpload");
         File file = new File(taskInfoDto.getFilePath());
-        if (!file.isFile() || !file.exists()) throw new BusinessError("\u6587\u4ef6\u4e0d\u5b58\u5728");
+        if (!file.isFile() || !file.exists()) throw new BusinessError("文件不存在");
         NumberFormat nt = NumberFormat.getPercentInstance();
         nt.setMinimumFractionDigits(2);
         if (StringUtils.isNotEmpty((String)utmUploadFlag.get())) {
@@ -548,18 +548,18 @@ implements TaskService {
             result.setStatus(0);
             result.setBytesRead(Constants.TOTAL_LENGTH);
             result.setPercentProgress(nt.format((double)((float)result.getBytesRead() / (float)file.length()) * 0.18));
-            LOGGER.info("\u4e0a\u4f20\u8fdb\u5ea6\uff1a{}", (Object)result.getPercentProgress());
+            LOGGER.info("上传进度：{}", (Object)result.getPercentProgress());
             return result;
         }
         RBucket<String> utmAddress = this.redissonClient.getBucket(taskInfoDto.getPlanId() + "_" + taskInfoDto.getTaskId() + "_" + taskInfoDto.getOrgId() + "_" + taskInfoDto.getExamRoomId() + "_utmAddress");
         if (StringUtils.isEmpty((String)utmAddress.get())) {
             List<ManagerCenters> managerCentersList = this.loginDao.getCenterByType(PackagePathUtil.getExamInfoPath(), 0);
             if (CollectionUtils.isEmpty(managerCentersList)) {
-                throw new BusinessError("\u8bf7\u914d\u7f6e\u7ba1\u7406\u4e2d\u5fc3\u5730\u5740\uff01");
+                throw new BusinessError("请配置管理中心地址！");
             }
             address = managerCentersList.get(0).getAddress();
             if (StringUtils.isEmpty(address)) {
-                throw new BusinessError("\u672a\u914d\u7f6e\u5728\u7ebf\u767b\u5f55\u5730\u5740\uff01");
+                throw new BusinessError("未配置在线登录地址！");
             }
             utmAddress.set(address, 30L, TimeUnit.MINUTES);
         } else {
@@ -577,17 +577,17 @@ implements TaskService {
         }
         catch (Exception e) {
             LOGGER.error(e.getMessage());
-            throw new BusinessError("\u8bf7\u6c42UTM\u8003\u573a\u5217\u8868\u51fa\u9519\uff01");
+            throw new BusinessError("请求UTM考场列表出错！");
         }
         Integer status = response.getStatusCodeValue();
-        if (!status.equals(Constants.UtmValue.RESPONSE_SUCCESS_CODE)) throw new BusinessError("UTM\u7cfb\u7edf\u670d\u52a1\u51fa\u9519\uff0c\u72b6\u6001\u7801\u4e3a\uff1a" + status);
+        if (!status.equals(Constants.UtmValue.RESPONSE_SUCCESS_CODE)) throw new BusinessError("UTM系统服务出错，状态码为：" + status);
         String body = (String)response.getBody();
         JSONObject jsonObject = JSONObject.parseObject(body);
         if (!"1000".equals(jsonObject.getString("code"))) throw new BusinessError(jsonObject.getString("message"));
         ProgressVo result = JSONArray.parseObject(jsonObject.getString("data"), ProgressVo.class);
         if (ObjectUtils.isEmpty(result)) {
             result = new ProgressVo();
-            LOGGER.info("\u4e0a\u4f20\u8fdb\u5ea6\uff1a{}", (Object)result.getPercentProgress());
+            LOGGER.info("上传进度：{}", (Object)result.getPercentProgress());
             return result;
         }
         result.setContentLength(file.length());
@@ -596,10 +596,10 @@ implements TaskService {
         } else if (result.getStatus() == 2) {
             result.setPercentProgress(nt.format((double)((float)result.getBytesRead() / (float)file.length()) * 0.38 + 0.6));
         } else {
-            if (result.getStatus() != 1) throw new BusinessError("\u4e0a\u4f20\u6587\u4ef6\u5931\u8d25\uff01");
+            if (result.getStatus() != 1) throw new BusinessError("上传文件失败！");
             result.setPercentProgress(nt.format((double)((float)result.getBytesRead() / (float)file.length()) * 0.38 + 0.2));
         }
-        LOGGER.info("\u4e0a\u4f20\u8fdb\u5ea6\uff1a{}", (Object)result.getPercentProgress());
+        LOGGER.info("上传进度：{}", (Object)result.getPercentProgress());
         return result;
     }
 
@@ -619,11 +619,11 @@ implements TaskService {
         List<ExamineeInfo> allExaminees = this.examineeDao.getAllExaminees(uploadAnsDto.getTaskId());
         List<ManagerCenters> managerCentersList = this.loginDao.getCenterByType(PackagePathUtil.getExamInfoPath(), 0);
         if (CollectionUtils.isEmpty(managerCentersList)) {
-            throw new BusinessError("\u8bf7\u914d\u7f6e\u7ba1\u7406\u4e2d\u5fc3\u5730\u5740\uff01");
+            throw new BusinessError("请配置管理中心地址！");
         }
         String address = managerCentersList.get(0).getAddress();
         if (StringUtils.isEmpty(address)) {
-            throw new BusinessError("\u672a\u914d\u7f6e\u5728\u7ebf\u767b\u5f55\u5730\u5740\uff01");
+            throw new BusinessError("未配置在线登录地址！");
         }
         HashMap<String, Object> params = Maps.newHashMap();
         params.put("planId", uploadAnsDto.getPlanId());
@@ -633,7 +633,7 @@ implements TaskService {
         params.put("examineeStateList", allExaminees);
         FileSystemResource fileSystemResource = new FileSystemResource(zipFilePath);
         if (!fileSystemResource.exists()) {
-            throw new BusinessError("\u538b\u7f29\u6587\u4ef6\u4e0d\u5b58\u5728\uff01");
+            throw new BusinessError("压缩文件不存在！");
         }
         String code = MD5Helper.getMD5(new File(zipFilePath));
         params.put("md5", code);
@@ -674,14 +674,14 @@ implements TaskService {
         if (modules.exists() && modules.isDirectory()) {
             File[] files = modules.listFiles((file, s) -> s.endsWith(".upk"));
             if (files == null || files.length == 0) {
-                throw new BusinessError("\u6d41\u7a0b\u6587\u4ef6\u4e0d\u5b58\u5728");
+                throw new BusinessError("流程文件不存在");
             }
             Arrays.asList(files).forEach(file -> {
                 try {
                     map.put(file.getName(), DigestUtils.md5Hex(FileUtils.readFileToByteArray(file)));
                 }
                 catch (IOException e) {
-                    throw new BusinessError("\u8ba1\u7b97\u6d41\u7a0b\u6587\u4ef6\u7684MD5\u5931\u8d25");
+                    throw new BusinessError("计算流程文件的MD5失败");
                 }
             });
         }

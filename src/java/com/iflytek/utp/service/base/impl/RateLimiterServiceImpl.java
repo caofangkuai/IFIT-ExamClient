@@ -20,13 +20,13 @@ implements RateLimiterService {
     @Value(value="${interceptor.ratelimit:5.0}")
     public void setRateLimit(double rateLimit) {
         limiter = RateLimiter.create(rateLimit);
-        LOGGER.info("\u8bbe\u7f6e\u9650\u6d41\u53c2\u6570: {}", (Object)rateLimit);
+        LOGGER.info("设置限流参数: {}", (Object)rateLimit);
     }
 
     @Override
     public void authRateLimiterToken() throws Exception {
         if (!limiter.tryAcquire()) {
-            throw new RateLimitException("\u83b7\u53d6\u4ee4\u724c\u5931\u8d25");
+            throw new RateLimitException("获取令牌失败");
         }
     }
 }

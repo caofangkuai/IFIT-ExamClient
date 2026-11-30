@@ -249,7 +249,7 @@ public class MkTaskController {
     @PostMapping(value={"/getPaperPswFromSer"})
     public JsonResult<MkPaperGroupVo> getPaperPswFromSer(@SingleParam(value="taskId") String taskId) {
         if (StringUtils.isBlank(taskId)) {
-            throw new BusinessError("taskId\u53c2\u6570\u4e0d\u80fd\u4e3a\u7a7a");
+            throw new BusinessError("taskId参数不能为空");
         }
         return this.mkSerTaskService.getCurrentValidPaper(taskId);
     }
@@ -269,7 +269,7 @@ public class MkTaskController {
         String userId = params.get("userId");
         String schoolName = params.get("schoolName");
         if (StringUtils.isAnyBlank(savePath, taskId, clientVersion, userId)) {
-            result.setFailBusinessError("\u53c2\u6570\u4e0d\u997f\u80fd\u4e3a\u7a7a");
+            result.setFailBusinessError("参数不饿能为空");
         } else {
             this.mkSerTaskService.exportStudentData(savePath, taskId, taskName, clientVersion, userId, schoolName);
             result.setSuccess(true);

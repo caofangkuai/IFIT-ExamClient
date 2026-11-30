@@ -23,14 +23,14 @@ public class SqlliteLibraryLoadHelper {
         } else if (osPath.toLowerCase().startsWith("window")) {
             sqliteNativeLibraryName = "sqlitejdbc.dll";
         } else {
-            throw new RuntimeException("\u672a\u77e5\u7684\u64cd\u4f5c\u7cfb\u7edf[" + osPath + "]\uff0c\u8bf7\u68c0\u67e5");
+            throw new RuntimeException("未知的操作系统[" + osPath + "]，请检查");
         }
         String sqliteNativeLibraryPath = String.format("/%s/Sqlite", basePath);
         sqliteNativeLibraryPath = SqlliteLibraryLoadHelper.formatUnixPath(sqliteNativeLibraryPath);
         String totalPath = sqliteNativeLibraryPath + "/" + sqliteNativeLibraryName;
         File file = new File(totalPath);
         if (!file.exists() || !file.isFile()) {
-            throw new RuntimeException("\u8bf7\u68c0\u67e5sqllite\u7684library\u662f\u5426\u5b58\u5728\uff0c[" + totalPath + "]");
+            throw new RuntimeException("请检查sqllite的library是否存在，[" + totalPath + "]");
         }
         System.setProperty("org.sqlite.lib.path", sqliteNativeLibraryPath);
         System.setProperty("org.sqlite.lib.name", sqliteNativeLibraryName);

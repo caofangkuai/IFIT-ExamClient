@@ -52,8 +52,8 @@ public class SsoUtils {
             }
         }
         catch (Exception e) {
-            LOGGER.error("\u83b7\u53d6st\u7968\u636e\u5931\u8d25\uff1a{}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFail(-1, "\u83b7\u53d6st\u7968\u636e\u5931\u8d25");
+            LOGGER.error("获取st票据失败：{}", (Object)e.getMessage(), (Object)e);
+            jsonResult.setFail(-1, "获取st票据失败");
         }
         return jsonResult;
     }
@@ -83,14 +83,14 @@ public class SsoUtils {
             }
         }
         catch (Exception e) {
-            LOGGER.error("\u83b7\u53d6token\u5f02\u5e38\uff1a{}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFail(-1, "\u83b7\u53d6token\u5f02\u5e38");
+            LOGGER.error("获取token异常：{}", (Object)e.getMessage(), (Object)e);
+            jsonResult.setFail(-1, "获取token异常");
         }
         return jsonResult;
     }
 
     public JsonResult<String> GetFlushToken() {
-        LOGGER.info("SsoUtils:GetFlushToken:\u5237\u65b0token");
+        LOGGER.info("SsoUtils:GetFlushToken:刷新token");
         JsonResult<String> jsonResult = new JsonResult<String>();
         try {
             LOGGER.info("SsoUtils:GetFlushToken:loginDeviceId:" + MkConfig.loginDeviceId);
@@ -108,8 +108,8 @@ public class SsoUtils {
             }
         }
         catch (Exception e) {
-            LOGGER.error("\u5237\u65b0token\u5f02\u5e38\uff1a{}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFail(-1, "\u5237\u65b0token\u5f02\u5e38");
+            LOGGER.error("刷新token异常：{}", (Object)e.getMessage(), (Object)e);
+            jsonResult.setFail(-1, "刷新token异常");
         }
         return jsonResult;
     }

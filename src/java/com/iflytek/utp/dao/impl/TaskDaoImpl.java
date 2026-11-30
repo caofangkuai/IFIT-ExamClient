@@ -128,7 +128,7 @@ implements TaskDao {
         dbParam.addParam(taskId);
         ExamInfoTask taskInfo = DbHelper.dbQueryOne(sql, this.examInfoPassword, PackagePathUtil.getExamInfoPath(), dbParam, ExamInfoTask.class);
         if (Objects.isNull(taskInfo)) {
-            throw new BusinessError("\u672a\u627e\u5230\u8be5\u4efb\u52a1\u4fe1\u606f\uff01");
+            throw new BusinessError("未找到该任务信息！");
         }
         return taskInfo;
     }
@@ -143,7 +143,7 @@ implements TaskDao {
         if (result > 0) {
             return true;
         }
-        LOGGER.error("\u66f4\u65b0\u4efb\u52a1\u72b6\u6001\u5931\u8d25\uff01");
+        LOGGER.error("更新任务状态失败！");
         return false;
     }
 

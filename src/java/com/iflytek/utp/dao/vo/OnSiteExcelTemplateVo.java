@@ -10,17 +10,17 @@ import java.util.Objects;
 public class OnSiteExcelTemplateVo
 implements Serializable {
     private static final long serialVersionUID = 1L;
-    @Excel(name="\u59d3\u540d")
+    @Excel(name="姓名")
     private String examineeName;
-    @Excel(name="\u6027\u522b")
+    @Excel(name="性别")
     private String gender;
-    @Excel(name="\u8003\u8bd5\u573a\u6b21")
+    @Excel(name="考试场次")
     private Integer batchNum;
-    @Excel(name="\u51c6\u8003\u8bc1\u53f7")
+    @Excel(name="准考证号")
     private String examineeId;
-    @Excel(name="\u8bc1\u4ef6\u53f7")
+    @Excel(name="证件号")
     private String cardId;
-    @Excel(name="\u751f\u6e90\u6821")
+    @Excel(name="生源校")
     private String schoolName;
     private Integer arrangedCode;
 

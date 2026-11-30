@@ -89,7 +89,7 @@ public class TaskController {
     @GetMapping(value={"/getTaskDetails"})
     public JsonResult<TaskDetailVo> getTaskDetails(@Valid TaskDetailParams taskDetailParams) {
         if (StringUtils.isBlank(taskDetailParams.getTaskId())) {
-            throw new BusinessError("taskId\u4e3a\u7a7a\uff01");
+            throw new BusinessError("taskId为空！");
         }
         JsonResult<TaskDetailVo> jsonResult = new JsonResult<TaskDetailVo>();
         jsonResult.setSuccess(this.taskService.getTaskDetail(taskDetailParams));
@@ -126,7 +126,7 @@ public class TaskController {
                     jsonResult.setSuccess();
                     break block11;
                 }
-                throw new BusinessError("\u8003\u573a" + (MkConfig.periodType.equals("1") ? "\u6d4b\u8bd5" : "\u8003\u8bd5") + "\u4efb\u52a1\u4e0b\u8f7d\u5931\u8d25\uff01");
+                throw new BusinessError("考场" + (MkConfig.periodType.equals("1") ? "测试" : "考试") + "任务下载失败！");
             }
             catch (Exception e) {
                 throw new BusinessError(e.getMessage());
@@ -148,7 +148,7 @@ public class TaskController {
     @GetMapping(value={"/deleteTask"})
     public JsonResult<Boolean> deleteTask(String taskId) {
         if (StringUtils.isBlank(taskId)) {
-            throw new BusinessError("taskId\u4e3a\u7a7a\uff01");
+            throw new BusinessError("taskId为空！");
         }
         JsonResult<Boolean> jsonResult = new JsonResult<Boolean>();
         if (this.taskService.deleteTask(taskId)) {
@@ -162,7 +162,7 @@ public class TaskController {
     @GetMapping(value={"/checkEndTask"})
     public JsonResult<Integer> checkEndTask(String taskId) {
         if (StringUtils.isBlank(taskId)) {
-            throw new BusinessError("taskId\u4e3a\u7a7a\uff01");
+            throw new BusinessError("taskId为空！");
         }
         JsonResult<Integer> jsonResult = new JsonResult<Integer>();
         Map<String, Integer> map = this.taskService.checkEndTask(taskId);
@@ -181,7 +181,7 @@ public class TaskController {
     @GetMapping(value={"/endTask"})
     public JsonResult<Integer> endTask(String taskId) {
         if (StringUtils.isBlank(taskId)) {
-            throw new BusinessError("taskId\u4e3a\u7a7a\uff01");
+            throw new BusinessError("taskId为空！");
         }
         JsonResult<Integer> jsonResult = new JsonResult<Integer>();
         if (this.taskService.endTask(taskId) == 1) {
@@ -196,7 +196,7 @@ public class TaskController {
     public JsonResult<ExportAnsPackVo> checkExportAnsPack(String taskId) {
         JsonResult<ExportAnsPackVo> result = new JsonResult<ExportAnsPackVo>();
         if (StringUtils.isBlank(taskId)) {
-            throw new BusinessError("taskId\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("taskId不能为空！");
         }
         ExportAnsPackVo exportAnsPackVo = this.taskService.checkExportAnsPack(taskId);
         if (exportAnsPackVo.getSuccess().booleanValue()) {
@@ -211,7 +211,7 @@ public class TaskController {
     public JsonResult exportAnswerPackage(HttpServletResponse response, String taskId, String savePath) {
         JsonResult jsonResult = new JsonResult();
         if (StringUtils.isAnyBlank(taskId, savePath)) {
-            throw new BusinessError("taskId\u6216\u50a8\u5b58\u8def\u5f84\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("taskId或储存路径不能为空！");
         }
         String answerPath = Constants.ResourceContants.RESOURCE_KDXF + File.separator + taskId;
         this.taskService.exportAnswerPackage(taskId, answerPath, savePath, response);
@@ -223,7 +223,7 @@ public class TaskController {
     public JsonResult<Boolean> setTaskConfiguration(@SingleParam(value="taskId") String taskId) {
         JsonResult<Boolean> result = new JsonResult<Boolean>();
         if (StringUtils.isNullOrEmpty(taskId).booleanValue()) {
-            throw new BusinessError("taskId\u53c2\u6570\u4e0d\u80fd\u4e3a\u7a7a");
+            throw new BusinessError("taskId参数不能为空");
         }
         HashMap<String, String> configMap = new HashMap<String, String>();
         if (Constants.SYSTEM_WIN.equals(Constants.SYSTEM)) {
@@ -273,11 +273,11 @@ public class TaskController {
         log.info("---------upload start---------");
         List<ManagerCenters> managerCentersList = this.loginDao.getCenterByType(PackagePathUtil.getExamInfoPath(), 0);
         if (CollectionUtils.isEmpty(managerCentersList)) {
-            throw new BusinessError("\u8bf7\u914d\u7f6e\u7ba1\u7406\u4e2d\u5fc3\u5730\u5740\uff01");
+            throw new BusinessError("请配置管理中心地址！");
         }
         String address = managerCentersList.get(0).getAddress();
         if (StringUtils.isEmpty(address)) {
-            throw new BusinessError("\u672a\u914d\u7f6e\u5728\u7ebf\u767b\u5f55\u5730\u5740\uff01");
+            throw new BusinessError("未配置在线登录地址！");
         }
         String url = address + "/upload";
         log.info("---------md5 start---------");
@@ -320,7 +320,7 @@ public class TaskController {
         LinkedMultiValueMap<String, FileSystemResource> form = new LinkedMultiValueMap<String, FileSystemResource>();
         FileSystemResource fileSystemResource = new FileSystemResource(uploadAnsDto.getFilePath());
         if (!fileSystemResource.exists()) {
-            throw new BusinessError("\u538b\u7f29\u6587\u4ef6\u4e0d\u5b58\u5728\uff01");
+            throw new BusinessError("压缩文件不存在！");
         }
         form.add("file", fileSystemResource);
         HttpEntity files = new HttpEntity(form, headers);

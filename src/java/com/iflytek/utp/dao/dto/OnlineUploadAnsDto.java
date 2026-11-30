@@ -7,12 +7,12 @@ import javax.validation.constraints.NotNull;
 
 public class OnlineUploadAnsDto {
     private Integer planId;
-    @NotNull(message="\u8003\u70b9id\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotNull(message="\u8003\u70b9id\u4e0d\u80fd\u4e3a\u7a7a") Integer orgId;
+    @NotNull(message="考点id不能为空")
+    private @NotNull(message="考点id不能为空") Integer orgId;
     private Integer examRoomId;
     private String examRoomName;
-    @NotNull(message="\u4efb\u52a1id\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotNull(message="\u4efb\u52a1id\u4e0d\u80fd\u4e3a\u7a7a") String taskId;
+    @NotNull(message="任务id不能为空")
+    private @NotNull(message="任务id不能为空") String taskId;
     private String filePath;
 
     public Integer getPlanId() {

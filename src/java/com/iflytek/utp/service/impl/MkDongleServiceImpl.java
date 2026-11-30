@@ -43,14 +43,14 @@ implements MkDongleService {
                 LOGGER.error("MkClassServiceImpl:getServiceClassList error,code={}.message={}", (Object)resultCode, (Object)aipResult.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(aipResult.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u52a0\u5bc6\u9501\u4fe1\u606f\u8bfb\u53d6\u51fa\u73b0\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("加密锁信息读取出现异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
             } else {
                 MkDonlgeInfo mkDonlgeInfo = JSONObject.parseObject(aipResult.getData(), MkDonlgeInfo.class);
                 if (mkDonlgeInfo == null) {
-                    jsonResult.setFailBusinessError("\u52a0\u5bc6\u9501\u4fe1\u606f\u8bfb\u53d6\u51fa\u73b0\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("加密锁信息读取出现异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 } else {
                     jsonResult.setSuccess(mkDonlgeInfo);
                 }
@@ -58,7 +58,7 @@ implements MkDongleService {
         }
         catch (Exception e) {
             LOGGER.error("MkDongleServiceImpl:MkDongleService Error, massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u52a0\u5bc6\u9501\u4fe1\u606f\u8bfb\u53d6\u51fa\u73b0\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailSystemError("加密锁信息读取出现异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -80,7 +80,7 @@ implements MkDongleService {
                 LOGGER.error("MkClassServiceImpl:bindDonlgeInfo error,code={}.message={}", (Object)resultCode, (Object)aipResult.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(aipResult.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u52a0\u5bc6\u9501\u7ed1\u5b9a\u51fa\u73b0\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u7ed1\u5b9a\uff1b\u82e5\u4ecd\u65e0\u6cd5\u7ed1\u5b9a\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("加密锁绑定出现异常，请尝试重新绑定；若仍无法绑定，请联系服务人员处理。");
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -92,7 +92,7 @@ implements MkDongleService {
         }
         catch (Exception e) {
             LOGGER.error("MkDongleServiceImpl:bindDonlgeInfo Error, massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u52a0\u5bc6\u9501\u7ed1\u5b9a\u51fa\u73b0\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u7ed1\u5b9a\uff1b\u82e5\u4ecd\u65e0\u6cd5\u7ed1\u5b9a\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailSystemError("加密锁绑定出现异常，请尝试重新绑定；若仍无法绑定，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -114,9 +114,9 @@ implements MkDongleService {
                 LOGGER.error("MkClassServiceImpl:checkDongleInfo error,code={}.message={}", (Object)resultCode, (Object)aipResult.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(aipResult.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u52a0\u5bc6\u9501\u68c0\u6d4b\u670d\u52a1\u51fa\u73b0\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("加密锁检测服务出现异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
                 } else if (StringUtils.isNotEmpty(MkConfig.AuthBindSchoolName)) {
-                    jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString() + "</br>\u5f53\u524d\u7ed1\u5b9a\u5b66\u6821\uff1a" + MkConfig.AuthBindSchoolName);
+                    jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString() + "</br>当前绑定学校：" + MkConfig.AuthBindSchoolName);
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -127,7 +127,7 @@ implements MkDongleService {
         }
         catch (Exception e) {
             LOGGER.error("MkDongleServiceImpl:checkDongleInfo Error, massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u52a0\u5bc6\u9501\u68c0\u6d4b\u670d\u52a1\u51fa\u73b0\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u767b\u5f55\uff1b\u82e5\u4ecd\u65e0\u6cd5\u89e3\u51b3\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailSystemError("加密锁检测服务出现异常，请尝试重新登录；若仍无法解决，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -159,7 +159,7 @@ implements MkDongleService {
                 LOGGER.error("MkClassServiceImpl:activateCodeAuth error,code={}.message={}", (Object)resultCode, (Object)aipResult.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(aipResult.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u8f6f\u4ef6\u7ed1\u5b9a\u9274\u6743\u5f02\u5e38\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("软件绑定鉴权异常，请联系服务人员处理。");
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -169,7 +169,7 @@ implements MkDongleService {
         }
         catch (Exception e) {
             LOGGER.error("MkDongleServiceImpl:activateCodeAuth Error, massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u8f6f\u4ef6\u7ed1\u5b9a\u9274\u6743\u5f02\u5e38\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailSystemError("软件绑定鉴权异常，请联系服务人员处理。");
         }
         return jsonResult;
     }
@@ -197,7 +197,7 @@ implements MkDongleService {
                 LOGGER.error("MkClassServiceImpl:bindActivateCode error,code={}.message={}", (Object)resultCode, (Object)aipResult.getMessage());
                 JSONObject resultObj = JSONObject.parseObject(aipResult.getMessage());
                 if (!resultObj.get("ErrorCode").equals("QM-1000")) {
-                    jsonResult.setFailBusinessError("\u8f6f\u4ef6\u7ed1\u5b9a\u51fa\u73b0\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u7ed1\u5b9a\uff1b\u82e5\u4ecd\u65e0\u6cd5\u7ed1\u5b9a\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+                    jsonResult.setFailBusinessError("软件绑定出现异常，请尝试重新绑定；若仍无法绑定，请联系服务人员处理。");
                 } else {
                     jsonResult.setFailBusinessError(resultObj.get("ErrorMessage").toString());
                 }
@@ -209,7 +209,7 @@ implements MkDongleService {
         }
         catch (Exception e) {
             LOGGER.error("MkDongleServiceImpl:bindActivateCode Error, massage={}", (Object)e.getMessage(), (Object)e);
-            jsonResult.setFailSystemError("\u8f6f\u4ef6\u7ed1\u5b9a\u51fa\u73b0\u5f02\u5e38\uff0c\u8bf7\u5c1d\u8bd5\u91cd\u65b0\u7ed1\u5b9a\uff1b\u82e5\u4ecd\u65e0\u6cd5\u7ed1\u5b9a\uff0c\u8bf7\u8054\u7cfb\u670d\u52a1\u4eba\u5458\u5904\u7406\u3002");
+            jsonResult.setFailSystemError("软件绑定出现异常，请尝试重新绑定；若仍无法绑定，请联系服务人员处理。");
         }
         return jsonResult;
     }

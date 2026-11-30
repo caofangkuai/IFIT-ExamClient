@@ -57,7 +57,7 @@ public class MessageEventHandler {
     public void shutdownBatchBroadcastExecutor() {
         List<Runnable> pending = this.batchBroadcastExecutor.shutdownNow();
         if (!pending.isEmpty()) {
-            LOGGER.error("[\u5206\u6279\u5e7f\u64ad]\u670d\u52a1\u505c\u6b62\u65f6\u4ecd\u6709{}\u6279\u672a\u4e0b\u53d1\uff0c\u5bf9\u5e94\u8003\u8bd5\u673a\u4e0d\u4f1a\u6536\u5230\u672c\u6b21\u6307\u4ee4", (Object)pending.size());
+            LOGGER.error("[分批广播]服务停止时仍有{}批未下发，对应考试机不会收到本次指令", (Object)pending.size());
         }
     }
 
@@ -78,7 +78,7 @@ public class MessageEventHandler {
                 }
             }, "message with ack data");
         } else {
-            LOGGER.error("\u5ba2\u6237\u7aef\u4e3a\u7a7a");
+            LOGGER.error("客户端为空");
         }
     }
 
@@ -92,12 +92,12 @@ public class MessageEventHandler {
 
             @Override
             public void onAllSuccess() {
-                LOGGER.info("\u5168\u90e8\u5e94\u7b54\uff1a" + data);
+                LOGGER.info("全部应答：" + data);
             }
 
             @Override
             public void onClientTimeout(SocketIOClient client) {
-                LOGGER.info("\u5e94\u7b54\u8d85\u65f6\uff1a" + client.getSessionId().toString() + ", " + data.toString());
+                LOGGER.info("应答超时：" + client.getSessionId().toString() + ", " + data.toString());
             }
         });
         return true;
@@ -107,16 +107,16 @@ public class MessageEventHandler {
         Map<String, Object> bodyMap = JsonUtil.objectToMap(data);
         String msg = MapUtils.getString(bodyMap, "message");
         if (StringUtils.isBlank(msg)) {
-            LOGGER.error("[\u5206\u6279\u5e7f\u64ad]\u6d88\u606f\u4f53\u4e3a\u7a7a\uff0c\u672a\u4e0b\u53d1\u4efb\u4f55\u6307\u4ee4\u3002data={}", (Object)data);
+            LOGGER.error("[分批广播]消息体为空，未下发任何指令。data={}", (Object)data);
             return false;
         }
         int pending = this.batchBroadcastExecutor.getQueue().size();
         this.batchBroadcastExecutor.getQueue().clear();
         if (pending > 0) {
-            LOGGER.warn("[\u5206\u6279\u5e7f\u64ad]\u68c0\u6d4b\u5230\u91cd\u590d\u89e6\u53d1\uff0c\u5df2\u6e05\u9664{}\u4e2a\u5f85\u6267\u884c\u65e7\u6279\u6b21\uff0c\u91cd\u65b0\u4e0b\u53d1\u3002msg={}", (Object)pending, (Object)msg);
+            LOGGER.warn("[分批广播]检测到重复触发，已清除{}个待执行旧批次，重新下发。msg={}", (Object)pending, (Object)msg);
         }
         if (intervalMillis < 1L) {
-            LOGGER.warn("[\u5206\u6279\u5e7f\u64ad]\u6279\u6b21\u95f4\u9694\u975e\u6cd5({}ms)\uff0c\u56de\u9000\u4e3a{}ms", (Object)intervalMillis, (Object)1000L);
+            LOGGER.warn("[分批广播]批次间隔非法({}ms)，回退为{}ms", (Object)intervalMillis, (Object)1000L);
             intervalMillis = 1000L;
         }
         LinkedHashSet<String> ecpKeys = new LinkedHashSet<String>();
@@ -137,7 +137,7 @@ public class MessageEventHandler {
         }
         ArrayList all = new ArrayList(ecpKeys);
         int batchCount = batchSize < 1 || all.size() <= batchSize ? 1 : (all.size() + batchSize - 1) / batchSize;
-        LOGGER.info("[\u5206\u6279\u5e7f\u64ad]\u8003\u8bd5\u673a={}\u53f0, \u5176\u4ed6\u7aef={}\u6761, \u6bcf\u6279={}\u53f0, \u95f4\u9694={}ms, \u5171{}\u6279, msg={}", all.size(), others.size(), batchSize, intervalMillis, batchCount, msg);
+        LOGGER.info("[分批广播]考试机={}台, 其他端={}条, 每批={}台, 间隔={}ms, 共{}批, msg={}", all.size(), others.size(), batchSize, intervalMillis, batchCount, msg);
         for (int i = 0; i < batchCount; ++i) {
             ArrayList batch = batchCount == 1 ? all : new ArrayList(all.subList(i * batchSize, Math.min((i + 1) * batchSize, all.size())));
             int index = i + 1;
@@ -166,7 +166,7 @@ public class MessageEventHandler {
             }
         }
         catch (Throwable t) {
-            LOGGER.error("[\u5206\u6279\u5e7f\u64ad]\u7b2c{}/{}\u6279\u4e0b\u53d1\u5f02\u5e38\uff0c\u8fd9{}\u53f0\u8003\u8bd5\u673a\u53ef\u80fd\u672a\u6536\u5230\u6307\u4ee4", index, total, ecpKeys.size(), t);
+            LOGGER.error("[分批广播]第{}/{}批下发异常，这{}台考试机可能未收到指令", index, total, ecpKeys.size(), t);
         }
     }
 
@@ -184,13 +184,13 @@ public class MessageEventHandler {
 
                 @Override
                 public void onTimeout() {
-                    LOGGER.info("\u5e94\u7b54\u8d85\u65f6\uff1a" + client.getSessionId().toString() + ", " + data.toString());
+                    LOGGER.info("应答超时：" + client.getSessionId().toString() + ", " + data.toString());
                 }
             }, data);
             return true;
         }
         catch (Exception e) {
-            LOGGER.warn("[\u5206\u6279\u5e7f\u64ad]\u4e0b\u53d1\u5931\u8d25\uff0c\u8df3\u8fc7\u8be5\u5ba2\u6237\u7aef\u3002sessionId={}", (Object)client.getSessionId(), (Object)e);
+            LOGGER.warn("[分批广播]下发失败，跳过该客户端。sessionId={}", (Object)client.getSessionId(), (Object)e);
             return false;
         }
     }
@@ -267,7 +267,7 @@ public class MessageEventHandler {
 
             @Override
             public void onClientTimeout(SocketIOClient client) {
-                LOGGER.info("\u5e94\u7b54\u8d85\u65f6\uff08HEART_BEAT\uff09\uff1a" + client.getHandshakeData().getAddress());
+                LOGGER.info("应答超时（HEART_BEAT）：" + client.getHandshakeData().getAddress());
             }
         });
     }

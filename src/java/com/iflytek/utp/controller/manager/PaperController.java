@@ -57,11 +57,11 @@ public class PaperController {
             try {
                 List<ManagerCenters> managerCentersList = this.loginDao.getCenterByType(PackagePathUtil.getExamInfoPath(), 0);
                 if (CollectionUtils.isEmpty(managerCentersList)) {
-                    throw new BusinessError("\u8bf7\u914d\u7f6e\u7ba1\u7406\u4e2d\u5fc3\u5730\u5740\uff01");
+                    throw new BusinessError("请配置管理中心地址！");
                 }
                 String address = managerCentersList.get(0).getAddress();
                 if (StringUtils.isEmpty(address)) {
-                    throw new BusinessError("\u672a\u914d\u7f6e\u5728\u7ebf\u767b\u5f55\u5730\u5740\uff01");
+                    throw new BusinessError("未配置在线登录地址！");
                 }
                 HttpUtil.doPostStream(address + "/paper/downloadPost", params, "paperTemp.zip");
                 String tempFolder = Constants.ResourceContants.RESOURCES_TEMP + File.separator + "paperTemp";
@@ -76,7 +76,7 @@ public class PaperController {
                     FileUtils.deleteFolderOrFile(tempFolder);
                     break block14;
                 }
-                throw new BusinessError("\u89e3\u538b\u8bd5\u5377\u5305\u5931\u8d25");
+                throw new BusinessError("解压试卷包失败");
             }
             catch (Exception e) {
                 throw new BusinessError(e.getMessage());
@@ -99,7 +99,7 @@ public class PaperController {
     @GetMapping(value={"/deletePapers"})
     public JsonResult<Boolean> deletePapers(String taskId) {
         if (StringUtils.isBlank(taskId)) {
-            throw new BusinessError("taskId\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("taskId不能为空！");
         }
         JsonResult<Boolean> jsonResult = new JsonResult<Boolean>();
         if (this.paperService.deletePapers(taskId)) {
@@ -113,7 +113,7 @@ public class PaperController {
     @GetMapping(value={"/getPaperPackage"})
     public JsonResult<List<PaperPackageVo>> getPaperPackage(String taskId) {
         if (StringUtils.isBlank(taskId)) {
-            throw new BusinessError("taskId\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("taskId不能为空！");
         }
         List<PaperPackageVo> paperGroups = this.paperService.getPaperPackage(taskId);
         JsonResult<List<PaperPackageVo>> result = new JsonResult<List<PaperPackageVo>>();

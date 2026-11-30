@@ -81,10 +81,10 @@ public class ExamineeController {
     @GetMapping(value={"/examineePhoto"})
     public void examineePhoto(String taskId, String examineeId, HttpServletRequest request, HttpServletResponse response) throws IOException {
         if (StringUtils.isBlank(taskId)) {
-            throw new BusinessError("taskId\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("taskId不能为空！");
         }
         if (StringUtils.isBlank(examineeId)) {
-            throw new BusinessError("\u51c6\u8003\u8bc1\u53f7\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("准考证号不能为空！");
         }
         this.examineeService.examineePhoto(taskId, examineeId, response);
     }
@@ -146,12 +146,12 @@ public class ExamineeController {
 
     @GetMapping(value={"/downloadOnSiteTemplate"})
     public void downloadOnSiteTemplate(HttpServletResponse response) {
-        ClassPathResource resource = new ClassPathResource("/Templates/\u6279\u91cf\u73b0\u573a\u62a5\u540d\u6a21\u677f.xlsx");
+        ClassPathResource resource = new ClassPathResource("/Templates/批量现场报名模板.xlsx");
         InputStream inputStream = null;
         try {
             inputStream = resource.getInputStream();
             Workbook workbook = WorkbookFactory.create(inputStream);
-            String fileName = "\u6279\u91cf\u73b0\u573a\u62a5\u540d\u6a21\u677f";
+            String fileName = "批量现场报名模板";
             ExcelUtils.downLoadExcel(fileName, response, workbook);
         }
         catch (IOException e) {
@@ -169,7 +169,7 @@ public class ExamineeController {
             batchOnSiteList = ExcelImportUtil.importExcel(file.getInputStream(), OnSiteExcelTemplateVo.class, importParams);
         }
         catch (Exception e) {
-            log.error("\u89e3\u6790\u6279\u91cf\u62a5\u540d\u6a21\u677f\u51fa\u9519\uff1a{}", (Object)e.getMessage());
+            log.error("解析批量报名模板出错：{}", (Object)e.getMessage());
         }
         Boolean flag = this.examineeService.batchImportOnSite(taskId, batchOnSiteList);
         result.setSuccess(flag);

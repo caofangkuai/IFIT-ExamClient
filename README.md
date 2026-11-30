@@ -17,7 +17,7 @@ listening-and-speaking exam system, both its desktop client and its server.
 | Binaries decompiled | 37 |
 | Functions decompiled | 173753 |
 | Pseudo-C size | 163.7 MB |
-| Java decompilation | `com/iflytek/utp` - **260 classes** (CFR 0.152) |
+| Java decompilation | `com/iflytek/utp` - **260 classes** (CFR 0.152), Unicode escapes restored |
 | Decrypted containers | **all 5 `.upk`/`.oee` containers** + `1000.zip` (7z password `dssxbwjls6b6s6h`) |
 
 ## 2. Layout
@@ -209,6 +209,29 @@ Key classes:
 > `KernelUtil.compress` exposes the 7z command line directly:
 > `a -t7z -mx=0 -mmt=4 -mhe=on -r "<dest>" -p<password> "<src>" -y`
 
+### 6.1 Restored Unicode characters
+
+CFR emits every non-ASCII character as a Java escape (`\u4e2d\u6587`), which
+makes the sources unreadable. `tools/restore_unicode.py` rewrites those escapes
+back into the characters they stand for, so the string literals read as the
+original text:
+
+```java
+// before
+LOGGER.info("\u68c0\u6d4b\u5230\u5f53\u524d\u63d2\u5165\u52a0\u5bc6\u9501");
+
+// after
+LOGGER.info("检测到当前插入加密锁");
+```
+
+The rewriting is escape aware: an escaped backslash is never mistaken for the
+start of an escape, so `C:\\Users\\...` keeps its backslashes while the
+Chinese characters next to it are restored. Control characters and lone
+surrogates are left as escapes because materialising them would corrupt the
+file. The same treatment is applied to the Ghidra output, where it only
+touches genuine escape sequences and leaves literal data such as
+`"\\u003C"` untouched.
+
 ## 7. Excluded binaries (third-party / vendor libraries)
 
 As requested, the following general-purpose and vendor function libraries were
@@ -250,6 +273,9 @@ As requested, the following general-purpose and vendor function libraries were
 python3 tools/decrypt_all.py -o decrypted <container.upk|.oee>   # 1. decrypt containers
 python3 tools/decompile_all.py --workers 2                     # 2. decompile binaries
 python3 tools/build_project.py                                 # 3. assemble the project
+
+# restore \uXXXX escapes on their own (build_project.py already does this)
+python3 tools/restore_unicode.py -r src/java
 ```
 
 Locate a function by address:

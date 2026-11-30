@@ -28,7 +28,7 @@ implements MessageListener {
         byte[] body = message.getBody();
         try {
             String content = new String(body, "UTF-8");
-            LOGGER.info("RedisChannelListener.onMessage\uff1a" + content);
+            LOGGER.info("RedisChannelListener.onMessage：" + content);
             RedisMessage redisMessage = JSONObject.parseObject(content, RedisMessage.class);
             if ("GetUpgradeInfoCmd".equals(redisMessage.Name) || "GetVersionInfoCmd".equals(redisMessage.Name)) {
                 RMap map = this.redissonClient.getMap("appConfig");

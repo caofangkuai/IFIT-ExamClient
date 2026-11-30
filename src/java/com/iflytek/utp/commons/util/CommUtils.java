@@ -47,7 +47,7 @@ public class CommUtils {
                     Matcher mat = MAC_PATTERN.matcher(line);
                     if (!mat.find()) continue;
                     mac = mat.group(0);
-                    LOGGER.info("\u672c\u673amac\u5730\u5740\uff1a" + mac);
+                    LOGGER.info("本机mac地址：" + mac);
                     break;
                 }
                 br.close();
@@ -59,7 +59,7 @@ public class CommUtils {
             return mac;
         }
         catch (Exception e) {
-            throw new BusinessError("MAC\u5730\u5740\u65e0\u6cd5\u83b7\u53d6\uff0c\u8bf7\u786e\u5b9aIP\u5730\u5740\u662f\u5426\u6b63\u786e\u6216\u5c1d\u8bd5\u91cd\u88c5\u8f6f\u4ef6\u3002");
+            throw new BusinessError("MAC地址无法获取，请确定IP地址是否正确或尝试重装软件。");
         }
     }
 
@@ -84,7 +84,7 @@ public class CommUtils {
             mac = sb.toString().toUpperCase();
         }
         catch (Exception e) {
-            LOGGER.error("\u6839\u636e\u5b89\u88c5\u65f6\u5019\u9009\u62e9\u7684ip\u5730\u5740\u83b7\u53d6mac\u5730\u5740\u5931\u8d25\uff1a{}", (Object)e.getMessage());
+            LOGGER.error("根据安装时候选择的ip地址获取mac地址失败：{}", (Object)e.getMessage());
         }
         return mac;
     }
@@ -104,7 +104,7 @@ public class CommUtils {
             mac = sb.toString().toUpperCase();
         }
         catch (Exception e) {
-            throw new BusinessError("MAC\u5730\u5740\u65e0\u6cd5\u83b7\u53d6\uff0c\u8bf7\u786e\u5b9aIP\u5730\u5740\u662f\u5426\u6b63\u786e\u6216\u5c1d\u8bd5\u91cd\u88c5\u8f6f\u4ef6\u3002");
+            throw new BusinessError("MAC地址无法获取，请确定IP地址是否正确或尝试重装软件。");
         }
         return mac;
     }
@@ -148,7 +148,7 @@ public class CommUtils {
             }
         }
         catch (IOException | InterruptedException ioe) {
-            LOGGER.error("\u547d\u4ee4\uff1a{} {}\uff1b\u6267\u884c\u5f02\u5e38\uff1a{}", exePath, cmd, ioe);
+            LOGGER.error("命令：{} {}；执行异常：{}", exePath, cmd, ioe);
         }
     }
 
@@ -195,7 +195,7 @@ public class CommUtils {
             return string;
         }
         catch (Exception e) {
-            LOGGER.error("\u83b7\u53d6zip\u5bc6\u7801\u9519\u8bef", e);
+            LOGGER.error("获取zip密码错误", e);
             throw new RuntimeException(e);
         }
     }

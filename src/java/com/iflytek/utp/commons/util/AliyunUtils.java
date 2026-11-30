@@ -50,10 +50,10 @@ public class AliyunUtils {
             uploadResult.setSuccess(multipartUploadResult.getLocation());
         }
         catch (OSSException e) {
-            LOGGER.error("\u65e5\u5fd7\u4e0a\u4f20OSS\u4e0a\u4f20\u5931\u8d25 OSSException - errorCode={}, requestId={}, message={}", e.getErrorCode(), e.getRequestId(), e.getErrorMessage());
+            LOGGER.error("日志上传OSS上传失败 OSSException - errorCode={}, requestId={}, message={}", e.getErrorCode(), e.getRequestId(), e.getErrorMessage());
         }
         catch (Throwable et) {
-            LOGGER.error("\u65e5\u5fd7\u4e0a\u4f20OSS\u4e0a\u4f20\u5931\u8d25Throwable\uff1a{}", (Object)et.getMessage());
+            LOGGER.error("日志上传OSS上传失败Throwable：{}", (Object)et.getMessage());
         }
         finally {
             ossClient.shutdown();
@@ -78,10 +78,10 @@ public class AliyunUtils {
             uploadResult.setSuccess(putObjectResult.getETag());
         }
         catch (OSSException e) {
-            LOGGER.error("\u5b66\u751f\u7b54\u5377OSS\u4e0a\u4f20\u5931\u8d25 OSSException - errorCode={}, requestId={}, message={}", e.getErrorCode(), e.getRequestId(), e.getErrorMessage());
+            LOGGER.error("学生答卷OSS上传失败 OSSException - errorCode={}, requestId={}, message={}", e.getErrorCode(), e.getRequestId(), e.getErrorMessage());
         }
         catch (Throwable et) {
-            LOGGER.error("\u5b66\u751f\u7b54\u5377OSS\u4e0a\u4f20\u5931\u8d25Throwable\uff1a{}", (Object)et.getMessage());
+            LOGGER.error("学生答卷OSS上传失败Throwable：{}", (Object)et.getMessage());
         }
         finally {
             ossClient.shutdown();

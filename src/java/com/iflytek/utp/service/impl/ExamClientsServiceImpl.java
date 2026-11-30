@@ -168,7 +168,7 @@ implements ExamClientsService {
         if (null != client.getEcpId() && client.getEcpId() > 0 && client.getEcpId() <= maxEcp) {
             long count;
             if (MapUtils.isNotEmpty(alClientMap) && (count = alClientMap.values().stream().filter(c -> client.getEcpId().equals(c.getEcpId()) && !client.getEcpKey().equals(c.getEcpKey())).count()) > 0L) {
-                throw new BusinessError((MkConfig.periodType.equals("1") ? "\u5b66\u751f\u673a" : "\u8003\u8bd5\u673a") + "\u53f7\u91cd\u590d\uff01");
+                throw new BusinessError((MkConfig.periodType.equals("1") ? "学生机" : "考试机") + "号重复！");
             }
         } else {
             Integer maxEcpId = -1;
@@ -185,7 +185,7 @@ implements ExamClientsService {
             if (maxEcpId <= maxEcp && maxEcpId > 0) {
                 client.setEcpId(maxEcpId);
             } else {
-                throw new BusinessError(String.format("\u6ce8\u518c\u5931\u8d25\uff01" + (MkConfig.periodType.equals("1") ? "\u5b66\u751f" : "\u8003\u8bd5") + "\u53f7\u4e0d\u80fd\u8d85\u8fc7%d\uff01", maxEcp));
+                throw new BusinessError(String.format("注册失败！" + (MkConfig.periodType.equals("1") ? "学生" : "考试") + "号不能超过%d！", maxEcp));
             }
         }
         if (client.getEcpRoomCode() == null) {
@@ -195,7 +195,7 @@ implements ExamClientsService {
             alClientMap.put(client.getEcpKey(), client);
             return client.getEcpId();
         }
-        throw new BusinessError("\u6ce8\u518c\u5931\u8d25\uff01");
+        throw new BusinessError("注册失败！");
     }
 
     @Override
@@ -241,7 +241,7 @@ implements ExamClientsService {
         }
         for (Client client : clients) {
             if (client.getEcpId() == null || client.getEcpId() <= maxEcp) continue;
-            throw new BusinessError(String.format("\u6ce8\u518c\u5931\u8d25\uff01" + (MkConfig.periodType.equals("1") ? "\u5b66\u751f" : "\u8003\u8bd5") + "\u673a\u53f7\u4e0d\u80fd\u8d85\u8fc7%d\uff01", maxEcp));
+            throw new BusinessError(String.format("注册失败！" + (MkConfig.periodType.equals("1") ? "学生" : "考试") + "机号不能超过%d！", maxEcp));
         }
         List<Client> allClient = this.examClientsDao.getAllClients();
         for (Client client : clients) {
@@ -250,7 +250,7 @@ implements ExamClientsService {
         Map<Integer, List<Client>> map = allClient.stream().filter(c -> c.getEcpId() != null).collect(Collectors.groupingBy(Client::getEcpId));
         for (List<Client> list : map.values()) {
             if (list.size() <= 1) continue;
-            throw new BusinessError((MkConfig.periodType.equals("1") ? "\u5b66\u751f" : "\u8003\u8bd5") + "\u673a\u53f7\u91cd\u590d\uff01");
+            throw new BusinessError((MkConfig.periodType.equals("1") ? "学生" : "考试") + "机号重复！");
         }
         this.examClientsDao.clearClients(allClient);
         Boolean bl = this.examClientsDao.updateClients(allClient);
@@ -264,7 +264,7 @@ implements ExamClientsService {
                     this.messageEventHandler.handlerSingleton(msg, client.getEcpRoomCode(), client.getEcpKey(), "agent");
                 }
                 catch (Exception ex) {
-                    LOGGER.info("[batchModifyExamClient]\u8003\u8bd5\u673a\u53f7" + client.getEcpId() + "\u547d\u4ee4\u53d1\u9001\u5931\u8d25");
+                    LOGGER.info("[batchModifyExamClient]考试机号" + client.getEcpId() + "命令发送失败");
                 }
             }
             this.monitorService.cleanCache();
@@ -294,7 +294,7 @@ implements ExamClientsService {
                     this.messageEventHandler.handlerSingleton(msg, existClient.getEcpRoomCode(), existClient.getEcpKey(), "agent");
                 }
                 catch (Exception ex) {
-                    LOGGER.info("[autoModifyExamClient]\u8003\u8bd5\u673a" + client.getEcpId() + "\u53d1\u9001\u547d\u4ee4\u5931\u8d25");
+                    LOGGER.info("[autoModifyExamClient]考试机" + client.getEcpId() + "发送命令失败");
                 }
             }
             this.monitorService.cleanCache();
@@ -306,19 +306,19 @@ implements ExamClientsService {
     @Override
     public synchronized Boolean modifyExamClient(Client client) {
         if (client.getEcpId() == null) {
-            throw new BusinessError("\u8bf7\u4f20\u5165" + (MkConfig.periodType.equals("1") ? "\u5b66\u751f" : "\u8003\u8bd5") + "\u673a\u53f7");
+            throw new BusinessError("请传入" + (MkConfig.periodType.equals("1") ? "学生" : "考试") + "机号");
         }
         int maxEcp = this.MAX_ECPID;
         if (MkConfig.largeSeatNum) {
             maxEcp = this.LARGE_MAX_ECPID;
         }
         if (client.getEcpId() > maxEcp) {
-            throw new BusinessError(String.format("\u6ce8\u518c\u5931\u8d25\uff01" + (MkConfig.periodType.equals("1") ? "\u5b66\u751f" : "\u8003\u8bd5") + "\u673a\u53f7\u4e0d\u80fd\u8d85\u8fc7%d\uff01", maxEcp));
+            throw new BusinessError(String.format("注册失败！" + (MkConfig.periodType.equals("1") ? "学生" : "考试") + "机号不能超过%d！", maxEcp));
         }
         RMap<String, Client> alClientMap = this.getAllClientMap();
         long count = alClientMap.values().stream().filter(c -> client.getEcpId().equals(c.getEcpId()) && !client.getEcpKey().equals(c.getEcpKey())).count();
         if (count > 0L) {
-            throw new BusinessError((MkConfig.periodType.equals("1") ? "\u5b66\u751f" : "\u8003\u8bd5") + "\u673a\u53f7\u91cd\u590d\uff01");
+            throw new BusinessError((MkConfig.periodType.equals("1") ? "学生" : "考试") + "机号重复！");
         }
         ArrayList<Client> clients = Lists.newArrayList();
         clients.add(client);
@@ -366,7 +366,7 @@ implements ExamClientsService {
                 String line = br.readLine();
                 if (line != null) {
                     version = line.split("\\s+")[1];
-                    LOGGER.info("\u8003\u8bd5\u673a\u7248\u672c\u53f7\uff1a" + version);
+                    LOGGER.info("考试机版本号：" + version);
                 }
                 br.close();
             }
@@ -410,7 +410,7 @@ implements ExamClientsService {
                     this.examClientsDao.updateClientIp(ecpKey, ip);
                 }
                 catch (Exception e) {
-                    LOGGER.error("\u5f02\u6b65\u66f4\u65b0\u8003\u8bd5\u673aIP\u5931\u8d25, ecpKey={}, ip={}", ecpKey, ip, e);
+                    LOGGER.error("异步更新考试机IP失败, ecpKey={}, ip={}", ecpKey, ip, e);
                 }
             }, DB_UPDATE_EXECUTOR);
         }
@@ -430,7 +430,7 @@ implements ExamClientsService {
             startupInfoVo.setIsStartup(this.examClientRestartGuard.resolveStartupState(startupState, ecpKey, ip, clientByMac.getEcpId()));
         }
         catch (RuntimeException e) {
-            LOGGER.error("\u8003\u8bd5\u673a\u542f\u52a8\u9632\u91cd\u542f\u7b56\u7565\u5f02\u5e38\uff0c\u56de\u9000\u539f\u59cb\u542f\u52a8\u72b6\u6001", e);
+            LOGGER.error("考试机启动防重启策略异常，回退原始启动状态", e);
             startupInfoVo.setIsStartup(startupState);
         }
         ExamBatch examBatch = this.examBatchDao.currentBatch(taskId);
@@ -483,12 +483,12 @@ implements ExamClientsService {
         StartupInfoVo startupInfoVo = new StartupInfoVo();
         String taskId = this.getTaskId();
         if (StringUtils.isBlank(taskId)) {
-            throw new BusinessError("\u672a\u627e\u5230\u76d1\u8003\u4efb\u52a1\uff01");
+            throw new BusinessError("未找到监考任务！");
         }
         RMap<String, Client> alClientMap = this.getAllClientMap();
         Client clientByMac = alClientMap.get(ecpKey);
         if (Objects.isNull(clientByMac) || clientByMac.getEcpId() == null) {
-            throw new BusinessError("\u8003\u8bd5\u673a\u4e0d\u5b58\u5728");
+            throw new BusinessError("考试机不存在");
         }
         String curExamBatch = this.configDao.getConfigByKey(this.taskPassword, PackagePathUtil.getTaskPath(taskId), "CurExamBatch");
         RBucket batchIdentity = this.redissonClient.getBucket("batchIdentity");
@@ -532,15 +532,15 @@ implements ExamClientsService {
     }
 
     private Boolean buildPaperNew(DownloadPaperVo downloadPaperVo) {
-        LOGGER.info("[OEE] \u6267\u884c buildPaperNew, taskId={}, paperCode={}", (Object)downloadPaperVo.getTaskId(), (Object)downloadPaperVo.getPaperCode());
+        LOGGER.info("[OEE] 执行 buildPaperNew, taskId={}, paperCode={}", (Object)downloadPaperVo.getTaskId(), (Object)downloadPaperVo.getPaperCode());
         String path = Constants.ResourceContants.RESOURCE_KDXF + File.separator + downloadPaperVo.getTaskId() + File.separator + "Papers";
         PaperList paperList = this.paperDao.getPaperListByCode(downloadPaperVo.getTaskId(), downloadPaperVo.getPaperCode());
         if (Objects.isNull(paperList)) {
-            throw new BusinessError("\u65e0\u8bd5\u5377\u4fe1\u606f\uff01");
+            throw new BusinessError("无试卷信息！");
         }
         ExamInfoPaper cachePaper = this.examInfoDao.getPaperForPaperCode(paperList.getPrimitiveCode());
         if (cachePaper == null) {
-            throw new BusinessError("\u65e0\u6cd5\u83b7\u53d6\u672c\u5730\u8bd5\u5377\u4fe1\u606f\uff01");
+            throw new BusinessError("无法获取本地试卷信息！");
         }
         String srcPaperPath = Constants.ResourceContants.RESOURCE_PAPERLIST + File.separator + cachePaper.getFileUrl();
         String paperTemp = path + File.separator + "Temp";
@@ -554,31 +554,31 @@ implements ExamClientsService {
             String randomPwd = KernelUtil.encryptSecretKey(cachePaper.getPaperCode(), cachePaper.getSalt());
             String unZipPsw = "55555555";
             if (!KernelUtil.unCompress(srcPaperPath, paperTemp, randomPwd).booleanValue()) {
-                throw new BusinessError("\u8bd5\u5377\u5305\u4e0d\u5b8c\u6574\u6216\u89e3\u538b\u5931\u8d25");
+                throw new BusinessError("试卷包不完整或解压失败");
             }
             File innerItemZip = new File(paperTemp + File.separator + "paperitem.zip");
             if (innerItemZip.exists()) {
-                LOGGER.info("[OEE] \u5224\u5b9a\u4e3a\u3010\u4e09\u5c42\u7ed3\u6784\u3011: \u6267\u884c\u5185\u5c42\u89e3\u538b + \u5c0f\u9898\u5faa\u73af\u89e3\u538b");
+                LOGGER.info("[OEE] 判定为【三层结构】: 执行内层解压 + 小题循环解压");
                 if (!KernelUtil.unCompress(innerItemZip.getPath(), paperTemp, unZipPsw).booleanValue()) {
-                    throw new BusinessError("\u8bd5\u5377\u5305\u4e0d\u5b8c\u6574\u6216\u89e3\u538b\u5931\u8d25");
+                    throw new BusinessError("试卷包不完整或解压失败");
                 }
                 com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(innerItemZip.getPath());
                 File[] itemFiles = file.listFiles();
                 if (itemFiles == null) {
-                    throw new BusinessError("\u8bd5\u5377\u4e34\u65f6\u76ee\u5f55\u8bfb\u53d6\u5931\u8d25");
+                    throw new BusinessError("试卷临时目录读取失败");
                 }
                 Arrays.asList(itemFiles).forEach(item -> {
                     String itemFileName = item.getName();
                     if (itemFileName.toLowerCase().endsWith(".zip")) {
                         String itemCode = itemFileName.substring(0, itemFileName.length() - 4);
                         if (!Zip4jUtils.deCompressForItem(paperTemp + File.separator + itemFileName, paperTemp + File.separator + itemCode, "")) {
-                            throw new BusinessError("\u8bd5\u9898\u5305\u4e0d\u5b8c\u6574\u6216\u89e3\u538b\u5931\u8d25");
+                            throw new BusinessError("试题包不完整或解压失败");
                         }
                         com.iflytek.utp.commons.util.FileUtils.deleteFolderOrFile(item);
                     }
                 });
             } else {
-                LOGGER.info("[OEE] \u5224\u5b9a\u4e3a\u3010\u4e24\u5c42\u7ed3\u6784(\u4e2d\u53f0)\u3011: Temp \u5df2\u662f\u6210\u54c1\u5c0f\u9898\u76ee\u5f55, \u8df3\u8fc7\u5185\u5c42\u89e3\u538b");
+                LOGGER.info("[OEE] 判定为【两层结构(中台)】: Temp 已是成品小题目录, 跳过内层解压");
             }
             File sourcePaperStructure = new File(path + File.separator + "PaperStructure");
             if (sourcePaperStructure.exists()) {
@@ -590,36 +590,36 @@ implements ExamClientsService {
             String oeePath = path + File.separator + "tmp_oee" + File.separator + downloadPaperVo.getPaperCode() + ".oee";
             File cssInStructure = new File(path + File.separator + "PaperStructure" + File.separator + "assessmentTest.css");
             File cssInTemp = new File(path + File.separator + "Temp" + File.separator + "assessmentTest.css");
-            LOGGER.info("[CSS] \u52a0\u5bc6\u524d: PaperStructure/assessmentTest.css exists={}, Temp/assessmentTest.css exists={}", (Object)cssInStructure.exists(), (Object)cssInTemp.exists());
+            LOGGER.info("[CSS] 加密前: PaperStructure/assessmentTest.css exists={}, Temp/assessmentTest.css exists={}", (Object)cssInStructure.exists(), (Object)cssInTemp.exists());
             boolean encOk = KernelUtil.encryptPaper(path + File.separator + "Temp" + File.separator, oeePath);
             File oeeFile = new File(oeePath);
-            LOGGER.info("[OEE] encryptPaper \u8fd4\u56de={}, OEE={}, exists={}, size={} bytes", encOk, oeePath, oeeFile.exists(), oeeFile.exists() ? oeeFile.length() : -1L);
+            LOGGER.info("[OEE] encryptPaper 返回={}, OEE={}, exists={}, size={} bytes", encOk, oeePath, oeeFile.exists(), oeeFile.exists() ? oeeFile.length() : -1L);
             if (!encOk) {
-                throw new BusinessError("\u52a0\u5bc6\u5931\u8d25");
+                throw new BusinessError("加密失败");
             }
             Boolean bl = true;
             return bl;
         }
         catch (IOException ex) {
-            LOGGER.error("[OEE] buildPaperNew \u53d1\u751f IOException: {}", (Object)ex.getMessage(), (Object)ex);
-            throw new BusinessError("\u8bd5\u5377\u5305\u4e0d\u5b8c\u6574\u6216\u89e3\u538b\u5931\u8d25");
+            LOGGER.error("[OEE] buildPaperNew 发生 IOException: {}", (Object)ex.getMessage(), (Object)ex);
+            throw new BusinessError("试卷包不完整或解压失败");
         }
         finally {
             try {
                 FileUtils.deleteDirectory(new File(paperTemp));
             }
             catch (IOException ex) {
-                LOGGER.error("\u5220\u9664\u4e34\u65f6\u76ee\u5f55\u5931\u8d25:" + ex.getMessage());
+                LOGGER.error("删除临时目录失败:" + ex.getMessage());
             }
         }
     }
 
     private Boolean buildPaperOld(DownloadPaperVo downloadPaperVo) {
-        LOGGER.info("\u6267\u884c buildPaperOld");
+        LOGGER.info("执行 buildPaperOld");
         String path = Constants.ResourceContants.RESOURCE_KDXF + File.separator + downloadPaperVo.getTaskId() + File.separator + "Papers";
         PaperList paperList = this.paperDao.getPaperListByCode(downloadPaperVo.getTaskId(), downloadPaperVo.getPaperCode());
         if (Objects.isNull(paperList)) {
-            throw new BusinessError("\u65e0\u8bd5\u5377\u4fe1\u606f\uff01");
+            throw new BusinessError("无试卷信息！");
         }
         List<ItemListDto> itemList = JSONArray.parseArray(paperList.getItemList(), ItemListDto.class);
         if (CollectionUtils.isNotEmpty(itemList)) {
@@ -631,13 +631,13 @@ implements ExamClientsService {
                 String itemPassword = KernelUtil.decryptString(item.getPassword(), papergroupPsw);
                 ResourceInfo resourceInfo = this.paperDao.getResourceInfo(downloadPaperVo.getTaskId(), item.getResId());
                 if (Objects.isNull(resourceInfo)) {
-                    throw new BusinessError("\u672a\u627e\u5230\u76f8\u5173\u5c0f\u9898\u8d44\u6e90");
+                    throw new BusinessError("未找到相关小题资源");
                 }
                 if (StringUtils.isEmpty(prefix)) {
                     prefix = "0";
                 }
                 if (decryptBlobFlag = KernelUtil.decryptBlobPrefix(resourceInfo.getData(), resourceInfo.getPassword(), Integer.parseInt(prefix), itemPassword, path + File.separator + "Temp" + File.separator + item.getItem())) continue;
-                throw new BusinessError("\u63d0\u53d6\u5c0f\u9898\u8d44\u6e90\u5931\u8d25");
+                throw new BusinessError("提取小题资源失败");
             }
             File paperschema = new File(path + File.separator + "Temp" + File.separator + "paper.schema");
             File sourcepaperschema = new File(path + File.separator + "paper.schema");
@@ -661,7 +661,7 @@ implements ExamClientsService {
                 LOGGER.error(e.getMessage());
             }
             if (!encryptFlag) {
-                throw new BusinessError("\u52a0\u5bc6\u5931\u8d25");
+                throw new BusinessError("加密失败");
             }
             return true;
         }
@@ -688,7 +688,7 @@ implements ExamClientsService {
             try {
                 if (!lock.writeLock().tryLock(1L, TimeUnit.SECONDS)) {
                     if (count++ < this.downloadTimeout) continue;
-                    throw new BusinessError("\u4e0b\u8f7d\u8bd5\u5377\u5931\u8d25\uff01");
+                    throw new BusinessError("下载试卷失败！");
                 }
                 if (this.redissonClient.getBucket(downloadPaperVo.getPaperCode()).isExists()) {
                     return;
@@ -702,7 +702,7 @@ implements ExamClientsService {
             }
             finally {
                 if (!lock.writeLock().isHeldByCurrentThread()) continue;
-                LOGGER.debug("\u91ca\u653e\u5199\u9501\uff01");
+                LOGGER.debug("释放写锁！");
                 lock.writeLock().unlock();
             }
         }
@@ -716,20 +716,20 @@ implements ExamClientsService {
         if (zipFile.exists() && zipFile.isFile()) {
             try {
                 if (!lock.readLock().tryLock(10L, TimeUnit.SECONDS)) {
-                    throw new BusinessError("\u83b7\u53d6\u8bd5\u5377\u5931\u8d25\uff01");
+                    throw new BusinessError("获取试卷失败！");
                 }
                 String string = MD5Helper.getMD5(zipFile);
                 return string;
             }
             catch (InterruptedException e) {
                 LOGGER.error(e.getMessage());
-                throw new BusinessError("\u83b7\u53d6\u8bd5\u5377\u5931\u8d25");
+                throw new BusinessError("获取试卷失败");
             }
             finally {
                 lock.readLock().unlock();
             }
         }
-        throw new BusinessError("\u83b7\u53d6\u8bd5\u5377\u5931\u8d25");
+        throw new BusinessError("获取试卷失败");
     }
 
     @Override
@@ -737,19 +737,19 @@ implements ExamClientsService {
         moduleName = moduleName == null || moduleName.isEmpty() ? "MockExam.upk" : moduleName;
         RMap<String, String> moduleMap = this.redissonClient.getMap("cuurenttaskmodulesmd");
         if (Objects.isNull(moduleMap) || moduleMap.isEmpty()) {
-            throw new BusinessError("\u5f53\u524d\u4efb\u52a1\u4e0d\u5b58\u5728\uff01");
+            throw new BusinessError("当前任务不存在！");
         }
         if (!moduleMap.containsKey(moduleName)) {
             String taskId = this.configDao.getConfigByKey(this.examInfoPassword, PackagePathUtil.getExamInfoPath(), "TaskId");
             File moduleFile = Paths.get(Constants.ResourceContants.RESOURCE_KDXF, taskId, "Papers", "Modules", moduleName).toFile();
             try {
                 if (!moduleFile.exists()) {
-                    throw new BusinessError("\u6d41\u7a0b\u6587\u4ef6\u4e0d\u5b58\u5728");
+                    throw new BusinessError("流程文件不存在");
                 }
                 moduleMap.put(moduleName, DigestUtils.md5Hex(FileUtils.readFileToByteArray(moduleFile)));
             }
             catch (IOException e) {
-                throw new BusinessError("\u83b7\u53d6\u6d41\u7a0b\u6587\u4ef6MD5\u5f02\u5e38:" + e.getMessage());
+                throw new BusinessError("获取流程文件MD5异常:" + e.getMessage());
             }
         }
         return moduleMap.get(moduleName).toString();
@@ -759,14 +759,14 @@ implements ExamClientsService {
     public void downloadModule(String moduleName, HttpServletResponse response) throws IOException {
         String taskId = this.configDao.getConfigByKey(this.examInfoPassword, PackagePathUtil.getExamInfoPath(), "TaskId");
         if (StringUtils.isBlank(taskId)) {
-            LOGGER.error("\u5f53\u524d\u4efb\u52a1\u4e0d\u5b58\u5728\uff01");
-            response.sendError(500, "\u5f53\u524d\u4efb\u52a1\u4e0d\u5b58\u5728\uff01");
+            LOGGER.error("当前任务不存在！");
+            response.sendError(500, "当前任务不存在！");
             return;
         }
         File modules = Paths.get(Constants.ResourceContants.RESOURCE_KDXF, taskId, "Papers", "Modules", moduleName = moduleName == null || moduleName.isEmpty() ? "MockExam.upk" : moduleName).toFile();
         if (!modules.exists()) {
-            LOGGER.error("\u6d41\u7a0b\u6587\u4ef6\u4e0d\u5b58\u5728\uff01");
-            response.sendError(500, "\u6d41\u7a0b\u6587\u4ef6\u4e0d\u5b58\u5728\uff01");
+            LOGGER.error("流程文件不存在！");
+            response.sendError(500, "流程文件不存在！");
             return;
         }
         com.iflytek.utp.commons.util.FileUtils.downloadFile(response, moduleName, FileUtils.openInputStream(modules));
@@ -866,7 +866,7 @@ implements ExamClientsService {
             com.iflytek.utp.commons.util.FileUtils.writeByteArrayToFile(file, bytes);
         }
         catch (Exception e) {
-            LOGGER.error("\u65e5\u5fd7\u6587\u4ef6\u4fdd\u5b58\u5931\u8d25\uff01");
+            LOGGER.error("日志文件保存失败！");
         }
     }
 
@@ -886,7 +886,7 @@ implements ExamClientsService {
     public StudentReportInfo getReportUrlByEcpKey(String ecpKey) {
         String taskId = this.configDao.getConfigByKey(this.examInfoPassword, PackagePathUtil.getExamInfoPath(), "TaskId");
         if (StringUtils.isBlank(taskId)) {
-            throw new BusinessError("\u672a\u627e\u5230\u76d1\u8003\u4efb\u52a1\uff01");
+            throw new BusinessError("未找到监考任务！");
         }
         return this.studentReportDao.getJumpUrlByEcpKey(ecpKey, taskId);
     }

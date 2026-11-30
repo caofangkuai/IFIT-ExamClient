@@ -26,7 +26,7 @@ public class NetworkUtil {
             return result;
         }
         catch (Exception e) {
-            throw new RuntimeException("\u8bfb\u53d6\u672c\u673a\u6240\u6709\u6709\u6548IP\u5730\u5740\u51fa\u73b0\u5f02\u5e38", e);
+            throw new RuntimeException("读取本机所有有效IP地址出现异常", e);
         }
     }
 }

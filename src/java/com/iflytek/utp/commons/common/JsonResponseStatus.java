@@ -4,19 +4,19 @@
 package com.iflytek.utp.commons.common;
 
 public enum JsonResponseStatus {
-    SUCCESS(1000, "\u64cd\u4f5c\u6210\u529f"),
-    FAILURE(2000, "\u64cd\u4f5c\u5931\u8d25"),
-    LoginError(2021, "\u9a8c\u8bc1\u767b\u5f55\u5931\u8d25"),
-    NoRight(2013, "\u6ca1\u6709\u6743\u9650"),
-    BusinessError(2100, "\u4e1a\u52a1\u5f02\u5e38"),
-    BlankParamsError(2101, "\u7a7a\u53c2\u6570"),
-    ParamsFormatError(2102, "\u53c2\u6570\u683c\u5f0f\u9519\u8bef"),
-    SystemError(2200, "\u7cfb\u7edf\u9519\u8bef"),
-    NoResult(2103, "\u6ca1\u6709\u6570\u636e"),
-    ParamError(2104, "\u53c2\u6570\u6709\u8bef"),
-    RateLimiterError(2105, "\u63a5\u53e3\u9650\u6d41\uff0c\u83b7\u53d6\u4ee4\u724c\u5931\u8d25"),
-    NotRegist(9000, "\u8003\u8bd5\u673a\u672a\u6ce8\u518c"),
-    OefException(9100, "\u7b54\u5377\u5305\u5f02\u5e38");
+    SUCCESS(1000, "操作成功"),
+    FAILURE(2000, "操作失败"),
+    LoginError(2021, "验证登录失败"),
+    NoRight(2013, "没有权限"),
+    BusinessError(2100, "业务异常"),
+    BlankParamsError(2101, "空参数"),
+    ParamsFormatError(2102, "参数格式错误"),
+    SystemError(2200, "系统错误"),
+    NoResult(2103, "没有数据"),
+    ParamError(2104, "参数有误"),
+    RateLimiterError(2105, "接口限流，获取令牌失败"),
+    NotRegist(9000, "考试机未注册"),
+    OefException(9100, "答卷包异常");
 
     private int code;
     private String Message;

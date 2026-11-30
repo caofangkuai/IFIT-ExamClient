@@ -35,13 +35,13 @@ public class MD5Helper {
             }
         }
         catch (IOException e) {
-            LOGGER.error("\u5173\u95ed\u6587\u4ef6\u6d41\u5931\u8d25\u3002path={}", (Object)(file == null ? "null" : file.getAbsolutePath()), (Object)e);
+            LOGGER.error("关闭文件流失败。path={}", (Object)(file == null ? "null" : file.getAbsolutePath()), (Object)e);
         }
         return string;
         catch (Exception e) {
             String string2;
             try {
-                LOGGER.error("\u8ba1\u7b97\u6587\u4ef6MD5\u5931\u8d25\uff0c\u8fd4\u56denull\u3002path={}, exists={}, length={}", file == null ? "null" : file.getAbsolutePath(), file != null && file.exists(), file == null || !file.exists() ? -1L : file.length(), e);
+                LOGGER.error("计算文件MD5失败，返回null。path={}, exists={}, length={}", file == null ? "null" : file.getAbsolutePath(), file != null && file.exists(), file == null || !file.exists() ? -1L : file.length(), e);
                 string2 = null;
             }
             catch (Throwable throwable) {
@@ -51,7 +51,7 @@ public class MD5Helper {
                     }
                 }
                 catch (IOException e2) {
-                    LOGGER.error("\u5173\u95ed\u6587\u4ef6\u6d41\u5931\u8d25\u3002path={}", (Object)(file == null ? "null" : file.getAbsolutePath()), (Object)e2);
+                    LOGGER.error("关闭文件流失败。path={}", (Object)(file == null ? "null" : file.getAbsolutePath()), (Object)e2);
                 }
                 throw throwable;
             }
@@ -61,7 +61,7 @@ public class MD5Helper {
                 }
             }
             catch (IOException e3) {
-                LOGGER.error("\u5173\u95ed\u6587\u4ef6\u6d41\u5931\u8d25\u3002path={}", (Object)(file == null ? "null" : file.getAbsolutePath()), (Object)e3);
+                LOGGER.error("关闭文件流失败。path={}", (Object)(file == null ? "null" : file.getAbsolutePath()), (Object)e3);
             }
             return string2;
         }

@@ -93,12 +93,12 @@ extends org.apache.commons.io.FileUtils {
             ((BufferedOutputStream)bos).flush();
         }
         catch (FileNotFoundException e) {
-            log.error("\u6587\u4ef6\u4e0d\u5b58\u5728\uff1asrc=" + src.getAbsolutePath() + ", dest=" + dest.getAbsolutePath(), e);
-            throw new BusinessError("\u6587\u4ef6\u4e0d\u5b58\u5728\uff1a" + src.getName());
+            log.error("文件不存在：src=" + src.getAbsolutePath() + ", dest=" + dest.getAbsolutePath(), e);
+            throw new BusinessError("文件不存在：" + src.getName());
         }
         catch (IOException e) {
-            log.error("\u6587\u4ef6\u590d\u5236\u5931\u8d25\uff1asrc=" + src.getAbsolutePath() + ", dest=" + dest.getAbsolutePath(), e);
-            throw new BusinessError("\u6587\u4ef6\u590d\u5236\u5931\u8d25\uff1a" + e.getMessage());
+            log.error("文件复制失败：src=" + src.getAbsolutePath() + ", dest=" + dest.getAbsolutePath(), e);
+            throw new BusinessError("文件复制失败：" + e.getMessage());
         }
         finally {
             if (bis != null) {
@@ -106,7 +106,7 @@ extends org.apache.commons.io.FileUtils {
                     bis.close();
                 }
                 catch (IOException e) {
-                    log.warn("\u5173\u95ed\u8f93\u5165\u6d41\u5931\u8d25", e);
+                    log.warn("关闭输入流失败", e);
                 }
             }
             if (bos != null) {
@@ -114,7 +114,7 @@ extends org.apache.commons.io.FileUtils {
                     bos.close();
                 }
                 catch (IOException e) {
-                    log.warn("\u5173\u95ed\u8f93\u51fa\u6d41\u5931\u8d25", e);
+                    log.warn("关闭输出流失败", e);
                 }
             }
         }
@@ -134,12 +134,12 @@ extends org.apache.commons.io.FileUtils {
             ((BufferedOutputStream)bos).flush();
         }
         catch (FileNotFoundException e) {
-            log.error("\u6587\u4ef6\u4e0d\u5b58\u5728\uff1asrc=" + src.getAbsolutePath() + ", dest=" + dest.getAbsolutePath(), e);
-            throw new BusinessError("\u6587\u4ef6\u4e0d\u5b58\u5728\uff1a" + src.getName());
+            log.error("文件不存在：src=" + src.getAbsolutePath() + ", dest=" + dest.getAbsolutePath(), e);
+            throw new BusinessError("文件不存在：" + src.getName());
         }
         catch (IOException e) {
-            log.error("\u6587\u4ef6\u590d\u5236\u5931\u8d25\uff1asrc=" + src.getAbsolutePath() + ", dest=" + dest.getAbsolutePath(), e);
-            throw new BusinessError("\u6587\u4ef6\u590d\u5236\u5931\u8d25\uff1a" + e.getMessage());
+            log.error("文件复制失败：src=" + src.getAbsolutePath() + ", dest=" + dest.getAbsolutePath(), e);
+            throw new BusinessError("文件复制失败：" + e.getMessage());
         }
         finally {
             if (bis != null) {
@@ -147,7 +147,7 @@ extends org.apache.commons.io.FileUtils {
                     bis.close();
                 }
                 catch (IOException e) {
-                    log.warn("\u5173\u95ed\u8f93\u5165\u6d41\u5931\u8d25", e);
+                    log.warn("关闭输入流失败", e);
                 }
             }
             if (bos != null) {
@@ -155,7 +155,7 @@ extends org.apache.commons.io.FileUtils {
                     bos.close();
                 }
                 catch (IOException e) {
-                    log.warn("\u5173\u95ed\u8f93\u51fa\u6d41\u5931\u8d25", e);
+                    log.warn("关闭输出流失败", e);
                 }
             }
         }
@@ -203,7 +203,7 @@ extends org.apache.commons.io.FileUtils {
     public static void deleteFile(File file) {
         File[] temp = file.listFiles();
         for (int i = 0; i < temp.length; ++i) {
-            log.debug("\u5220\u9664\u6587\u4ef6\uff1a" + temp[i].getName());
+            log.debug("删除文件：" + temp[i].getName());
             if (temp[i].isDirectory()) {
                 if (temp[i].listFiles().length != 0) {
                     FileUtils.deleteFile(temp[i]);
@@ -278,7 +278,7 @@ extends org.apache.commons.io.FileUtils {
             return hasDeleted;
         }
         catch (Exception ex) {
-            log.error("\u5220\u9664\u76ee\u5f55\u5931\u8d25");
+            log.error("删除目录失败");
             ex.printStackTrace();
             return false;
         }
@@ -373,7 +373,7 @@ extends org.apache.commons.io.FileUtils {
             }
             catch (IOException e) {
                 e.printStackTrace();
-                log.error("\u9519\u8bef\u4fe1\u606f\uff1a \u76ee\u5f55\u3010" + dirs + "\u3011,\u6587\u4ef6\u540d\u3010" + fileName + "\u3011");
+                log.error("错误信息： 目录【" + dirs + "】,文件名【" + fileName + "】");
             }
         }
         return newFile;
@@ -654,7 +654,7 @@ extends org.apache.commons.io.FileUtils {
             log.error(ioe.getMessage(), ioe);
             return false;
         }
-        log.info("bat\u6587\u4ef6\u8fd0\u884c\u5b8c\u6210");
+        log.info("bat文件运行完成");
         return true;
     }
 
@@ -663,7 +663,7 @@ extends org.apache.commons.io.FileUtils {
         File file = new File(batPath);
         String[] list = file.list();
         if (list == null) {
-            log.error("\u5b89\u88c5\u5305\u8def\u5f84:" + batPath + "\u9519\u8bef\uff01");
+            log.error("安装包路径:" + batPath + "错误！");
             return false;
         }
         if (Constants.SYSTEM_WIN.equals(Constants.SYSTEM)) {
@@ -673,7 +673,7 @@ extends org.apache.commons.io.FileUtils {
                 patchName = s;
             }
             if (StringUtils.isEmpty(patchName)) {
-                log.error("\u7f3a\u5c11patch\u5305\u6587\u4ef6\uff01");
+                log.error("缺少patch包文件！");
                 return false;
             }
             String version = patchName.substring(patchName.lastIndexOf("_") + 1, patchName.lastIndexOf("."));
@@ -780,7 +780,7 @@ extends org.apache.commons.io.FileUtils {
             ImageIO.write((RenderedImage)image, "png", outputfile);
         }
         catch (Exception e) {
-            log.error("base64\u8f6c\u56fe\u7247\u9519\u8bef\uff1a" + e.getMessage());
+            log.error("base64转图片错误：" + e.getMessage());
         }
     }
 
@@ -792,7 +792,7 @@ extends org.apache.commons.io.FileUtils {
             ((InputStream)in).close();
         }
         catch (IOException e) {
-            log.error(imgFile + "|\u6587\u4ef6\u8f6cbase64\u7801\u9519\u8bef\uff1a" + e.getMessage());
+            log.error(imgFile + "|文件转base64码错误：" + e.getMessage());
         }
         return new String(Objects.requireNonNull(Base64.encodeBase64(data)));
     }
@@ -805,7 +805,7 @@ extends org.apache.commons.io.FileUtils {
         }
         catch (Exception ex) {
             log.error(ex.getMessage());
-            throw new BusinessError("\u6587\u4ef6\u7c7b\u578b\u8f6c\u6362\u5f02\u5e38");
+            throw new BusinessError("文件类型转换异常");
         }
         return new CommonsMultipartFile(fileItem);
     }

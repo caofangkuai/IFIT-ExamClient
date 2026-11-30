@@ -4,8 +4,8 @@
 package com.iflytek.utp.commons.enums;
 
 public enum ClientState {
-    DISCONNECT(0, "\u5931\u53bb\u8fde\u63a5"),
-    CONNECT(1, "\u5df2\u8fde\u63a5");
+    DISCONNECT(0, "失去连接"),
+    CONNECT(1, "已连接");
 
     private Integer state;
     private String msg;

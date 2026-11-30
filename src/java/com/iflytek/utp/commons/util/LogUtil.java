@@ -10,62 +10,62 @@ import org.slf4j.Logger;
 public class LogUtil {
     public static void logApiStart(Logger log, String url, Object ... params) {
         if (params.length > 0) {
-            log.info("[API\u8c03\u7528] [\u5f00\u59cb] \u5730\u5740={}, \u53c2\u6570={}", (Object)url, (Object)LogUtil.formatParams(params));
+            log.info("[API调用] [开始] 地址={}, 参数={}", (Object)url, (Object)LogUtil.formatParams(params));
         } else {
-            log.debug("[API\u8c03\u7528] [\u5f00\u59cb] \u5730\u5740={}", (Object)url);
+            log.debug("[API调用] [开始] 地址={}", (Object)url);
         }
     }
 
     public static void logApiSuccess(Logger log, String url, long duration) {
-        log.debug("[API\u8c03\u7528] [\u6210\u529f] \u5730\u5740={}, \u8017\u65f6={}ms", (Object)url, (Object)duration);
+        log.debug("[API调用] [成功] 地址={}, 耗时={}ms", (Object)url, (Object)duration);
     }
 
     public static void logApiError(Logger log, String url, String error) {
-        log.error("[API\u8c03\u7528] [\u5931\u8d25] \u5730\u5740={}, \u9519\u8bef={}", (Object)url, (Object)error);
+        log.error("[API调用] [失败] 地址={}, 错误={}", (Object)url, (Object)error);
     }
 
     public static void logApiError(Logger log, String url, String error, Throwable e) {
-        log.error("[API\u8c03\u7528] [\u5931\u8d25] \u5730\u5740={}, \u9519\u8bef={}", url, error, e);
+        log.error("[API调用] [失败] 地址={}, 错误={}", url, error, e);
     }
 
     public static void logBizStart(Logger log, String operation, Object ... params) {
-        log.info("[\u4e1a\u52a1\u64cd\u4f5c] [\u5f00\u59cb] \u64cd\u4f5c={}, \u53c2\u6570={}", (Object)operation, (Object)LogUtil.formatParams(params));
+        log.info("[业务操作] [开始] 操作={}, 参数={}", (Object)operation, (Object)LogUtil.formatParams(params));
     }
 
     public static void logBizSuccess(Logger log, String operation, String result) {
         if (StringUtils.isNotBlank(result)) {
-            log.info("[\u4e1a\u52a1\u64cd\u4f5c] [\u6210\u529f] \u64cd\u4f5c={}, \u7ed3\u679c={}", (Object)operation, (Object)result);
+            log.info("[业务操作] [成功] 操作={}, 结果={}", (Object)operation, (Object)result);
         } else {
-            log.info("[\u4e1a\u52a1\u64cd\u4f5c] [\u6210\u529f] \u64cd\u4f5c={}", (Object)operation);
+            log.info("[业务操作] [成功] 操作={}", (Object)operation);
         }
     }
 
     public static void logBizError(Logger log, String operation, String error) {
-        log.error("[\u4e1a\u52a1\u64cd\u4f5c] [\u5931\u8d25] \u64cd\u4f5c={}, \u9519\u8bef={}", (Object)operation, (Object)error);
+        log.error("[业务操作] [失败] 操作={}, 错误={}", (Object)operation, (Object)error);
     }
 
     public static void logBizError(Logger log, String operation, String error, Throwable e) {
-        log.error("[\u4e1a\u52a1\u64cd\u4f5c] [\u5931\u8d25] \u64cd\u4f5c={}, \u9519\u8bef={}", operation, error, e);
+        log.error("[业务操作] [失败] 操作={}, 错误={}", operation, error, e);
     }
 
     public static void logDbOperation(Logger log, String operation, String table, String condition) {
-        log.debug("[\u6570\u636e\u5e93\u64cd\u4f5c] \u64cd\u4f5c={}, \u8868={}, \u6761\u4ef6={}", operation, table, condition);
+        log.debug("[数据库操作] 操作={}, 表={}, 条件={}", operation, table, condition);
     }
 
     public static void logDbError(Logger log, String operation, String table, String error, Throwable e) {
-        log.error("[\u6570\u636e\u5e93\u64cd\u4f5c] [\u5931\u8d25] \u64cd\u4f5c={}, \u8868={}, \u9519\u8bef={}", operation, table, error, e);
+        log.error("[数据库操作] [失败] 操作={}, 表={}, 错误={}", operation, table, error, e);
     }
 
     public static void logSocketMessage(Logger log, String event, String clientId, String message) {
-        log.debug("[Socket.IO] \u4e8b\u4ef6={}, \u5ba2\u6237\u7aef={}, \u6d88\u606f={}", event, clientId, message);
+        log.debug("[Socket.IO] 事件={}, 客户端={}, 消息={}", event, clientId, message);
     }
 
     public static void logTask(Logger log, String operation, String taskId, String detail) {
-        log.info("[\u4efb\u52a1\u64cd\u4f5c] \u64cd\u4f5c={}, taskId={}, \u8be6\u60c5={}", operation, taskId, detail);
+        log.info("[任务操作] 操作={}, taskId={}, 详情={}", operation, taskId, detail);
     }
 
     public static void logExaminee(Logger log, String operation, String examineeId, String detail) {
-        log.info("[\u8003\u751f\u64cd\u4f5c] \u64cd\u4f5c={}, examineeId={}, \u8be6\u60c5={}", operation, examineeId, detail);
+        log.info("[考生操作] 操作={}, examineeId={}, 详情={}", operation, examineeId, detail);
     }
 
     private static String formatParams(Object ... params) {

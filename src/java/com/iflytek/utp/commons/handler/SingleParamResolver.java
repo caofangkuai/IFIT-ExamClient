@@ -38,7 +38,7 @@ implements HandlerMethodArgumentResolver {
             throw new MissingServletRequestParameterException(paramName, parameter.getNestedParameterType().getSimpleName());
         }
         if (!jsonObject.get(paramName).getClass().equals(parameter.getNestedParameterType())) {
-            throw new IllegalArgumentException(paramName + " \u7c7b\u578b\u4e0d\u6b63\u786e");
+            throw new IllegalArgumentException(paramName + " 类型不正确");
         }
         return jsonObject.get(paramName);
     }

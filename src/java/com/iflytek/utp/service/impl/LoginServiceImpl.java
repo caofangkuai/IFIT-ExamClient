@@ -40,9 +40,9 @@ implements LoginService {
         if (Constants.LoginType.OFFLINE.equals(loginParams.getType())) {
             List<ManagerCenters> managerCentersList = this.loginDao.offlineLogin(loginParams);
             if (CollectionUtils.isEmpty(managerCentersList)) {
-                throw new BusinessError("\u672a\u627e\u5230\u672c\u5730\u7ba1\u7406\u8bb0\u5f55\uff01");
+                throw new BusinessError("未找到本地管理记录！");
             }
-            managerCenters = managerCentersList.stream().filter(m -> m.getUserName().equals(loginParams.getUsername()) && m.getPassword().equalsIgnoreCase(loginParams.getPassword())).findFirst().orElseThrow(() -> new BusinessError("\u7528\u6237\u540d\u6216\u5bc6\u7801\u9519\u8bef"));
+            managerCenters = managerCentersList.stream().filter(m -> m.getUserName().equals(loginParams.getUsername()) && m.getPassword().equalsIgnoreCase(loginParams.getPassword())).findFirst().orElseThrow(() -> new BusinessError("用户名或密码错误"));
         } else {
             JSONObject result = this.utmWebService.LoginInUtm(loginParams.getUsername(), loginParams.getPassword(), loginParams.getValidCode(), codeKey);
             RBucket<String> utmToken = this.redissonClient.getBucket("utm-login-token");

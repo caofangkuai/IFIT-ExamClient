@@ -259,7 +259,7 @@ public class ExamClientController {
     @GetMapping(value={"/downloadPaper"})
     public void downloadPaperNL(HttpServletResponse response, DownloadPaperVo downloadPaperVo) {
         if (StringUtils.isAnyBlank(downloadPaperVo.getTaskId(), downloadPaperVo.getPaperCode())) {
-            throw new BusinessError("\u4efb\u52a1\u6216\u8bd5\u5377\u7f16\u53f7\u4e0d\u80fd\u4e3a\u7a7a\uff01");
+            throw new BusinessError("任务或试卷编号不能为空！");
         }
         String paperPath = Constants.ResourceContants.RESOURCE_KDXF + File.separator + downloadPaperVo.getTaskId() + File.separator + "Papers";
         String fileName = downloadPaperVo.getPaperCode() + ".oee";
@@ -275,7 +275,7 @@ public class ExamClientController {
         }
         catch (IOException e) {
             LOGGER.error(e.getMessage(), e);
-            throw new BusinessError("\u8bd5\u5377\u4e0b\u8f7d\u5931\u8d25\uff01");
+            throw new BusinessError("试卷下载失败！");
         }
     }
 
@@ -307,10 +307,10 @@ public class ExamClientController {
         if (Constants.SYSTEM_WIN.equals(Constants.SYSTEM)) {
             clientName = this.getClientNameByFile(Constants.ResourceContants.RESOURCES_UTINSTALLER, "ExamClient_Setup_", ".exe");
             if (!this.redissonClient.getBucket("examClientSilence").isExists() && new File(clientPath + clientName).exists()) {
-                throw new BusinessError("\u9759\u9ed8\u5b89\u88c5\u5305\u751f\u6210\u4e2d\uff0c\u8bf7\u7a0d\u540e\u91cd\u8bd5");
+                throw new BusinessError("静默安装包生成中，请稍后重试");
             }
             if (!new File(clientPath + clientName).exists()) {
-                throw new BusinessError("\u9759\u9ed8\u5b89\u88c5\u5305\u88ab\u5220\u9664\uff0c\u8bf7\u91cd\u542f\u670d\u52a1");
+                throw new BusinessError("静默安装包被删除，请重启服务");
             }
         } else {
             clientName = "ExamClient_Setup.zip";
@@ -336,10 +336,10 @@ public class ExamClientController {
             }
             catch (IOException e) {
                 LOGGER.error(e.getMessage());
-                response.sendError(400, "\u8003\u8bd5\u673a\u5b89\u88c5\u5305\u4e0b\u8f7d\u5931\u8d25\u3002");
+                response.sendError(400, "考试机安装包下载失败。");
             }
         } else {
-            response.sendError(400, "\u672a\u627e\u5230\u8003\u8bd5\u673a\u5168\u91cf\u5305\u5b89\u88c5\u6587\u4ef6\u3002");
+            response.sendError(400, "未找到考试机全量包安装文件。");
         }
     }
 
@@ -353,7 +353,7 @@ public class ExamClientController {
             RBucket<Boolean> lock = this.redissonClient.getBucket(lockKey);
             boolean acquired = lock.trySet(true, 10L, TimeUnit.SECONDS);
             if (!acquired) {
-                response.sendError(400, "\u8bf7\u6c42\u5931\u8d25\uff0c\u7b49\u5f85\u4e0b\u6b21\u8bf7\u6c42\u3002");
+                response.sendError(400, "请求失败，等待下次请求。");
                 return;
             }
             try {
@@ -366,11 +366,11 @@ public class ExamClientController {
                     }
                     catch (IOException e) {
                         LOGGER.error(e.getMessage());
-                        response.sendError(400, "\u8003\u8bd5\u673a\u5b89\u88c5\u5305\u4e0b\u8f7d\u5931\u8d25\u3002");
+                        response.sendError(400, "考试机安装包下载失败。");
                     }
                     break block19;
                 }
-                response.sendError(400, "\u672a\u627e\u5230\u8003\u8bd5\u673a\u5168\u91cf\u5305\u5b89\u88c5\u6587\u4ef6\u3002");
+                response.sendError(400, "未找到考试机全量包安装文件。");
             }
             finally {
                 lock.delete();
@@ -390,10 +390,10 @@ public class ExamClientController {
                     break block15;
                 }
                 catch (IOException e) {
-                    throw new BusinessError("\u8003\u8bd5\u673a\u66f4\u65b0\u5931\u8d25:" + e.getMessage());
+                    throw new BusinessError("考试机更新失败:" + e.getMessage());
                 }
             }
-            throw new BusinessError("\u8003\u8bd5\u673a\u66f4\u65b0\u7a0b\u5e8f\u6587\u4ef6\u7f3a\u5931!" + exeName);
+            throw new BusinessError("考试机更新程序文件缺失!" + exeName);
         }
     }
 
@@ -409,14 +409,14 @@ public class ExamClientController {
                 tempFilePath.delete();
             }
             if (!KernelUtil.compress((answerPath = Paths.get(Constants.ResourceContants.RESOURCE_KDXF, taskId, "Resume", batchNum, examineeId).toFile()) + File.separator + "*.*", tempFilePath.toString(), this.oecPassword, "7z").booleanValue()) {
-                throw new BusinessError("\u7b54\u5377\u5305\u751f\u6210\u5931\u8d25");
+                throw new BusinessError("答卷包生成失败");
             }
             try (InputStream inputData = Files.newInputStream(tempFilePath.toPath(), new OpenOption[0]);){
                 FileUtils.downloadFile(response, tempFilePath.getName(), inputData);
             }
             catch (IOException e) {
                 LOGGER.error(e.getMessage());
-                throw new BusinessError("\u4e0b\u8f7d\u7eed\u8003\u7b54\u5377\u5931\u8d25!");
+                throw new BusinessError("下载续考答卷失败!");
             }
         }
         finally {
@@ -435,7 +435,7 @@ public class ExamClientController {
         JsonResult result = new JsonResult();
         String ecpKey = answerProgressVo.getEcpKey();
         if (StringUtils.isBlank(ecpKey)) {
-            throw new BusinessError("ecpKey\u53c2\u6570\u4e0d\u80fd\u4e3a\u7a7a!");
+            throw new BusinessError("ecpKey参数不能为空!");
         }
         RMap<String, AnswerProgressVo> map = this.redissonClient.getMap("examAnswerProgress");
         map.put(answerProgressVo.getEcpKey(), answerProgressVo);
@@ -458,7 +458,7 @@ public class ExamClientController {
         String ecpKey = params.get("ecpKey").toString();
         String ecpInfo = params.get("ecpInfo").toString();
         if (StringUtils.isAnyBlank(ecpId, ecpKey, ecpInfo)) {
-            throw new BusinessError("\u53c2\u6570\u4e0d\u80fd\u4e3a\u7a7a!");
+            throw new BusinessError("参数不能为空!");
         }
         CheckReport checkreport = new CheckReport();
         checkreport.setEcpKey(ecpKey);
@@ -477,7 +477,7 @@ public class ExamClientController {
         String ecpId = params.get("ecpId").toString();
         String ecpKey = params.get("ecpKey").toString();
         if (StringUtils.isAnyBlank(ecpId, ecpKey)) {
-            throw new BusinessError("\u53c2\u6570\u4e0d\u80fd\u4e3a\u7a7a!");
+            throw new BusinessError("参数不能为空!");
         }
         ExamStateVo examState = this.examClientsService.getExamState(ecpKey);
         result.setSuccess(JSON.toJSONString(examState));
@@ -504,7 +504,7 @@ public class ExamClientController {
     public JsonResult uploadExamClientLogs(String ecpKey, String ecpId, String logName, MultipartFile file) {
         JsonResult result = new JsonResult();
         if (StringUtils.isAnyBlank(ecpId, ecpKey, logName)) {
-            throw new BusinessError("\u53c2\u6570\u4e0d\u80fd\u4e3a\u7a7a!");
+            throw new BusinessError("参数不能为空!");
         }
         this.examClientsService.saveExamClientLogs(ecpKey, ecpId, logName, file);
         result.setSuccess();

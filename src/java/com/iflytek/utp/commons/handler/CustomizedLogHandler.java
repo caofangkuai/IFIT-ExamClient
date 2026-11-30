@@ -24,7 +24,7 @@ extends Filter<ILoggingEvent> {
         if (message == null) {
             return false;
         }
-        if (message.contains("\u8fdc\u7a0b\u4e3b\u673a\u5f3a\u8feb\u5173\u95ed\u4e86\u4e00\u4e2a\u73b0\u6709\u7684\u8fde\u63a5")) {
+        if (message.contains("远程主机强迫关闭了一个现有的连接")) {
             return true;
         }
         IThrowableProxy throwable = event.getThrowableProxy();
@@ -36,7 +36,7 @@ extends Filter<ILoggingEvent> {
         if ("java.lang.NullPointerException".equals(exceptionClass) && (message.contains("Error during data processing") || "null".equals(message)) && CustomizedLogHandler.hasReadAckArgsStackTrace(throwable)) {
             return true;
         }
-        return "java.io.IOException".equals(exceptionClass) && message.contains("Exception occured. Channel") && "\u8fdc\u7a0b\u4e3b\u673a\u5f3a\u8feb\u5173\u95ed\u4e86\u4e00\u4e2a\u73b0\u6709\u7684\u8fde\u63a5\u3002".equals(exceptionMessage);
+        return "java.io.IOException".equals(exceptionClass) && message.contains("Exception occured. Channel") && "远程主机强迫关闭了一个现有的连接。".equals(exceptionMessage);
     }
 
     private static boolean hasReadAckArgsStackTrace(IThrowableProxy throwable) {

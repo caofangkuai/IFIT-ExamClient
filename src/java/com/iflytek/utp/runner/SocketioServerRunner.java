@@ -28,7 +28,7 @@ implements CommandLineRunner {
 
     @Override
     public void run(String ... args) throws Exception {
-        this.logger.info("ServerRunner \u5f00\u59cb\u542f\u52a8\u5566...");
+        this.logger.info("ServerRunner 开始启动啦...");
         this.socketIOServer.start();
         executorService.submit(() -> {
             while (true) {

@@ -74,7 +74,7 @@ public class ExcelUtils {
             return ExcelImportUtil.importExcel(new File(filePath), pojoClass, params);
         }
         catch (NoSuchElementException e) {
-            throw new IOException("\u6a21\u677f\u4e0d\u80fd\u4e3a\u7a7a");
+            throw new IOException("模板不能为空");
         }
         catch (Exception e) {
             throw new IOException(e.getMessage());
@@ -114,7 +114,7 @@ public class ExcelUtils {
             return ExcelImportUtil.importExcel(inputStream, pojoClass, params);
         }
         catch (NoSuchElementException e) {
-            throw new IOException("excel\u6587\u4ef6\u4e0d\u80fd\u4e3a\u7a7a");
+            throw new IOException("excel文件不能为空");
         }
         catch (Exception e) {
             throw new IOException(e.getMessage());

@@ -41,10 +41,10 @@ public class TokenUtil {
             }
         }
         catch (IllegalArgumentException e1) {
-            LOGGER.error("Token \u53c2\u6570\u5f02\u5e38", e1);
+            LOGGER.error("Token 参数异常", e1);
         }
         catch (Exception e) {
-            throw new BusinessError("TokenUtil \u5df2\u5931\u6548");
+            throw new BusinessError("TokenUtil 已失效");
         }
         return userName;
     }
@@ -61,10 +61,10 @@ public class TokenUtil {
             }
         }
         catch (IllegalArgumentException e1) {
-            LOGGER.error("Token \u53c2\u6570\u5f02\u5e38", e1);
+            LOGGER.error("Token 参数异常", e1);
         }
         catch (Exception e) {
-            throw new BusinessError("TokenUtil \u5df2\u5931\u6548");
+            throw new BusinessError("TokenUtil 已失效");
         }
         return venueCode;
     }
@@ -73,7 +73,7 @@ public class TokenUtil {
         try {
             JWTVerifier jwtVerifier = JWT.require(Algorithm.HMAC256(SECRET_KEY)).build();
             DecodedJWT decodedJWT = jwtVerifier.verify(token);
-            LOGGER.debug("\u8ba4\u8bc1\u901a\u8fc7\uff0cuserName: {}, \u8fc7\u671f\u65f6\u95f4\uff1a{}", (Object)decodedJWT.getClaim("userName").asString(), (Object)decodedJWT.getExpiresAt());
+            LOGGER.debug("认证通过，userName: {}, 过期时间：{}", (Object)decodedJWT.getClaim("userName").asString(), (Object)decodedJWT.getExpiresAt());
         }
         catch (JWTVerificationException | IllegalArgumentException e) {
             return false;
