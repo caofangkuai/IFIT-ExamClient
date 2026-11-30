@@ -1,0 +1,5 @@
+﻿asynchtrue:SendQuestionIndex(GetQuestionIndex(), Action.ContinueRun);
+asynchtrue: if ($able("xt:question>data[name=modelAudio]")) { ShowStatus(ExamState.ListenPrompt); Play("Action.ContinueRun", GetPaperPath() + $res("mb:item.id") + "\\" + $res('xt:question>data[name=modelAudio].data')); } else Action.ContinueRun();
+ShowStatus(ExamState.Prepare);
+asynchtrue:WaitTime("Action.ContinueRun", $res("xt:item>preparetime"), true);
+asynchtrue:StartRecord($res("xt:item"));

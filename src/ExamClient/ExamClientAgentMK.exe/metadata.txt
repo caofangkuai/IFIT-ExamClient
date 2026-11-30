@@ -1,0 +1,16 @@
+name: ExamClientAgentMK.exe
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 274ada2d7d026c4903fca5dbb3345c28
+functions_total: 9472
+functions_decompiled: 8962
+functions_failed: 0
+memory_blocks:
+  Headers  00400000-004003ff  r1w0x0  size=1024
+  .text  00401000-0048afff  r1w0x1  size=565248
+  .rdata  0048b000-004b7fff  r1w0x0  size=184320
+  .data  004b8000-004c2fff  r1w1x0  size=45056
+  .tls  004c3000-004c3fff  r1w1x0  size=4096
+  .rsrc  004c4000-00517fff  r1w0x0  size=344064
+  .reloc  00518000-0052afff  r1w0x0  size=77824
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

@@ -1,0 +1,9 @@
+Ordinal_1	10014820
+sndConverter	10014820
+Ordinal_3	10014820
+PreciseConvert	10014820
+Ordinal_4	100148a0
+sndConverterW	100148a0
+Ordinal_2	10014960
+RudeConvert	10014960
+entry	10027eb1

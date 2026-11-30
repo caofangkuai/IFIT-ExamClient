@@ -1,0 +1,14 @@
+Ordinal_5	10001020
+init_act_auth	10001020
+Ordinal_1	100010c0
+act_auth	100010c0
+Ordinal_2	10001170
+get_act_auth	10001170
+Ordinal_4	10001220
+get_token	10001220
+Ordinal_3	100012d0
+get_machine_id	100012d0
+Ordinal_6	10013430
+uninit_act_auth	10013430
+tls_callback_0	10020680
+entry	100ca363

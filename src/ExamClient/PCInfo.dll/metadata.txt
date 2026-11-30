@@ -1,0 +1,15 @@
+name: PCInfo.dll
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 43800f9db324d3d1f3a3ddb14c317d17
+functions_total: 2250
+functions_decompiled: 2143
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-10057fff  r1w0x1  size=356352
+  .rdata  10058000-1006cfff  r1w0x0  size=86016
+  .data  1006d000-10070fff  r1w1x0  size=16384
+  .rsrc  10071000-10071fff  r1w0x0  size=4096
+  .reloc  10072000-10078fff  r1w0x0  size=28672
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

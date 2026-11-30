@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<paper memo="" flag="mb" area="huanjingjiancha">	
+	<section name="REI" type="instructions" utmpTitle="开篇指导语" topic_category="ExaminationInstructions" sectiontype="ExaminationInstructions2"  category="ListenExaminationInstructions" minduration="6" extime="0" answer_prompt="LEIAnswerPrompt.wov" displayTitle="开篇指导语">
+		<prompt duration="4">ExaminationInstructions2.wov</prompt>
+		<text><![CDATA[欢迎进入英语听说模考环境检查任务]]></text>
+	</section>
+	<section name="RTS" type="oral" category="Integration" topic_category="listen_shortpassage" displayTitle="听后复述" description="听后复述"  minduration="200" extime="0" jump_prompt="JumpPrompt.wov" totalscore="6">
+		<action src="Section\Main_section.act" viewName="Section\Main_section.view|view_mainsection" viewPage="0" jumpStopover="false" totalscore="6"/>
+		<prompt duration="22">PartA.wov</prompt>
+		<title><![CDATA[一、听后复述]]></title>
+		<text><![CDATA[验证音频播放、文字和图片展示，以及录音功能。]]></text>
+		<item id="RTSA" xmlmodel="RTSA.xml" xmlpath="RTSA\item.xml">
+			<group>
+				<question id="RTSAA" num="1" fullcredit="6" app_type="topic" type="oral">
+					<action src="RTS\TopicStatement_question.act" viewName="RTS\TopicStatement.view|view_topicstatement" viewPage="1" jumpStopover="false"/>
+					<answer sound="RTSAA_user.wov" distdat="RTSAA_user.dat" />
+				</question>
+			</group>
+		</item>
+	</section>
+	<section name="RVR" type="oral" category="Integration" topic_category="read_Passage" displayTitle="看视频朗读" description="看视频朗读" minduration="65" extime="10" jump_prompt="JumpPrompt.wov" totalscore="5">
+		<action src="Section\Main_section.act" viewName="Section\Main_section.view|view_mainsection" viewPage="0" jumpStopover="false"/>
+		<prompt  duration="22">PartB.wov</prompt>
+		<title><![CDATA[二、看视频朗读]]></title>
+		<text><![CDATA[验证视频播放功能及短文展示。]]></text>
+		<item id="RVRA" xmlmodel="RVRA.xml" xmlpath="RVRA\item.xml">
+			<group>        
+				<question id="RVRAA" num="1" fullcredit="5" memo="" category="passage" app_type="read" type="oral">
+					<action src="RVR\VideoReading_question.act" viewName="RVR\VideoReading.view|view_videoreading" viewPage="1" jumpStopover="false"/>
+					<answer sound="RVRAA_user.wov" distdat="RVRAA_user.dat" />
+				</question>
+			</group>
+		</item>
+	</section>
+	<section name="LSR" type="listen" displayTitle="选择" description="选择" topic_category="listen_shortpassage_choice" category="Integration" minduration="300" extime="20" answer_prompt="LEIAnswerPrompt.wov" jump_prompt="LEIAnswerPrompt.wov" totalscore="2">
+		<action src="Section\Main_section.act" viewName="Section\Main_section.view|view_mainsection" viewPage="0" jumpStopover="false">
+		</action>
+		<prompt duration="28">PartC.wov</prompt>
+		<title><![CDATA[三、选择]]></title>
+		<text><![CDATA[验证选择题文字及图片展示功能。]]></text>
+		<item id="LSRA"  xmlmodel="LSRA.xml" xmlpath="LSRA\item.xml">
+			<group>
+				<action src="LSR\LStlRpdJs_group.act" viewName="LSR\LStlRpd.view|view_l_stlrpd" viewPage="1" jumpStopover="false">
+				</action>
+				<question id="LSRAA" num="1" fullcredit="1" memo="" app_type="choice">
+				</question>
+				<question id="LSRAB" num="2" fullcredit="1" memo="" app_type="choice">
+				</question>				
+			</group>
+		</item>
+	</section>	
+	<endsection name="END" minduration="5" extime="0">
+		<prompt duration="6">GoodByePrompt.wov</prompt>
+		<text><![CDATA[英语听说模考环境检查任务到此结束！]]></text>
+	</endsection>
+</paper>

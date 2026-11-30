@@ -1,0 +1,16 @@
+name: UTKernel.dll
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: f0c5f7e7f3c15f4f82d7ade67ff03f55
+functions_total: 6849
+functions_decompiled: 6487
+functions_failed: 149
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-10126fff  r1w0x1  size=1204224
+  CONST  10127000-10127fff  r1w0x1  size=4096
+  .rdata  10128000-10150fff  r1w0x0  size=167936
+  .data  10151000-101fefff  r1w1x0  size=712704
+  .rsrc  101ff000-101fffff  r1w0x0  size=4096
+  .reloc  10200000-1021ffff  r1w0x0  size=131072
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

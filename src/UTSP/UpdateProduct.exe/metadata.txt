@@ -1,0 +1,15 @@
+name: UpdateProduct.exe
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 0105777c9bf45266d2189e7bc61cbd1b
+functions_total: 13827
+functions_decompiled: 13141
+functions_failed: 0
+memory_blocks:
+  Headers  00400000-004003ff  r1w0x0  size=1024
+  .text  00401000-00622fff  r1w0x1  size=2236416
+  .rdata  00623000-006a7fff  r1w0x0  size=544768
+  .data  006a8000-006c0fff  r1w1x0  size=102400
+  .rsrc  006c1000-006c1fff  r1w0x0  size=4096
+  .reloc  006c2000-006f8fff  r1w0x0  size=225280
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

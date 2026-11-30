@@ -1,0 +1,15 @@
+name: AQC.dll
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 8c8951ba6f9f6cb0e7389ad9f13bd9b1
+functions_total: 2182
+functions_decompiled: 2112
+functions_failed: 1
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-1015efff  r1w0x1  size=1433600
+  .rdata  1015f000-10196fff  r1w0x0  size=229376
+  .data  10197000-101aafff  r1w1x0  size=81920
+  .rsrc  101ab000-101abfff  r1w0x0  size=4096
+  .reloc  101ac000-101b5fff  r1w0x0  size=40960
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

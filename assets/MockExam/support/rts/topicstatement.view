@@ -1,0 +1,40 @@
+﻿function view_topicstatement(pageIndex)
+{
+	var currentAction = Action.getCurrentAction();
+	var viewFlag = String.format("vf_{0}_page{1}",$res("mb:section.name"), pageIndex);
+	if (document.getElementById(viewFlag) !== null) return; //如果当前此页已显示，则忽略
+	ShowTitle($res("mb:section>title"));
+	ShowDescription($res("mb:section>text"));	
+	if(pageIndex === 0)
+	{
+		return;
+	}
+	var vbld = new ViewBuilder($("#question"));
+	var showNum = $.trim($res("mb:section.showNum")).toLowerCase() == "true" || false;
+	if($able("xt:question>data[name=content]"))
+	{
+		var topicContent = $res("xt:question>data[name=content]");
+	}
+	var MAX_TOPIC_WIDTH = 616;
+	var MAX_TOPIC_HEIGHT = 371;
+	if(showNum)
+	{
+		var fixStr = String.format("{0}_{1}_{2}", currentAction.itemIndex, currentAction.groupIndex, currentAction.questionIndex);
+        var captionId = "question" + fixStr;
+        vbld.Append_Caption(captionId);
+        var caption = $("#" + captionId);
+		vbld.Append_Caption_OnlyNumber(caption, $res("mb:question.num"), "TopicStatement_QuestionNumber");
+		vbld.Append_Caption_TopicContent(caption,topicContent,MAX_TOPIC_WIDTH,MAX_TOPIC_HEIGHT);
+		vbld.Append_Caption_TopicContent(caption,$res("xt:question>data[name=contentPic]"));
+	}
+	else
+	{
+	    var fixStr = String.format("{0}_{1}_{2}", currentAction.itemIndex, currentAction.groupIndex, currentAction.questionIndex);
+        var captionId = "question" + fixStr;
+        vbld.Append_Caption(captionId);
+        var caption = $("#" + captionId);
+		vbld.Append_Caption_TopicContent(caption,topicContent,MAX_TOPIC_WIDTH,MAX_TOPIC_HEIGHT);
+		vbld.Append_Caption_TopicContent(caption,$res("xt:question>data[name=contentPic]"));
+	}
+	vbld.Append_ViewPageFlag(viewFlag); //添加显示页标识，用于显示优化
+};

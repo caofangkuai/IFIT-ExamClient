@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<config>
+  <papercode>0000MK10000000</papercode>
+  <area>usp_huanjingjiancha</area>
+  <resource>
+    <resIndex id="LSRA">2019052748314401</resIndex>
+    <resIndex id="RTSA">2019052748314402</resIndex>
+    <resIndex id="RVRA">2019052748314403</resIndex>
+  </resource>
+</config>

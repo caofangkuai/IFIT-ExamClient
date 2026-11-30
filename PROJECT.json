@@ -1,0 +1,352 @@
+{
+  "name": "IFIT-ExamClient",
+  "generator": "Ghidra 12.2 Decompiler (headless) + CFR 0.152 (Java)",
+  "source_archive": "latest.7z (4.2.0.1227 installers of IFIT-ExamClient)",
+  "products": [
+    "IFIT-ExamClient (desktop client)",
+    "IFIT-ExamClient (server / set-top box)"
+  ],
+  "java": {
+    "tool": "CFR 0.152",
+    "source": "utp_server-6.0.0.jar :: BOOT-INF/classes/com/iflytek/utp",
+    "classes": 333,
+    "files": 260,
+    "output": "src/java/com/iflytek/utp"
+  },
+  "containers": [
+    {
+      "file": "ExamData/Template/Papers/Modules/MockReport.upk",
+      "entries": 15,
+      "output": "assets/MockReport"
+    },
+    {
+      "file": "ExamData/1000.zip :: Papers/Modules/MockExam.upk",
+      "entries": 168,
+      "output": "assets/MockExam"
+    },
+    {
+      "file": "ExamData/1000.zip :: Papers/Modules/MockExamQTI2.upk",
+      "entries": 79,
+      "output": "assets/MockExamQTI2"
+    },
+    {
+      "file": "ExamData/1000.zip :: Papers/Modules/MockExamQTI.upk",
+      "entries": 79,
+      "output": "assets/MockExamQTI"
+    },
+    {
+      "file": "ExamData/1000.zip :: Papers/tmp_oee/<uuid>.oee",
+      "entries": 22,
+      "output": "assets/oee/<uuid>"
+    }
+  ],
+  "archives": [
+    {
+      "file": "ExamData/1000.zip",
+      "format": "7z (LZMA2 + 7zAES, -mhe=on)",
+      "password": "dssxbwjls6b6s6h",
+      "password_sources": [
+        "ExamClient.exe!FUN_00601654 (hardcoded in the Delphi client)",
+        "utp_server jar: default of ${examInfo.password} / ${oec.password}"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "product": "ExamClient",
+      "name": "AQC.dll",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 2113,
+      "pseudo_c_bytes": 8471250,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "ExamClient",
+      "name": "ExamClient.exe",
+      "architecture": "x86:LE:32:default / borlanddelphi",
+      "functions": 7237,
+      "pseudo_c_bytes": 6807499,
+      "delphi_symbols": 93
+    },
+    {
+      "product": "ExamClient",
+      "name": "ExamClientAgentMK.exe",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 8962,
+      "pseudo_c_bytes": 3930976,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "ExamClient",
+      "name": "ExamClient_60.exe",
+      "architecture": "x86:LE:32:default / borlanddelphi",
+      "functions": 7004,
+      "pseudo_c_bytes": 6575042,
+      "delphi_symbols": 88
+    },
+    {
+      "product": "ExamClient",
+      "name": "ExamClient_GD.exe",
+      "architecture": "x86:LE:32:default / borlanddelphi",
+      "functions": 7240,
+      "pseudo_c_bytes": 6823303,
+      "delphi_symbols": 91
+    },
+    {
+      "product": "ExamClient",
+      "name": "ExamClient_SZ.exe",
+      "architecture": "x86:LE:32:default / borlanddelphi",
+      "functions": 7179,
+      "pseudo_c_bytes": 6765099,
+      "delphi_symbols": 90
+    },
+    {
+      "product": "ExamClient",
+      "name": "FileEncrypt.dll",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 913,
+      "pseudo_c_bytes": 1077199,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "ExamClient",
+      "name": "HidDll.dll",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 564,
+      "pseudo_c_bytes": 494438,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "ExamClient",
+      "name": "OpenSslCryptoAlgorithm.dll",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 236,
+      "pseudo_c_bytes": 291532,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "ExamClient",
+      "name": "PCInfo.dll",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 2143,
+      "pseudo_c_bytes": 1936635,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "ExamClient",
+      "name": "UTKernel.dll",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 6636,
+      "pseudo_c_bytes": 5685674,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "ExamClient",
+      "name": "dummy_cmd.exe",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 18,
+      "pseudo_c_bytes": 12052,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "ExamClient",
+      "name": "libubr.dll",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 2772,
+      "pseudo_c_bytes": 2226167,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "ExamClient",
+      "name": "sndUtil.dll",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 4505,
+      "pseudo_c_bytes": 5210726,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "ExamClient",
+      "name": "wow_helper.exe",
+      "architecture": "x86:LE:64:default / windows",
+      "functions": 216,
+      "pseudo_c_bytes": 237094,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "AUC.exe",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 17971,
+      "pseudo_c_bytes": 18409783,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "SysInfo.dll",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 1129,
+      "pseudo_c_bytes": 1044808,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "USTP_LAUNCH.exe",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 52,
+      "pseudo_c_bytes": 45591,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "UTKernel.dll",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 6680,
+      "pseudo_c_bytes": 5701938,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "UTKernel.exe",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 5757,
+      "pseudo_c_bytes": 4511409,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "UpdateProduct.exe",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 13141,
+      "pseudo_c_bytes": 13970344,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "act_auth_java.dll",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 5158,
+      "pseudo_c_bytes": 6176857,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "bugreport.exe",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 13775,
+      "pseudo_c_bytes": 13068816,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "dummy_cmd.exe",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 18,
+      "pseudo_c_bytes": 12052,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "ftpSvr.exe",
+      "architecture": "x86:LE:32:default / borlanddelphi",
+      "functions": 3291,
+      "pseudo_c_bytes": 2924816,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "plugin-bugreport.pln",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 1572,
+      "pseudo_c_bytes": 1378803,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "plugin-filehelper.pln",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 3364,
+      "pseudo_c_bytes": 3256849,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "plugin-httphelper.pln",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 5309,
+      "pseudo_c_bytes": 6202037,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "plugin-keyboardHook.pln",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 1470,
+      "pseudo_c_bytes": 1377297,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "plugin-sevenzip.pln",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 3221,
+      "pseudo_c_bytes": 2315458,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "plugin-shellhelper.pln",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 12627,
+      "pseudo_c_bytes": 11306180,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "plugin-soundhelper.pln",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 6981,
+      "pseudo_c_bytes": 8070915,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "plugin-window_control.pln",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 2237,
+      "pseudo_c_bytes": 2380916,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "shell.exe",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 6874,
+      "pseudo_c_bytes": 6071779,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "sndconverter.dll",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 1418,
+      "pseudo_c_bytes": 1805110,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "ut-cache.exe",
+      "architecture": "x86:LE:32:default / windows",
+      "functions": 3754,
+      "pseudo_c_bytes": 4861473,
+      "delphi_symbols": 0
+    },
+    {
+      "product": "UTSP",
+      "name": "wow_helper.exe",
+      "architecture": "x86:LE:64:default / windows",
+      "functions": 216,
+      "pseudo_c_bytes": 237094,
+      "delphi_symbols": 0
+    }
+  ]
+}

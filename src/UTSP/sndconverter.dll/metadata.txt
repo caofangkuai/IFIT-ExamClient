@@ -1,0 +1,15 @@
+name: sndconverter.dll
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 9d8074e485fae73fe7ee29300999d7b7
+functions_total: 1505
+functions_decompiled: 1417
+functions_failed: 1
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-10040fff  r1w0x1  size=262144
+  .rdata  10041000-10052fff  r1w0x0  size=73728
+  .data  10053000-10057fff  r1w1x0  size=20480
+  .rsrc  10058000-10058fff  r1w0x0  size=4096
+  .reloc  10059000-1005cfff  r1w0x0  size=16384
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

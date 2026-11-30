@@ -1,0 +1,16 @@
+name: soundhelper.pln
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: c87d4fc2fe9e5122008c7eee26cb9676
+functions_total: 7160
+functions_decompiled: 6981
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-10162fff  r1w0x1  size=1449984
+  .rdata  10163000-102b3fff  r1w0x0  size=1380352
+  .data  102b4000-10315fff  r1w1x0  size=401408
+  .tls  10316000-10316fff  r1w1x0  size=4096
+  .rsrc  10317000-10317fff  r1w0x0  size=4096
+  .reloc  10318000-1032dfff  r1w0x0  size=90112
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

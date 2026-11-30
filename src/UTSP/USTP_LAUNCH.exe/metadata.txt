@@ -1,0 +1,15 @@
+name: USTP_LAUNCH.exe
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 198d14a7019439e96a8d06b157e76dab
+functions_total: 147
+functions_decompiled: 52
+functions_failed: 0
+memory_blocks:
+  Headers  00400000-004003ff  r1w0x0  size=1024
+  .text  00401000-00403fff  r1w0x1  size=12288
+  .rdata  00404000-00405fff  r1w0x0  size=8192
+  .data  00406000-00406fff  r1w1x0  size=4096
+  .rsrc  00407000-00454fff  r1w0x0  size=319488
+  .reloc  00455000-00455fff  r1w0x0  size=4096
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

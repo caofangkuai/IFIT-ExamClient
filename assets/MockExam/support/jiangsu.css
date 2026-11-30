@@ -1,0 +1,44 @@
+﻿.text_content
+{
+    text-indent:32px;
+}
+
+.text_guide
+{
+    padding-top:18px;
+    font-size:16px;
+    text-indent:32px;
+}
+
+.exam_box .words
+{
+    padding-left:32px;
+}
+
+.topic_tip
+{
+    padding-left:32px;
+    font-size:16px;
+}
+
+.guidTxt
+{
+    text-indent:32px;
+    font-size:16px;
+}
+
+.description_Text
+{
+    width:750px;
+    text-indent:32px;
+    line-height:20px;
+    margin-top:-25px;
+    margin-bottom:-32px;
+    margin-left:-32px;
+    font-size:16px;
+    }
+    
+.Caption_QuestionPic
+{
+    margin:0px auto;
+}

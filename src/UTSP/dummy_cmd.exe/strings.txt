@@ -1,0 +1,427 @@
+00400080	IMAGE_RICH_HEADER	IMAGE_RICH_HEADER[mask=80bf5fb5h, numRecords=8]
+00402000	pointer	00002558
+00402004	pointer	00002542
+00402008	pointer	00002532
+0040200c	pointer	00002518
+00402010	pointer	00002508
+00402014	pointer	000024f4
+00402018	pointer	000024d6
+0040201c	pointer	000024ba
+00402020	pointer	000024a6
+00402024	pointer	00002492
+00402028	pointer	00002482
+0040202c	pointer	0000246c
+00402030	pointer	0000244e
+00402034	pointer	00002446
+00402038	pointer	00002430
+0040203c	pointer	0000256e
+00402044	pointer	000023d4
+00402048	pointer	000023e2
+0040204c	pointer	000023ea
+00402050	pointer	000023ca
+00402054	pointer	0000240e
+00402058	pointer	00002420
+0040205c	pointer	000023a8
+00402060	pointer	00002392
+00402064	pointer	00002380
+00402068	pointer	00002376
+0040206c	pointer	0000236a
+00402070	pointer	00002356
+00402074	pointer	00002340
+00402078	pointer	00002332
+0040207c	pointer	00002326
+00402080	pointer	0000231a
+00402084	pointer	00002312
+00402088	pointer	00002304
+0040208c	pointer	000022fc
+00402090	pointer	000022f2
+00402094	pointer	000022e2
+00402098	pointer	000023f4
+0040209c	pointer	000022d4
+004020b4	undefined *	004011e6
+004020b8	undefined *	004013f2
+004020dc	pointer	00403038
+004020e0	undefined *	00403090
+00402180	ImageBaseOffset32	004016c9
+00402188	undefined4	0x0
+0040218c	undefined4	0x0
+004021ec	undefined *	0040162b
+004021f0	undefined *	0040163e
+004021f4	dword	0x2274
+004021f8	dword	0x0
+004021fc	dword	0x0
+00402200	dword	0x23bc
+00402204	dword	0x2044
+00402208	dword	0x2230
+0040220c	dword	0x0
+00402210	dword	0x0
+00402214	dword	0x2588
+00402218	dword	0x2000
+00402230	dword	0x2558
+00402234	dword	0x2542
+00402238	dword	0x2532
+0040223c	dword	0x2518
+00402240	dword	0x2508
+00402244	dword	0x24f4
+00402248	dword	0x24d6
+0040224c	dword	0x24ba
+00402250	dword	0x24a6
+00402254	dword	0x2492
+00402258	dword	0x2482
+0040225c	dword	0x246c
+00402260	dword	0x244e
+00402264	dword	0x2446
+00402268	dword	0x2430
+0040226c	dword	0x256e
+00402274	dword	0x23d4
+00402278	dword	0x23e2
+0040227c	dword	0x23ea
+00402280	dword	0x23ca
+00402284	dword	0x240e
+00402288	dword	0x2420
+0040228c	dword	0x23a8
+00402290	dword	0x2392
+00402294	dword	0x2380
+00402298	dword	0x2376
+0040229c	dword	0x236a
+004022a0	dword	0x2356
+004022a4	dword	0x2340
+004022a8	dword	0x2332
+004022ac	dword	0x2326
+004022b0	dword	0x231a
+004022b4	dword	0x2312
+004022b8	dword	0x2304
+004022bc	dword	0x22fc
+004022c0	dword	0x22f2
+004022c4	dword	0x22e2
+004022c8	dword	0x23f4
+004022cc	dword	0x22d4
+004022d4	word	0x1c5
+004022d6	TerminatedCString	_amsg_exit
+004022e2	word	0x163
+004022e4	TerminatedCString	__getmainargs
+004022f2	word	0x1dc
+004022f4	TerminatedCString	_cexit
+004022fc	word	0x22a
+004022fe	TerminatedCString	_exit
+00402304	word	0x12d
+00402306	TerminatedCString	_XcptFilter
+00402312	word	0x573
+00402314	TerminatedCString	exit
+0040231a	word	0x164
+0040231c	TerminatedCString	__initenv
+00402326	word	0x2b0
+00402328	TerminatedCString	_initterm
+00402332	word	0x2b1
+00402334	TerminatedCString	_initterm_e
+00402340	word	0x1ec
+00402342	TerminatedCString	_configthreadlocale
+00402356	word	0x1a2
+00402358	TerminatedCString	__setusermatherr
+0040236a	word	0x1eb
+0040236c	TerminatedCString	_commode
+00402376	word	0x245
+00402378	TerminatedCString	_fmode
+00402380	word	0x19f
+00402382	TerminatedCString	__set_app_type
+00402392	word	0x1fb
+00402394	TerminatedCString	_crt_debugger_hook
+004023a8	word	0x102
+004023aa	TerminatedCString	?terminate@@YAXXZ
+004023bc	TerminatedCString	MSVCR100.dll
+004023ca	word	0x48d
+004023cc	TerminatedCString	_unlock
+004023d4	word	0x15b
+004023d6	TerminatedCString	__dllonexit
+004023e2	word	0x323
+004023e4	TerminatedCString	_lock
+004023ea	word	0x3c9
+004023ec	TerminatedCString	_onexit
+004023f4	word	0x221
+004023f6	TerminatedCString	_except_handler4_common
+0040240e	word	0x2b8
+00402410	TerminatedCString	_invoke_watson
+00402420	word	0x1ef
+00402422	TerminatedCString	_controlfp_s
+00402430	word	0x2ec
+00402432	TerminatedCString	InterlockedExchange
+00402446	word	0x4b2
+00402448	TerminatedCString	Sleep
+0040244e	word	0x2e9
+00402450	TerminatedCString	InterlockedCompareExchange
+0040246c	word	0x2d3
+0040246e	TerminatedCString	HeapSetInformation
+00402482	word	0xea
+00402484	TerminatedCString	EncodePointer
+00402492	word	0x4c0
+00402494	TerminatedCString	TerminateProcess
+004024a6	word	0x1c0
+004024a8	TerminatedCString	GetCurrentProcess
+004024ba	word	0x4d3
+004024bc	TerminatedCString	UnhandledExceptionFilter
+004024d6	word	0x4a5
+004024d8	TerminatedCString	SetUnhandledExceptionFilter
+004024f4	word	0x300
+004024f6	TerminatedCString	IsDebuggerPresent
+00402508	word	0xca
+0040250a	TerminatedCString	DecodePointer
+00402518	word	0x3a7
+0040251a	TerminatedCString	QueryPerformanceCounter
+00402532	word	0x293
+00402534	TerminatedCString	GetTickCount
+00402542	word	0x1c5
+00402544	TerminatedCString	GetCurrentThreadId
+00402558	word	0x1c1
+0040255a	TerminatedCString	GetCurrentProcessId
+0040256e	word	0x279
+00402570	TerminatedCString	GetSystemTimeAsFileTime
+00402588	TerminatedCString	KERNEL32.dll
+00403000	undefined4	-0x44bf19b2
+00403004	undefined4	0x44bf19b1
+00403010	undefined4	-0x2
+00403014	undefined4	0x1
+00403018	undefined4	0x0
+0040301c	undefined4	0x0
+00403020	undefined4	0x0
+00403024	undefined4	0x0
+00403030	undefined4	0x0
+00403034	undefined4	0x0
+00403088	undefined4	0x0
+00403148	undefined4	0x0
+00403364	undefined4	0x0
+00403368	undefined4	0x0
+00403370	undefined4	0x0
+00403378	undefined4	0x0
+0040337c	undefined4	0x0
+00403380	undefined4	0x0
+00403384	undefined4	0x0
+00404058	TerminatedCString	<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">\r\n  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">\r\n    <security>\r\n      <requestedPrivileges>\r\n        <requestedExecutionLevel level="asInvoker" uiAccess="false"></requestedExecutionLevel>\r\n      </requestedPrivileges>\r\n    </security>\r\n  </trustInfo>\r\n</assembly>PAPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPAD
+00405008	word	0x3005
+0040500a	word	0x3013
+0040500c	word	0x301d
+0040500e	word	0x3024
+00405010	word	0x302a
+00405012	word	0x302f
+00405014	word	0x3034
+00405016	word	0x3039
+00405018	word	0x303e
+0040501a	word	0x3044
+0040501c	word	0x304c
+0040501e	word	0x3060
+00405020	word	0x306d
+00405022	word	0x307a
+00405024	word	0x308e
+00405026	word	0x3097
+00405028	word	0x30b2
+0040502a	word	0x30bc
+0040502c	word	0x30cf
+0040502e	word	0x30d9
+00405030	word	0x30de
+00405032	word	0x30e3
+00405034	word	0x3105
+00405036	word	0x310a
+00405038	word	0x3113
+0040503a	word	0x3118
+0040503c	word	0x3125
+0040503e	word	0x3136
+00405040	word	0x313c
+00405042	word	0x3143
+00405044	word	0x3157
+00405046	word	0x315c
+00405048	word	0x3162
+0040504a	word	0x316a
+0040504c	word	0x3170
+0040504e	word	0x3176
+00405050	word	0x3183
+00405052	word	0x3189
+00405054	word	0x3192
+00405056	word	0x31b1
+00405058	word	0x31b9
+0040505a	word	0x31c2
+0040505c	word	0x31c8
+0040505e	word	0x31d0
+00405060	word	0x31dc
+00405062	word	0x31ee
+00405064	word	0x31f9
+00405066	word	0x31ff
+00405068	word	0x3211
+0040506a	word	0x3219
+0040506c	word	0x3224
+0040506e	word	0x3230
+00405070	word	0x3236
+00405072	word	0x323f
+00405074	word	0x3245
+00405076	word	0x324a
+00405078	word	0x324f
+0040507a	word	0x3254
+0040507c	word	0x325b
+0040507e	word	0x3261
+00405080	word	0x3273
+00405082	word	0x327b
+00405084	word	0x3281
+00405086	word	0x328d
+00405088	word	0x3298
+0040508a	word	0x32b6
+0040508c	word	0x32bc
+0040508e	word	0x32c2
+00405090	word	0x32c8
+00405092	word	0x32ce
+00405094	word	0x32d4
+00405096	word	0x32db
+00405098	word	0x32e2
+0040509a	word	0x32e9
+0040509c	word	0x32f0
+0040509e	word	0x32f7
+004050a0	word	0x32fe
+004050a2	word	0x3305
+004050a4	word	0x330d
+004050a6	word	0x3315
+004050a8	word	0x331d
+004050aa	word	0x3329
+004050ac	word	0x3332
+004050ae	word	0x3337
+004050b0	word	0x333d
+004050b2	word	0x3347
+004050b4	word	0x3350
+004050b6	word	0x335b
+004050b8	word	0x3367
+004050ba	word	0x336c
+004050bc	word	0x337c
+004050be	word	0x3381
+004050c0	word	0x3387
+004050c2	word	0x338d
+004050c4	word	0x33a3
+004050c6	word	0x33aa
+004050c8	word	0x33f3
+004050ca	word	0x33f9
+004050cc	word	0x3402
+004050ce	word	0x3409
+004050d0	word	0x3414
+004050d2	word	0x341a
+004050d4	word	0x342d
+004050d6	word	0x3442
+004050d8	word	0x344d
+004050da	word	0x3463
+004050dc	word	0x347b
+004050de	word	0x3485
+004050e0	word	0x34c2
+004050e2	word	0x34c7
+004050e4	word	0x34e8
+004050e6	word	0x34ed
+004050e8	word	0x350c
+004050ea	word	0x35a8
+004050ec	word	0x35ad
+004050ee	word	0x35bf
+004050f0	word	0x35dd
+004050f2	word	0x35f1
+004050f4	word	0x35f7
+004050f6	word	0x365e
+004050f8	word	0x3664
+004050fa	word	0x3671
+004050fc	word	0x368e
+004050fe	word	0x36db
+00405100	word	0x36e0
+00405102	word	0x3722
+00405104	word	0x3745
+00405106	word	0x3752
+00405108	word	0x375e
+0040510a	word	0x3766
+0040510c	word	0x376e
+0040510e	word	0x377a
+00405110	word	0x37a3
+00405112	word	0x37ab
+00405114	word	0x37b6
+00405116	word	0x37bc
+00405118	word	0x37c2
+0040511a	word	0x37c8
+0040511c	word	0x37ce
+0040511e	word	0x37d4
+00405120	word	0x37da
+00405122	word	0x37e0
+0040512c	word	0x30a8
+0040512e	word	0x30b4
+00405130	word	0x30b8
+00405132	word	0x30dc
+00405134	word	0x30e0
+00405136	word	0x3124
+00405138	word	0x3128
+0040513a	word	0x31ac
+0040513c	word	0x31b0
+0040513e	word	0x31d0
+00405140	word	0x31ec
+00405142	word	0x31f0
+ffdff000	void *32	00000000
+ffdff004	void *32	00000000
+ffdff008	void *32	00000000
+ffdff00c	void *32	00000000
+ffdff010	void *32	00000000
+ffdff014	void *32	00000000
+ffdff018	void *32	ffdff000
+ffdff01c	void *32	00000000
+ffdff028	void *32	00000000
+ffdff02c	void *32	00000000
+ffdff030	void *32	00000000
+ffdff034	dword	0x0
+ffdff038	dword	0x0
+ffdff03c	void *32	00000000
+ffdff040	void *32	00000000
+ffdff0c0	void *32	00000000
+ffdff0c4	dword	0x0
+ffdff0c8	dword	0x0
+ffdff1a4	dword	0x0
+ffdff1a8	void *32	00000000
+ffdff1ac	uchar[36]	
+ffdff1d0	dword	0x0
+ffdff1d4	dword	0x0
+ffdff6bc	void *32	00000000
+ffdff6c0	dword	0x0
+ffdff6c4	dword	0x0
+ffdff6c8	void *32	00000000
+ffdffbdc	void *32	00000000
+ffdffbe0	void *32	00000000
+ffdffbe4	void *32	00000000
+ffdffbe8	void *32	00000000
+ffdffbec	void *32	00000000
+ffdffbf0	void *32	00000000
+ffdffbf4	dword	0x0
+ffdffc00	wchar16[261]	
+ffdffe0c	void *32	00000000
+ffdfff10	void *32	00000000
+ffdfff14	void *32	00000000
+ffdfff18	void *32	00000000
+ffdfff1c	void *32	00000000
+ffdfff28	dword	0x0
+ffdfff50	GUID	00000000-0000-0000-0000-000000000000
+ffdfff60	void *32	00000000
+ffdfff64	void *32	00000000
+ffdfff68	void *32	00000000
+ffdfff6c	void *32	00000000
+ffdfff70	dword	0x0
+ffdfff74	dword	0x0
+ffdfff78	dword	0x0
+ffdfff7c	void *32	00000000
+ffdfff80	void *32	00000000
+ffdfff84	dword	0x0
+ffdfff88	void *32	00000000
+ffdfff8c	void *32	00000000
+ffdfff90	void *32	00000000
+ffdfff94	void *32	00000000
+ffdfff98	dword	0x0
+ffdfff9c	dword	0x0
+ffdfffa0	void *32	00000000
+ffdfffa4	void *32	00000000
+ffdfffa8	dword	0x0
+ffdfffac	void *32	00000000
+ffdfffb0	void *32	00000000
+ffdfffb4	void *32	00000000
+ffdfffb8	void *32	00000000
+ffdfffbc	void *32	00000000
+ffdfffc0	void *32	00000000
+ffdfffc4	dword	0x0
+ffdfffc8	ushort	0x0
+ffdfffca	ushort	0x0
+ffdfffcc	void *32	00000000
+ffdfffd0	void *32	00000000
+ffdfffd4	void *32	00000000
+ffdfffd8	dword	0x0
+ffdfffe0	void *32	00000000

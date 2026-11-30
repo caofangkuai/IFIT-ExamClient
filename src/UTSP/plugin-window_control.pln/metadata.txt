@@ -1,0 +1,16 @@
+name: window_control.pln
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: a9a9be30342667996947fe7c07789410
+functions_total: 2359
+functions_decompiled: 2237
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-10050fff  r1w0x1  size=327680
+  .rdata  10051000-1005efff  r1w0x0  size=57344
+  .data  1005f000-10064fff  r1w1x0  size=24576
+  .tls  10065000-10065fff  r1w1x0  size=4096
+  .rsrc  10066000-10066fff  r1w0x0  size=4096
+  .reloc  10067000-1006cfff  r1w0x0  size=24576
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

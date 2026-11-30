@@ -1,0 +1,3 @@
+Ordinal_1	10001060
+GetSysBit	10001060
+entry	1000e230

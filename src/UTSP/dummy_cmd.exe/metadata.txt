@@ -1,0 +1,15 @@
+name: dummy_cmd.exe
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 807c8fc5d33fc15608b3c574786b216c
+functions_total: 66
+functions_decompiled: 18
+functions_failed: 0
+memory_blocks:
+  Headers  00400000-004003ff  r1w0x0  size=1024
+  .text  00401000-00401fff  r1w0x1  size=4096
+  .rdata  00402000-00402fff  r1w0x0  size=4096
+  .data  00403000-00403fff  r1w1x0  size=4096
+  .rsrc  00404000-00404fff  r1w0x0  size=4096
+  .reloc  00405000-00405fff  r1w0x0  size=4096
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

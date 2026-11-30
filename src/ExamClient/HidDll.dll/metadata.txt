@@ -1,0 +1,15 @@
+name: HidDll.dll
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 4f502f91098c35b9bbf195e7f3130334
+functions_total: 712
+functions_decompiled: 564
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-10000fff  r1w0x0  size=4096
+  .text  10001000-10033fff  r1w0x1  size=208896
+  .rdata  10034000-10036fff  r1w0x0  size=12288
+  .data  10037000-1003dfff  r1w1x0  size=28672
+  .idata  1003e000-1003efff  r1w1x0  size=4096
+  .reloc  1003f000-10040fff  r1w0x0  size=8192
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

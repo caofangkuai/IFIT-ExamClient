@@ -1,0 +1,17 @@
+name: shell.exe
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 465564e2773f06168a0f5197ea481399
+functions_total: 7141
+functions_decompiled: 6874
+functions_failed: 0
+memory_blocks:
+  Headers  00400000-004003ff  r1w0x0  size=1024
+  .text  00401000-00505fff  r1w0x1  size=1069056
+  .rdata  00506000-0053ffff  r1w0x0  size=237568
+  .data  00540000-00549fff  r1w1x0  size=40960
+  .tls  0054a000-0054afff  r1w1x0  size=4096
+  Shared  0054b000-0054bfff  r1w1x0  size=4096
+  .rsrc  0054c000-005f2fff  r1w0x0  size=684032
+  .reloc  005f3000-00605fff  r1w0x0  size=77824
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

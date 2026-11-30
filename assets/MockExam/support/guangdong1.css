@@ -1,0 +1,19 @@
+﻿
+body
+{
+    font-family:"Times New Roman",verdana, tahoma, helvetica, arial, sans-serif;     
+}
+
+.guidTxt
+{
+    text-indent:32px;
+    font-size:18px;
+    line-height:1.5;
+}
+
+
+.TopicStatement_Tip
+{
+    font-size:16px;    
+    margin-left:-32px;
+    }

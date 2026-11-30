@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<item answertime="90" readtime="" submittime="" preparetime="2">
+  <group>
+    <question app_type="topic">
+      <data name="listenContent" type="txt" duration="6"><![CDATA[]]></data>
+      <data name="modelAudio" type="audio"><![CDATA[sg9t00_pft513139_00.wov]]></data>
+      <data name="content" type="txt"><![CDATA[<div style="text-align:left;font-size:20px">要点：</br>假设你的朋友Jim没有听到这个通知，现在请你将这个通知的内容转述给他。<br/>Jim, we're going on a trip ...</div>]]></data>
+      <data name="contentPic" type="pic"><![CDATA[sg9t00_pft513139_00.jpg]]></data>
+      <answer type="topic"><![CDATA[sg9t00_pft513139_00.ppr]]></answer>
+      <refanswer>
+        <![CDATA[]]>
+      </refanswer>
+    </question>
+  </group>
+</item>

@@ -1,0 +1,14 @@
+name: ut-cache.exe
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 2069311b4ceee2b4b481a5c9951b48b7
+functions_total: 3951
+functions_decompiled: 3753
+functions_failed: 1
+memory_blocks:
+  Headers  00400000-004003ff  r1w0x0  size=1024
+  .text  00401000-004c9fff  r1w0x1  size=823296
+  .rdata  004ca000-00501fff  r1w0x0  size=229376
+  .data  00502000-00516fff  r1w1x0  size=86016
+  .rsrc  00517000-00517fff  r1w0x0  size=4096
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

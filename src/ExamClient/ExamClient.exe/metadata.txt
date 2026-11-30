@@ -1,0 +1,19 @@
+name: ExamClient.exe
+language: x86:LE:32:default / borlanddelphi
+format: Portable Executable (PE)
+md5: 26cd6f3f8734a9e0ba08a129239b4111
+functions_total: 8507
+functions_decompiled: 7237
+functions_failed: 00
+memory_blocks:
+  Headers  00400000-004003ff  r1w0x0  size=1024
+  .text  00401000-0067bfff  r1w0x1  size=2600960
+  .itext  0067c000-0067dfff  r1w0x1  size=8192
+  .data  0067e000-00688fff  r1w1x0  size=45056
+  .bss  00689000-0068efff  r1w1x0  size=24576
+  .idata  0068f000-00693fff  r1w1x0  size=20480
+  .didata  00694000-00694fff  r1w1x0  size=4096
+  .tls  00695000-00695fff  r1w1x0  size=4096
+  .rdata  00696000-00696fff  r1w0x0  size=4096
+  .reloc  00697000-006cafff  r1w0x0  size=212992
+  .rsrc  006cb000-00763fff  r1w0x0  size=626688

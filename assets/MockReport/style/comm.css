@@ -1,0 +1,169 @@
+.exam_box
+{
+    position:relative;
+}
+
+.exam_box .finish
+{
+    text-align: right;
+    /*position: absolute;*/
+    bottom: 10px;
+    width: 98%;
+    margin-bottom: 10px;
+}
+
+/*�Ͳ����Ͷ���*/
+.exam_box input
+{
+    cursor:pointer;    
+}
+
+input.disabled
+{
+    /*background:url(../images/btnGray.gif) no-repeat;*/
+    background-position: -330px 0;
+}
+
+/*--------------added by bingcheng to support xining--------------------*/
+#question div.caption
+{
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+/*----------------------------------------------------------------------*/
+
+/*�Ͳ����Ͷ���*/
+#question div.caption p span
+{
+    cursor: pointer;
+}
+
+#question div.caption p span.cur
+{
+    color:#FF6600;
+}
+
+.btn_usual
+{
+    cursor:pointer;
+}
+
+.dashedBottom
+{
+    border-bottom: 1px dashed #000000;
+    /* line-height:50px; */
+    margin-bottom:10px;
+}
+
+.guidTxt
+{
+    /*text-indent:0px;
+    font-size:16px;
+    line-height:18px;*/
+	text-indent:32px;
+    font-size:18px;
+    line-height:1.5;
+}
+
+.Caption_DiscriptionText
+{
+    font-size:20px;
+}
+
+.exam_box .caption{
+	line-height: 1.5;
+	font-size: 20px;
+	/* font-family:Calibri; */
+}
+
+.exam_box .caption font
+{
+    font-size: 20px;
+	font-family:Calibri;
+    line-height: 30px;
+	width: 30px;
+	padding-right: 0px;
+	text-align: left;
+}
+
+.exam_box .caption p
+{
+    line-height: 55px;
+	font-size: 20px;
+    padding-left: 42px;
+    font-family:Calibri;
+}
+
+.exam_box .words
+{
+   /* line-height: 35px;
+	font-size: 25px;
+	font-family:Calibri;
+    padding-left:32px;*/
+	 line-height: 2;
+    font-size: 24px;
+    /*font-family:Calibri;*/
+    padding-left:32px;
+}
+
+/*
+.exam_box .caption{
+	line-height: 30px;
+	font-size: 20px;
+	font-family:Calibri;
+	}
+	
+.exam_box .caption font{
+	line-height: 30px;
+	font-size: 20px;
+	font-family:Calibri;
+	}
+	
+.exam_box .caption h1{
+	line-height: 30px;
+	font-size: 18px;
+	font-family:Calibri;
+}
+
+.exam_box .caption p{
+	line-height: 30px;
+	font-size: 16px;
+	font-family:Calibri;
+}
+	
+.exam_box .words{
+	line-height: 26px;
+	font-size: 20px;
+	font-family:Calibri;
+}
+/*
+.dashedBoard
+{
+    border: 1px dashed #000000;
+    width: 640px;
+    height: 400px;
+    margin-left: 40px;
+    margin-top: 50px;
+    padding-top: 40px;
+}
+
+.dashedBoard ul {
+    list-style:inside;
+    text-align: left;
+    margin-left: 12%;
+}
+
+.dashedBoard li {
+    list-style: inside;
+}
+
+.dashedBoard .caption {
+    text-align: center;
+}
+
+.dashedBoard .content 
+{
+    text-align: center;
+    margin-top: 40px;
+}
+*/

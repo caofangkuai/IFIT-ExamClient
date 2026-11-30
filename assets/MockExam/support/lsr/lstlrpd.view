@@ -1,0 +1,36 @@
+﻿function view_l_stlrpd(pageIndex,sectionIndex) {
+	var currentAction = Action.getCurrentAction();
+	var viewFlag = String.format("vf_{0}_page{1}", $res("mb:section.name"), pageIndex);
+	if (document.getElementById(viewFlag) !== null) return; //如果当前此页已显示，则忽略
+	var xt_group = $res("xt:group");	
+	var mb_group = $res("mb:group");
+	var viewNode = $("#question").length>0?$("#question"):$(".question_"+sectionIndex+"_"+pageIndex);
+	var vbld = new ViewBuilder(viewNode);
+
+	ShowTitle($res("mb:section>title"),sectionIndex);
+	ShowDescription($res("mb:section>text"),sectionIndex);
+	var needRand = $.trim($res("mb:section.randomChoice")).toLowerCase();
+	needRand = needRand==""?false:eval(needRand);
+	var showABC = $.trim($res("mb:section.showABC")).toLowerCase() == "true" || true;
+
+	//江苏模考第一大题 10个小题分两页显示
+
+	for(var index=0;index<xt_group.question.length;index++)
+	{
+		var isCheckAnswer = false;
+		var questionId = mb_group.question[index].id;
+		var fixStr = String.format("{0}_{1}_{2}", currentAction.itemIndex, currentAction.groupIndex, index);
+		if(typeof(sectionIndex)!="undefined"){
+			fixStr = String.format("_{0}",questionId);
+			isCheckAnswer = true;
+		}
+		var captionId = "question" + fixStr;
+		var choiceName = "c" + fixStr;
+		vbld.Append_Caption(captionId);
+		var caption = $("#" + captionId);
+		vbld.Append_Caption_QuestionText(caption, mb_group.question[index].num, xt_group.question[index].data.getItemByProperty("name", "questionText").data);
+		vbld.Append_Caption_QuestionChoiceMk(caption, questionId, choiceName, xt_group.question[index].choice,needRand,showABC,isCheckAnswer);
+	}
+    vbld.FormatChoice("auto");
+	vbld.Append_ViewPageFlag(viewFlag); //添加显示页标识，用于显示优化
+}

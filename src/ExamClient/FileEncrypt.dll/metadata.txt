@@ -1,0 +1,15 @@
+name: FileEncrypt.dll
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: ca675e2d04e50a7e6e194140f22d4f9a
+functions_total: 992
+functions_decompiled: 913
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-10025fff  r1w0x1  size=151552
+  .rdata  10026000-1002cfff  r1w0x0  size=28672
+  .data  1002d000-10030fff  r1w1x0  size=16384
+  .rsrc  10031000-10031fff  r1w0x0  size=4096
+  .reloc  10032000-10034fff  r1w0x0  size=12288
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

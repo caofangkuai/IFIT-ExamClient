@@ -1,0 +1,16 @@
+name: AUC.exe
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 3c21d231844587705f3b3c7799cec495
+functions_total: 18817
+functions_decompiled: 17971
+functions_failed: 0
+memory_blocks:
+  Headers  00400000-004003ff  r1w0x0  size=1024
+  .text  00401000-006bcfff  r1w0x1  size=2867200
+  .rdata  006bd000-00787fff  r1w0x0  size=831488
+  .data  00788000-007b2fff  r1w1x0  size=176128
+  .tls  007b3000-007bafff  r1w1x0  size=32768
+  .rsrc  007bb000-007effff  r1w0x0  size=217088
+  .reloc  007f0000-00831fff  r1w0x0  size=270336
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

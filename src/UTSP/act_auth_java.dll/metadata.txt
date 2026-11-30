@@ -1,0 +1,16 @@
+name: act_auth_java.dll
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: bed82edb2d79cc333e5f1f27d51e03cc
+functions_total: 5374
+functions_decompiled: 5158
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-10123fff  r1w0x1  size=1191936
+  .rdata  10124000-10171fff  r1w0x0  size=319488
+  .data  10172000-10182fff  r1w1x0  size=69632
+  .tls  10183000-10183fff  r1w1x0  size=4096
+  .rsrc  10184000-10184fff  r1w0x0  size=4096
+  .reloc  10185000-10196fff  r1w0x0  size=73728
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

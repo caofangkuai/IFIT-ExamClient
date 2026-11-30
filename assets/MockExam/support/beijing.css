@@ -1,0 +1,78 @@
+﻿body
+{
+    font-family:"Times New Roman",verdana, tahoma, helvetica, arial, sans-serif;     
+}
+
+.guidTxt
+{
+    text-indent:32px;
+    font-size:18px;
+    line-height:1.5;
+}
+
+.exam_box .words
+{
+    padding-left:45px;
+}
+
+.exam_box .caption font{
+	width: 30px;
+	padding-right: 0px;
+	text-align: left;
+}
+
+.exam_box .caption p
+{
+    padding-left: 0px;
+    font-size: 20px;
+}
+
+.exam_box .words img{
+	padding: 0 20px 0 20px;
+}
+
+.Caption_DiscriptionText
+{
+    font-size:20px;
+}
+
+.Caption_QuestionText
+{
+	padding-left: 32px;
+}
+/*-----------------------按钮样式-------------------------------------*/
+.radio_normal
+{
+    background:url(../images/radio.png) no-repeat 0 0;
+    padding-left:30px;
+}
+
+.radio_checked
+{
+    background:url(../images/radio.png) no-repeat 0 -30px;
+    padding-left:30px;
+}
+
+.radio_btn input[type=radio]
+{
+    display:none;
+}
+
+/*-----------------------试题样式---------------------------------------*/
+.TextReading_Content
+{
+    text-indent:32px;
+}
+
+.TextReading_Tip
+{
+    padding-top:18px;
+    font-size:16px;
+    text-indent:32px;
+}
+
+.TopicStatement_Tip
+{
+    padding-left:32px;
+    font-size:16px;
+}

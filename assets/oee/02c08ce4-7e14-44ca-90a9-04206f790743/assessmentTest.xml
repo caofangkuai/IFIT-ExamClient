@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<assessmentTest xmlns="http://www.imsglobal.org/xsd/imsqti_v2p1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.imsglobal.org/xsd/imsqti_v2p1 http://www.imsglobal.org/xsd/qti/qtiv2p1/imsqti_v2p1.xsd"
+	identifier="CZMK" title="" areaname="环境测试">
+    <stylesheet href="assessmentTest.css" />
+
+	<testPart identifier="LEI" navigationMode="nonlinear" submissionMode="simultaneous" title="">
+        <assessmentSection identifier="LEIA" title="" visible="true">
+            <data name="text" contentType="richText" contentTitle="欢迎指导语文本" contentEditable="true"><![CDATA[欢迎参加环境检查任务]]></data>
+            <data name="instruction" contentType="audio" contentTitle="欢迎指导语音频" contentEditable="true"><![CDATA[ExaminationInstructions2.wov]]></data>
+           
+			<mediaBlock action="display" view="body"><![CDATA[
+			 <div class="test-progress">
+                    <h3><%=segement.dataContent("text")%></h3>
+                    <h4>请考生做好<span class="color-blue">“听音”</span>和<span class="color-blue">“答题”</span>准备</h4>
+                </div>
+            ]]></mediaBlock>
+            <mediaBlock action="play" type="audio/wov" file="instruction" title="听指令" showprogress="true" />
+        </assessmentSection>
+    </testPart>
+	
+	<testPart identifier="RT" navigationMode="nonlinear" submissionMode="simultaneous" title="听后复述">
+        <data name="answerPrompt" contentEditable="false"><![CDATA[OralAnswerPrompt.wov]]></data>
+        <data name="prompt" contentType="audio" contentTitle="题干音频" contentEditable="true"><![CDATA[PartA.wov]]></data>
+        <data name="title" contentType="richText" contentTitle="题干标题" contentEditable="true"><![CDATA[一、听后复述]]></data>
+		<data name="text" contentType="richText" contentTitle="题干文本" contentEditable="true"><![CDATA[验证音频播放、文字和图片展示，以及录音功能]]></data>
+        <assessmentSection identifier="RTS" title="" visible="true" type="oral">
+            <rubricBlock view="title"><![CDATA[
+			  <h2 class="question-title"><%=segement.dataContent("title")%></h2>
+			]]></rubricBlock>
+			 <rubricBlock view="title"><![CDATA[
+			  <h3 class="question-describe"><span><%=segement.dataContent("text")%></span></h3>
+			]]></rubricBlock>
+			 <mediaBlock action="play" type="audio/wov" file="prompt" title="听指令" showprogress="true" />
+
+            <assessmentItemRef identifier="RTSA" title="" href="item.xml" screen="1" >  
+                <questionInteraction type="readChapter">
+                    <responseDeclaration identifier="RTSAA" type="oral" serialNum="1-1-1-1" file="RTSAA.wov" category="topic"></responseDeclaration> 
+                </questionInteraction>
+                <mediaBlock action="display" view="body"><![CDATA[
+				<div class="question-type type-topic">
+				 <%=segement.dataContent("content")%>
+				</div>
+				<img style="-webkit-user-select: none;cursor: default;pointer-events: none;" src='<%=QTIResource.getResourcePath("RTSA\\" + segement.dataContent("contentPic"))%>' />
+				]]></mediaBlock>
+				<mediaBlock action="play" type="audio/wov" file="modelAudio" title="听语音" showprogress="true" />
+				<mediaBlock action="wait" time="2" title="请等待" showprogress="true" />
+                <mediaBlock action="play" type="audio/wov" file="answerPrompt" title="准备录音" showprogress="true" />
+                <mediaBlock action="record" time="90" type="audio/wov" title="正在录音" responseIdentifier="RTSAA" showprogress="true" >
+				    <mediaBlock action="wait" time="90" title="正在录音" data-user="recordCount"  showprogress="true"/>
+					<mediaBlock action="wait" time="60" title="正在录音" data-user="interrupt"  showprogress="false"/>
+				</mediaBlock>
+            </assessmentItemRef>
+        </assessmentSection>
+    </testPart>
+
+	<testPart identifier="RV" navigationMode="nonlinear" submissionMode="simultaneous" title="看视频朗读">
+        <data name="answerPrompt" contentEditable="false"><![CDATA[OralAnswerPrompt.wov]]></data>
+        <data name="prompt" contentType="audio" contentTitle="题干音频" contentEditable="true"><![CDATA[PartB.wov]]></data>
+        <data name="title" contentType="richText" contentTitle="题干标题" contentEditable="true"><![CDATA[二、看视频朗读]]></data>
+		<data name="text" contentType="richText" contentTitle="题干文本" contentEditable="true"><![CDATA[验证视频播放功能及短文展示。]]></data>
+        <assessmentSection identifier="RVR" title="" visible="true" type="oral">
+            <rubricBlock view="title"><![CDATA[
+			  <h2 class="question-title"><%=segement.dataContent("title")%></h2>
+			]]></rubricBlock>
+			 <rubricBlock view="title"><![CDATA[
+			  <h3 class="question-describe"><span><%=segement.dataContent("text")%></span></h3>
+			]]></rubricBlock>
+			 <mediaBlock action="play" type="audio/wov" file="prompt" title="听指令" showprogress="true" />
+
+            <assessmentItemRef identifier="RVRA" title="" href="item.xml" screen="2" >  
+                <questionInteraction type="readChapter">
+                    <responseDeclaration identifier="RVRAA" type="oral" serialNum="2-1-1-1" file="RVRAA.wov" category="read_chapter"></responseDeclaration> 
+                </questionInteraction>
+				<mediaBlock action="display" view="body"><![CDATA[	
+				<video id="modelVideo" volumn="100" width="600px" height="600px" margin-top="50px" " src="">不能播放的视频文件</video> 
+			     ]]></mediaBlock>
+			      <mediaBlock view="modelVideo" action="playvideo" type="video/webm" file="modelVideo" title="播放视频" showprogress="true"   volume="1.0" showDisplay="true" />
+                <mediaBlock action="display" view="body"><![CDATA[
+				<div class="question-type type-topic">
+				 <%=segement.dataContent("content")%>
+				</div>
+				]]></mediaBlock>
+                <mediaBlock action="play" type="audio/wov" file="answerPrompt" title="准备录音" showprogress="true" />
+                <mediaBlock action="record" time="30" type="audio/wov" title="正在录音" responseIdentifier="RVRAA" showprogress="true" >
+				    <mediaBlock action="wait" time="30" title="正在录音" data-user="recordCount"  showprogress="true"/>
+					<mediaBlock action="wait" time="20" title="正在录音" data-user="interrupt"  showprogress="false"/>
+				</mediaBlock>
+            </assessmentItemRef>
+        </assessmentSection>
+    </testPart>
+
+	<testPart identifier="LS" navigationMode="nonlinear" submissionMode="simultaneous" title="选择">
+        <data name="prompt" contentType="audio" contentTitle="题干音频" contentEditable="true"><![CDATA[PartC.wov]]></data>
+        <data name="title" contentType="richText" contentTitle="题干标题" contentEditable="true"><![CDATA[三、选择]]></data>
+		<data name="text" contentType="richText" contentTitle="题干文本" contentEditable="true"><![CDATA[验证选择题文字及图片展示功能。]]></data>
+
+        <assessmentSection identifier="LSR" title="" visible="true">  	
+            <assessmentItemRef identifier="LSRA" title="" href="item.xml" screen="3" sequence="1"  >		
+		        <rubricBlock view="title"><![CDATA[
+				  <h2 class="question-title"><%=segement.dataContent("title")%></h2>
+				]]></rubricBlock>
+				 <rubricBlock view="text"><![CDATA[
+				  <h3 class="question-describe"><span><%=segement.dataContent("text")%></span></h3>
+				]]></rubricBlock>
+			    <mediaBlock action="play" type="audio/wov" file="prompt" title="听指令" showprogress="true" />		
+                <questionInteraction type="mkChoice" shuffle="true" maxChoices="1" optionTitle="true">
+				    <responseDeclaration identifier="LSRAA" cardinality="single" baseType="identifier" type="listen" serialNum="3-1-1-1"></responseDeclaration> 
+                </questionInteraction>
+                <questionInteraction type="mkChoice" shuffle="true" maxChoices="1" optionTitle="true">
+                    <responseDeclaration identifier="LSRAB" cardinality="single" baseType="identifier" type="listen" serialNum="3-1-1-2"></responseDeclaration> 
+                </questionInteraction>
+
+              
+			   <mediaBlock action="wait" time="10" title="阅读题目" showprogress="true" />
+            </assessmentItemRef>
+			     
+        </assessmentSection>
+    </testPart>
+
+</assessmentTest>

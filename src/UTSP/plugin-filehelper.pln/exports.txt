@@ -1,0 +1,10 @@
+Ordinal_1	10003730
+PlnInitiliaze	10003730
+Ordinal_4	100037a0
+PlnUnInitialize	100037a0
+Ordinal_3	100037d0
+PlnSetParam	100037d0
+Ordinal_2	10005290
+PlnOnProcessMessage	10005290
+tls_callback_0	10035200
+entry	1003fe9d

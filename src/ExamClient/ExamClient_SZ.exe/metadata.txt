@@ -1,0 +1,19 @@
+name: ExamClient_SZ.exe
+language: x86:LE:32:default / borlanddelphi
+format: Portable Executable (PE)
+md5: cd062d1359ef2a8567c94782cdc0e8e9
+functions_total: 8443
+functions_decompiled: 7179
+functions_failed: 00
+memory_blocks:
+  Headers  00400000-004003ff  r1w0x0  size=1024
+  .text  00401000-0066dfff  r1w0x1  size=2543616
+  .itext  0066e000-0066ffff  r1w0x1  size=8192
+  .data  00670000-0067afff  r1w1x0  size=45056
+  .bss  0067b000-00680fff  r1w1x0  size=24576
+  .idata  00681000-00685fff  r1w1x0  size=20480
+  .didata  00686000-00686fff  r1w1x0  size=4096
+  .tls  00687000-00687fff  r1w1x0  size=4096
+  .rdata  00688000-00688fff  r1w0x0  size=4096
+  .reloc  00689000-006bbfff  r1w0x0  size=208896
+  .rsrc  006bc000-00745fff  r1w0x0  size=565248

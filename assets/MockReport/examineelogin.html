@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="style/style_exam.css" rel="stylesheet" type="text/css" />
+    <link href="style/comm.css" rel="stylesheet" type="text/css" />
+    <script src="Scripts/common/jquery-1.9.1.min.js" type="text/javascript"></script>
+	  <script src="Scripts/common/async.js" type="text/javascript"></script>
+    <script src="Scripts/common/jquery.tooltip.js" type="text/javascript"></script>
+	  <script src="Scripts/common/Cef.js" type="text/javascript"></script>
+    <script src="Scripts/common/BridgingUtil.js" type="text/javascript"></script>
+    <script src="Scripts/common/Comm.js" type="text/javascript"></script>
+    <script src="Scripts/common/radialIndicator.min.js" type="text/javascript"></script>
+    <style>
+      html, body { height: 100%;overflow: hidden;}
+      .loading-overlay {
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        z-index: 9999;
+      }
+      .spinner {
+        width: 44px;
+        height: 44px;
+        border: 4px solid #e5e7eb;
+        border-top-color: #409eff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .no-report {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column; 
+        align-items: center;
+        justify-content: center;
+        display: none;
+        background: #fff;
+      }
+      .no-report-text {
+        font-size: 20px;
+        font-weight: 600;
+        margin-top: 10px;
+      }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="page-loading">
+        <div class="spinner" aria-label="loading"></div>
+    </div>
+    <div class="no-report" id="default-report">
+      <img src="data:image/png;base64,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" alt="">
+      <p id="default-tip" class="no-report-text">未参加任务，无报告数据</p>
+    </div>
+    <iframe style="display:none;width: 100%;height:100vh;text-align: center;"  ref="iframe" name="buildReportFrame" src="" id="iframe-report" frameborder="no" border="0"></iframe>
+    <script src="Scripts/ExamineeLogin.js" type="text/javascript"></script>
+</body>
+</html>

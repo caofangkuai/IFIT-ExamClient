@@ -1,0 +1,137 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.iflytek.utp.commons.util;
+
+import java.security.Key;
+import java.security.KeyFactory;
+import java.security.KeyPair;
+import java.security.KeyPairGenerator;
+import java.security.NoSuchAlgorithmException;
+import java.security.PrivateKey;
+import java.security.PublicKey;
+import java.security.Signature;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.security.spec.X509EncodedKeySpec;
+import java.util.HashMap;
+import java.util.Map;
+import javax.crypto.Cipher;
+import org.apache.commons.codec.binary.Base64;
+
+public class RSAUtil {
+    public static final String KEY_ALGORITHM = "RSA";
+    public static final String SIGNATURE_ALGORITHM = "MD5withRSA";
+    private static final String PUBLIC_KEY = "RSAPublicKey";
+    private static final String PRIVATE_KEY = "RSAPrivateKey";
+
+    public static byte[] decryptBASE64(String key) {
+        return Base64.decodeBase64(key);
+    }
+
+    public static String encryptBASE64(byte[] bytes) {
+        return Base64.encodeBase64String(bytes);
+    }
+
+    public static String sign(byte[] data, String privateKey) throws Exception {
+        byte[] keyBytes = RSAUtil.decryptBASE64(privateKey);
+        PKCS8EncodedKeySpec pkcs8KeySpec = new PKCS8EncodedKeySpec(keyBytes);
+        KeyFactory keyFactory = KeyFactory.getInstance(KEY_ALGORITHM);
+        PrivateKey priKey = keyFactory.generatePrivate(pkcs8KeySpec);
+        Signature signature = Signature.getInstance(SIGNATURE_ALGORITHM);
+        signature.initSign(priKey);
+        signature.update(data);
+        return RSAUtil.encryptBASE64(signature.sign());
+    }
+
+    public static boolean verify(byte[] data, String publicKey, String sign) throws Exception {
+        byte[] keyBytes = RSAUtil.decryptBASE64(publicKey);
+        X509EncodedKeySpec keySpec = new X509EncodedKeySpec(keyBytes);
+        KeyFactory keyFactory = KeyFactory.getInstance(KEY_ALGORITHM);
+        PublicKey pubKey = keyFactory.generatePublic(keySpec);
+        Signature signature = Signature.getInstance(SIGNATURE_ALGORITHM);
+        signature.initVerify(pubKey);
+        signature.update(data);
+        return signature.verify(RSAUtil.decryptBASE64(sign));
+    }
+
+    public static byte[] decryptByPrivateKey(byte[] data, String key) throws Exception {
+        byte[] keyBytes = RSAUtil.decryptBASE64(key);
+        PKCS8EncodedKeySpec pkcs8KeySpec = new PKCS8EncodedKeySpec(keyBytes);
+        KeyFactory keyFactory = KeyFactory.getInstance(KEY_ALGORITHM);
+        PrivateKey privateKey = keyFactory.generatePrivate(pkcs8KeySpec);
+        Cipher cipher = Cipher.getInstance(keyFactory.getAlgorithm());
+        cipher.init(2, privateKey);
+        return cipher.doFinal(data);
+    }
+
+    public static byte[] decryptByPrivateKey(byte[] data, byte[] key) throws Exception {
+        PKCS8EncodedKeySpec pkcs8KeySpec = new PKCS8EncodedKeySpec(key);
+        KeyFactory keyFactory = KeyFactory.getInstance(KEY_ALGORITHM);
+        PrivateKey privateKey = keyFactory.generatePrivate(pkcs8KeySpec);
+        Cipher cipher = Cipher.getInstance(keyFactory.getAlgorithm());
+        cipher.init(2, privateKey);
+        return cipher.doFinal(data);
+    }
+
+    public static byte[] decryptByPrivateKey(String data, String key) throws Exception {
+        return RSAUtil.decryptByPrivateKey(RSAUtil.decryptBASE64(data), key);
+    }
+
+    public static byte[] decryptByPublicKey(byte[] data, String key) throws Exception {
+        byte[] keyBytes = RSAUtil.decryptBASE64(key);
+        X509EncodedKeySpec x509KeySpec = new X509EncodedKeySpec(keyBytes);
+        KeyFactory keyFactory = KeyFactory.getInstance(KEY_ALGORITHM);
+        PublicKey publicKey = keyFactory.generatePublic(x509KeySpec);
+        Cipher cipher = Cipher.getInstance(keyFactory.getAlgorithm());
+        cipher.init(2, publicKey);
+        return cipher.doFinal(data);
+    }
+
+    public static byte[] encryptByPublicKey(String data, String key) throws Exception {
+        byte[] keyBytes = RSAUtil.decryptBASE64(key);
+        X509EncodedKeySpec x509KeySpec = new X509EncodedKeySpec(keyBytes);
+        KeyFactory keyFactory = KeyFactory.getInstance(KEY_ALGORITHM);
+        PublicKey publicKey = keyFactory.generatePublic(x509KeySpec);
+        Cipher cipher = Cipher.getInstance(keyFactory.getAlgorithm());
+        cipher.init(1, publicKey);
+        return cipher.doFinal(data.getBytes());
+    }
+
+    public static byte[] encryptByPrivateKey(byte[] data, String key) throws Exception {
+        byte[] keyBytes = RSAUtil.decryptBASE64(key);
+        PKCS8EncodedKeySpec pkcs8KeySpec = new PKCS8EncodedKeySpec(keyBytes);
+        KeyFactory keyFactory = KeyFactory.getInstance(KEY_ALGORITHM);
+        PrivateKey privateKey = keyFactory.generatePrivate(pkcs8KeySpec);
+        Cipher cipher = Cipher.getInstance(keyFactory.getAlgorithm());
+        cipher.init(1, privateKey);
+        return cipher.doFinal(data);
+    }
+
+    public static String getPrivateKey(Map<String, Key> keyMap) throws Exception {
+        Key key = keyMap.get(PRIVATE_KEY);
+        return RSAUtil.encryptBASE64(key.getEncoded());
+    }
+
+    public static String getPublicKey(Map<String, Key> keyMap) throws Exception {
+        Key key = keyMap.get(PUBLIC_KEY);
+        return RSAUtil.encryptBASE64(key.getEncoded());
+    }
+
+    public static Map<String, Key> initKey() {
+        KeyPairGenerator keyPairGen = null;
+        try {
+            keyPairGen = KeyPairGenerator.getInstance(KEY_ALGORITHM);
+            keyPairGen.initialize(1024);
+            KeyPair keyPair = keyPairGen.generateKeyPair();
+            HashMap<String, Key> keyMap = new HashMap<String, Key>(2);
+            keyMap.put(PUBLIC_KEY, keyPair.getPublic());
+            keyMap.put(PRIVATE_KEY, keyPair.getPrivate());
+            return keyMap;
+        }
+        catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+            return new HashMap<String, Key>(0);
+        }
+    }
+}
+

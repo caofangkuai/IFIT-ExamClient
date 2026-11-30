@@ -1,0 +1,6 @@
+﻿asynchtrue:SendQuestionIndex(GetQuestionIndex(), Action.ContinueRun);
+asynchtrue:ViewSpecifiedPage(-1,function(){Action.ContinueRun();});
+asynchtrue: SyncWaitTime("Action.ContinueRun", $res("xt:item>readtime"), true);
+asynchtrue: if ($able("xt:question>data[name=modelVideo]")) { ShowStatus(ExamState.PlayVideo);PlayVideo(1.0);} else Action.ContinueRun();
+asynchtrue:ViewSpecifiedPage(-3,function(){Action.ContinueRun();});
+asynchtrue:StartRecord($res("xt:item"));

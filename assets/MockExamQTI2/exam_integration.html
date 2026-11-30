@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>考试流程</title>
+    <link type="text/css" rel="stylesheet" href="static/font/iconfont.css">
+    <!--sass自动生成的css-->
+    <link type="text/css" rel="stylesheet" href="static/css/common.css">
+    <!--研发自定义样式写入此样式表-->
+    <link type="text/css" rel="stylesheet" href="static/css/custom.css">
+    <!--/研发自定义样式写入此样式表-->
+</head>
+
+<body οncοntextmenu="return false;" onselectstart="return false">
+    <div class="wrapper mk-center">
+        <div class="mk-columns">
+            <div id="context" class="mk-content">
+                <!--试题显示主体部分-->
+
+            </div>
+            <!-- 上传答卷 -->
+            <div id="uploading" class="mk-content" style="display: none;">
+                <div class="test-progress">
+                    <h3>
+                        <div class="progress-square">
+                            <div class="shape shape-1"></div>
+                            <div class="shape shape-2"></div>
+                            <div class="shape shape-3"></div>
+                            <div class="shape shape-4"></div>
+                        </div>
+                        答题完成，正在上传数据
+                    </h3>
+                </div>
+            </div>
+            <div class="mk-content" id="uploadsuccess" style="display: none;">
+                <div class="test-progress progress-success">
+                    <h3>答卷上传成功</h3>
+                </div>
+            </div>
+            <div class="mk-content" id="uploadfail" style="display: none;">
+                <div class="test-progress progress-error">
+                    <h3>答卷上传失败</h3>
+                    <h4>请重新上传，若一直失败，请联系监考老师。</h4>
+                </div>
+                <button class="btn-normal btn-primary process-down" id="uploadagainBtn">重新上传</button>
+            </div>
+            <!-- 考生信息 -->
+            <div class="mk-stuInfo">
+                <h4 class="jiHao-tit"><i></i>考生信息<i></i></h4>
+                <div class="login-img">
+                    <img draggable="false" src="static/images/default_user.png" id="stuImg">
+                </div>
+                <p class="stuInfo-item">
+                    <span>姓名</span>
+                    <em id="stuName">李隽逸</em>
+                </p>
+                <p class="stuInfo-item">
+                    <span>准考证号</span>
+                    <em id="stuNum">2020062703</em>
+                </p>
+                <h4 class="jiHao-tit"><i></i>考试机号<i></i></h4>
+                <h3 class="jiHao-num" id="examNum">24</h3>
+                <h4 class="jiHao-tit"><i></i>音量调节<i></i></h4>
+                <!-- 放音 -->
+                <div class="voice-change" id="playVoice">
+                    <i class="iconfont iconlaba"></i>
+                    <div class="voice-progress"><em style="width: 0%;"></em></div>
+                </div>
+                <!-- 录音 -->
+                <div class="voice-change" id="recordVoice">
+                    <i class="iconfont iconmaikefeng"></i>
+                    <div class="voice-progress"><em style="width: 0%;"></em></div>
+                </div>
+            </div>
+        </div>
+        <div class="mk-voice">
+            <!-- footer左侧 -->
+            <div class="voice-l">
+                <!-- 进度状态 -->
+                <label class="voice-status" id="flow_tips"></label>
+                <!-- 通用倒计时 -->
+                <span class="voice-time" id="commonCountDown" style="display: none;"></span>
+                <!-- 录音相关进度 -->
+                <div class="voice-record" id="recordContainer" style="display: none;">
+                    <!-- 波形图 -->
+                    <div class="record-ing" style="display: none;" id="waveCon">
+                        <canvas id="waveform" width="630" height="44"></canvas>
+                    </div>
+                    <!-- 进度条 -->
+                    <div class="record-progress" style="display: none;" id="progressCon">
+                        <em id="progressCell" style="width: 0%;"></em>
+                    </div>
+                    <!-- 录音计时 -->
+                    <span class="voice-time" id="recordCountDown"></span>
+                </div>
+                <!----放音相关-->
+                <div class="voice-loading" id="playContainer" style="display: none;">
+                    
+                </div>
+            </div>
+            <!-- footer右侧 -->
+            <div class="voice-r">
+                <button class="btn-normal" id="btnFinish" style="display: none;">提交本题</button>
+            </div>
+        </div>
+    </div>
+</body>
+<!-- libs -->
+<script src="js/libs/jquery-1.11.1.js" type="text/javascript"></script>
+<script src="js/libs/underscore.js" type="text/javascript"></script>
+<script src="js/libs/async.js" type="text/javascript"></script>
+<script src="js/libs/extension.js" type="text/javascript"></script>
+<script src="js/libs/socket.io.js" type="text/javascript"></script>
+<script src="js/libs/x2js.js" type="text/javascript"></script>
+<!-- <script src="js/libs/base64.js" type="text/javascript"></script> -->
+<!-- cef -->
+<script src="js/cef/shellhelper.js" type="text/javascript"></script>
+<script src="js/cef/sndhelper.js" type="text/javascript"></script>
+<script src="js/cef/filehelper.js" type="text/javascript"></script>
+<script src="js/cef/window_control.js" type="text/javascript"></script>
+<script src="js/cef/httphelper.js" type="text/javascript"></script>
+<script src="js/cef/sevenzip.js" type="text/javascript"></script>
+<script src="js/cef/waveForm.js" type="text/javascript"></script>
+<script src="js/cef/keyboardHook.js" type="text/javascript"></script>
+<!-- qti -->
+<script src="js/qti/qti-res/qti.logger.js" type="text/javascript"></script>
+<script src="js/qti/qti-res/qti.media.js" type="text/javascript"></script>
+<script src="js/qti/qti-res/qti.res.js" type="text/javascript"></script>
+<script src="js/qti/qti-v3.0/qti.action.js" type="text/javascript"></script>
+<script src="js/qti/qti-v3.0/qti.engine.js" type="text/javascript"></script>
+<script src="js/qti/qti-v3.0/qti.parser.js" type="text/javascript"></script>
+<script src="js/qti/qti-v3.0/qti.queue.js" type="text/javascript"></script>
+<script src="js/qti/qti-v3.0/qti.segement.js" type="text/javascript"></script>
+<script src="js/qti/qti-v3.0/qti.analyzer.js" type="text/javascript"></script>
+<!-- modules -->
+<script src="js/exam/exam_base_module.js"></script>
+<script src="js/exam/exam_cefPln_module.js"></script>
+<script src="js/exam/exam_socketCtrl_module.js"></script>
+<script src="js/exam/exam_api_module.js"></script>
+<script src="js/exam/exam_slide_module.js"></script>
+<script src="js/exam/exam_dialog_module.js"></script>
+<script src="js/exam/exam_resource_module.js"></script>
+<script src="js/exam/exam_uploadAnswer_module.js"></script>
+<script src="js/exam/exam_integration_module.js"></script>
+<script src="js/exam/exam_envTest_module.js"></script>
+
+</html>

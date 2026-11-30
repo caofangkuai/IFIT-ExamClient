@@ -1,0 +1,16 @@
+name: shellhelper.pln
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: b241a58a6a627c847543bdc59cc0e648
+functions_total: 13339
+functions_decompiled: 12627
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-10189fff  r1w0x1  size=1609728
+  .rdata  1018a000-101dcfff  r1w0x0  size=339968
+  .data  101dd000-101ecfff  r1w1x0  size=65536
+  .tls  101ed000-101edfff  r1w1x0  size=4096
+  .rsrc  101ee000-101eefff  r1w0x0  size=4096
+  .reloc  101ef000-1021dfff  r1w0x0  size=192512
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

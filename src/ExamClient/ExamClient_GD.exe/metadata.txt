@@ -1,0 +1,19 @@
+name: ExamClient_GD.exe
+language: x86:LE:32:default / borlanddelphi
+format: Portable Executable (PE)
+md5: d49701f0982a19b0d201858ea10a6d14
+functions_total: 8521
+functions_decompiled: 7240
+functions_failed: 00
+memory_blocks:
+  Headers  00400000-004003ff  r1w0x0  size=1024
+  .text  00401000-0067afff  r1w0x1  size=2596864
+  .itext  0067b000-0067cfff  r1w0x1  size=8192
+  .data  0067d000-00687fff  r1w1x0  size=45056
+  .bss  00688000-0068dfff  r1w1x0  size=24576
+  .idata  0068e000-00692fff  r1w1x0  size=20480
+  .didata  00693000-00693fff  r1w1x0  size=4096
+  .tls  00694000-00694fff  r1w1x0  size=4096
+  .rdata  00695000-00695fff  r1w0x0  size=4096
+  .reloc  00696000-006c9fff  r1w0x0  size=212992
+  .rsrc  006ca000-00768fff  r1w0x0  size=651264

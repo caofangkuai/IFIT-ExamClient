@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<item answertime="5" readtime="10" submittime="" preparetime="">
+	<group type="question">
+		<question app_type="choice">
+			<data name="questionText" type="txt"><![CDATA[What color does the man want?  ]]></data>
+			<choice type="txt"><![CDATA[Blue.]]></choice>
+			<choice type="txt"><![CDATA[Brown.]]></choice>
+			<choice type="txt"><![CDATA[Black.]]></choice>
+			<data name="listenContent"><![CDATA[听力原文]]></data>       
+			<answer><![CDATA[1]]></answer>
+			<knowledge><![CDATA[时刻]]></knowledge>
+		</question>
+		<question app_type="choice">
+			<data name="questionText" type="txt"><![CDATA[Where are they going today?]]></data>
+			<choice type="pic"><![CDATA[sg9t00_cqa513139_02_1.jpg]]></choice>
+			<choice type="pic"><![CDATA[sg9t00_cqa513139_02_2.jpg]]></choice>
+			<choice type="pic"><![CDATA[sg9t00_cqa513139_02_3.jpg]]></choice>
+			<data name="listenContent"><![CDATA[听力原文]]></data>       
+			<answer><![CDATA[1]]></answer>
+			<knowledge><![CDATA[时刻]]></knowledge>
+		</question>
+	</group>
+</item>

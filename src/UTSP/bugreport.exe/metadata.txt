@@ -1,0 +1,16 @@
+name: bugreport.exe
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: f15bd853d6e1f469f45d932911c1514e
+functions_total: 14544
+functions_decompiled: 13775
+functions_failed: 0
+memory_blocks:
+  Headers  00400000-004003ff  r1w0x0  size=1024
+  .text  00401000-005ebfff  r1w0x1  size=2011136
+  .rdata  005ec000-00673fff  r1w0x0  size=557056
+  .data  00674000-00692fff  r1w1x0  size=126976
+  .tls  00693000-0069afff  r1w1x0  size=32768
+  .rsrc  0069b000-00722fff  r1w0x0  size=557056
+  .reloc  00723000-00755fff  r1w0x0  size=208896
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

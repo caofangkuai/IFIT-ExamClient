@@ -1,0 +1,16 @@
+name: keyboardHook.pln
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 3b9ccb4b1a0522b6431609e72da95d3c
+functions_total: 1584
+functions_decompiled: 1470
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-10034fff  r1w0x1  size=212992
+  .rdata  10035000-1003ffff  r1w0x0  size=45056
+  .data  10040000-10044fff  r1w1x0  size=20480
+  .tls  10045000-10045fff  r1w1x0  size=4096
+  .rsrc  10046000-10046fff  r1w0x0  size=4096
+  .reloc  10047000-1004cfff  r1w0x0  size=24576
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

@@ -1,0 +1,15 @@
+name: wow_helper.exe
+language: x86:LE:64:default / windows
+format: Portable Executable (PE)
+md5: f251062fad3162a8b84165a35e039b15
+functions_total: 289
+functions_decompiled: 216
+functions_failed: 0
+memory_blocks:
+  Headers  140000000-1400003ff  r1w0x0  size=1024
+  .text  140001000-14000bfff  r1w0x1  size=45056
+  .rdata  14000c000-14000ffff  r1w0x0  size=16384
+  .data  140010000-140012fff  r1w1x0  size=12288
+  .pdata  140013000-140013fff  r1w0x0  size=4096
+  .rsrc  140014000-140014fff  r1w0x0  size=4096
+  tdb  ff00000000-ff0000184f  r1w1x0  size=6224

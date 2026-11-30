@@ -1,0 +1,79 @@
+﻿function view_videoreading(pageIndex) {
+    var currentAction = Action.getCurrentAction();
+    var viewFlag = String.format("vf_{0}_page{1}", $res("mb:section.name"), pageIndex);
+    if (document.getElementById(viewFlag) !== null) return; //如果当前此页已显示，则忽略
+	ShowTitle($res("mb:section>title"));
+	ShowDescription($res("mb:section>text"));	
+    var vbld = new ViewBuilder($("#question"));
+    var category = $res("mb:question.category");
+    var questionText = $res('xt:question>data[name=content].data');
+    var fixStr = String.format("{0}_{1}_{2}", currentAction.itemIndex, currentAction.groupIndex, currentAction.questionIndex);
+    var VIDEO_WIDTH = 700;
+    var VIDEO_HEIGHT = 500;
+    switch (pageIndex) {
+        case -1:
+            {
+                vbld.Append_Video(vbld.getVideoFullName($res("xt:question>data[name=modelVideo].data")), VIDEO_WIDTH, VIDEO_HEIGHT);
+            }
+            break;
+        case -2:
+            {
+                var promptTxt = $res("xt:question>data[name=readText].data");
+                if (promptTxt) {
+                    var promptContent = [];
+                    promptContent.push('<div class="VideoReading_Prompt">');
+                    promptContent.push(promptTxt);
+                    promptContent.push('</div>');
+                    vbld.Append_Text(promptContent.join(''));
+                }
+            }
+            break;
+        case -4:
+            {
+                var promptTxt = $res("xt:question>data[name=prepareText].data");
+                if (promptTxt) {
+                    var promptContent = [];
+                    promptContent.push('<div class="VideoReading_Prompt">');
+                    promptContent.push(promptTxt);
+                    promptContent.push('</div>');
+                    vbld.Append_Text(promptContent.join(''));
+                }
+            }
+            break;
+        case -6:
+            {
+                var promptTxt = $res("xt:question>data[name=answerText].data");
+                if (promptTxt) {
+                    var promptContent = [];
+                    promptContent.push('<div class="VideoReading_Prompt">');
+                    promptContent.push(promptTxt);
+                    promptContent.push('</div>');
+                    vbld.Append_Text(promptContent.join(''));
+                }
+            }
+            break;
+        case -7:
+            {
+                vbld.Append_Video_No_Continue(vbld.getVideoFullName($res("xt:question>data[name=modelVideo].data")), VIDEO_WIDTH, VIDEO_HEIGHT);
+            }
+            break;
+		case 1:
+		break;
+        default:
+            {
+                if (category === "words") {
+                    var arrWords = questionTxt.split('|');
+                    vbld.Append_Words(arrWords);
+                }
+                else {
+                    var htmlContent = [];
+                    htmlContent.push('<div class="VideoReading_Content">');
+                    htmlContent.push(questionText);
+                    htmlContent.push('</div>');
+                    vbld.Append_Text(htmlContent.join(''));
+                }
+            }
+            break;
+    }   
+    vbld.Append_ViewPageFlag(viewFlag); //添加显示页标识，用于显示优化
+}

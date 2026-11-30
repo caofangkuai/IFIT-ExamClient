@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<item answertime="30" readtime="15" submittime="" preparetime="5">
+  <group>
+    <question app_type="read">
+      <data name="content" type="txt"><![CDATA[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A puma, the lion of the Andes. Pumas are usually solitary and secretive. To see a group walking boldly in the open is extremely rare. It's a family, a mother with four cubs. She has just one brief summer in which to teach them their mountain survival techniques. Rearing four cubs to this age is an exceptional feat, but she does have an excellent territory, rich in food and water. Although the cubs are now as large as their mother, they still rely on her for their food.]]></data>
+      <data name="modelVideo" type="video" repeat="1" interval="0"><![CDATA[sg9t00_prb513139_00.webm]]></data>
+      <answer type="read_chapter"><![CDATA[sg9t00_prb513139_00.ppr]]></answer>      
+      <refanswer>
+         <![CDATA[]]>
+      </refanswer>
+    </question>
+  </group>
+</item>

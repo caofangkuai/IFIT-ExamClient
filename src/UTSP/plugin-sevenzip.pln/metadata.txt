@@ -1,0 +1,16 @@
+name: sevenzip.pln
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 73bc3f8a18bbdca6ae97e3e9d2bc3bf0
+functions_total: 3382
+functions_decompiled: 3221
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-10054fff  r1w0x1  size=344064
+  .rdata  10055000-10068fff  r1w0x0  size=81920
+  .data  10069000-10071fff  r1w1x0  size=36864
+  .tls  10072000-10072fff  r1w1x0  size=4096
+  .rsrc  10073000-10073fff  r1w0x0  size=4096
+  .reloc  10074000-1007bfff  r1w0x0  size=32768
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

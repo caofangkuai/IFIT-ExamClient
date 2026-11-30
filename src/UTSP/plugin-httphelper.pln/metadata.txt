@@ -1,0 +1,16 @@
+name: httphelper.pln
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 164f8f635bd33162bc23e0df9ab19010
+functions_total: 5517
+functions_decompiled: 5309
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-10128fff  r1w0x1  size=1212416
+  .rdata  10129000-10176fff  r1w0x0  size=319488
+  .data  10177000-10186fff  r1w1x0  size=65536
+  .tls  10187000-10187fff  r1w1x0  size=4096
+  .rsrc  10188000-10188fff  r1w0x0  size=4096
+  .reloc  10189000-1019bfff  r1w0x0  size=77824
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

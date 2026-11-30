@@ -1,0 +1,6402 @@
+10000080	IMAGE_RICH_HEADER	IMAGE_RICH_HEADER[mask=2303cd9ch, numRecords=11]
+10002506	pointer	10002440
+1000250a	pointer	10002448
+1000250e	pointer	10002450
+10002512	pointer	1000245b
+10002516	pointer	10002463
+1000251a	pointer	10002477
+1000251e	pointer	10002488
+10002522	pointer	100024a0
+10002526	pointer	100024b8
+1000252a	pointer	100024d5
+1000252e	pointer	100024e9
+10002532	pointer	100024f1
+10007401	pointer	10006f62
+10007405	pointer	10006f83
+10007409	pointer	10006ff0
+1000740d	pointer	1000703d
+10007411	pointer	100070a8
+10007415	pointer	100070f2
+10007419	pointer	10007126
+1000741d	pointer	10007134
+10007421	pointer	10007142
+10007425	pointer	10007167
+10007429	pointer	100071ff
+1000742d	pointer	10007227
+10007431	pointer	1000724b
+10007435	pointer	1000726f
+10007439	pointer	10007297
+1000743d	pointer	10007314
+10007441	pointer	10007396
+10007445	pointer	100073be
+10007449	pointer	100073d0
+1000b26a	pointer	1000aedc
+1000b26e	pointer	1000aeee
+1000b272	pointer	1000aeee
+1000b276	pointer	1000aeee
+1000b27a	pointer	1000af08
+1000b27e	pointer	1000af24
+1000b282	pointer	1000af2f
+1000b286	pointer	1000af32
+1000b28a	pointer	1000afb0
+1000b28e	pointer	1000afd6
+1000b292	pointer	1000afed
+1000b296	pointer	1000af08
+1000b29a	pointer	1000af2f
+1000b29e	pointer	1000b23d
+1000b2a2	pointer	1000affd
+1000b2a6	pointer	1000b222
+1000b2aa	pointer	1000b00c
+1000b2ae	pointer	1000b222
+1000b2b2	pointer	1000b018
+1000b2b6	pointer	1000b00c
+1000b2ba	pointer	1000b222
+1000b2be	pointer	1000b021
+1000b2c2	pointer	1000b032
+1000b2c6	pointer	1000b03e
+1000b2ca	pointer	1000b03e
+1000b2ce	pointer	1000aefc
+1000b2d2	pointer	1000aeee
+1000b2d6	pointer	1000aeee
+1000b2da	pointer	1000aef3
+1000b2de	pointer	1000b222
+1000b2e2	pointer	1000b054
+1000b2e6	pointer	1000b06f
+1000b2ea	pointer	1000b07a
+1000b2ee	pointer	1000b084
+1000b2f2	pointer	1000b099
+1000b2f6	pointer	1000b0a3
+1000b2fa	pointer	1000b0a6
+1000b2fe	pointer	1000b0ba
+1000b302	pointer	1000b0c6
+1000b306	pointer	1000aef3
+1000b30a	pointer	1000b0d4
+1000b30e	pointer	1000b0e8
+1000b312	pointer	1000b0e8
+1000b316	pointer	1000b118
+1000b31a	pointer	1000b222
+1000b31e	pointer	1000b11e
+1000b322	pointer	1000b23d
+1000b326	pointer	1000aecc
+1000b32a	pointer	1000aef3
+1000b32e	pointer	1000b222
+1000b332	pointer	1000b118
+1000b336	pointer	1000b12b
+1000b33a	pointer	1000b134
+1000b33e	pointer	1000b11e
+1000b342	pointer	1000b143
+1000b346	pointer	1000b166
+1000b34a	pointer	1000b248
+1000b34e	pointer	1000b248
+1000b352	pointer	1000b248
+1000b356	pointer	1000b248
+1000b35a	pointer	1000b248
+1000b35e	pointer	1000b248
+1000b362	pointer	1000b248
+1000b366	pointer	1000b248
+1000b36a	pointer	1000b248
+1000b36e	pointer	1000b248
+1000b372	pointer	1000b248
+1000b376	pointer	1000b248
+1000b37a	pointer	1000b186
+1000b37e	pointer	1000aecc
+1000b382	pointer	1000af24
+1000b386	pointer	1000b19a
+1000b38a	pointer	1000b1a5
+1000b38e	pointer	1000af2f
+1000b392	pointer	1000b1b1
+1000b396	pointer	1000b222
+1000b39a	pointer	1000b1bf
+1000b39e	pointer	1000b1e9
+1000b3a2	pointer	1000b23d
+1000b3a6	pointer	1000b1f3
+1000b3aa	pointer	1000b20b
+1000b3ae	pointer	1000b11e
+1000b3b2	pointer	1000b222
+1000b3b6	pointer	1000b00c
+1001089f	pointer	1000fb40
+100108a3	pointer	1000ff32
+100108a7	pointer	1001033e
+100108ab	pointer	1001075f
+100108af	pointer	1000fac3
+100108b3	pointer	1000fea3
+100108b7	pointer	100102af
+100108bb	pointer	100106d0
+100108bf	pointer	1000fa34
+100108c3	pointer	1000fe13
+100108c7	pointer	1001021f
+100108cb	pointer	10010641
+100108cf	pointer	1000f9a4
+100108d3	pointer	1000fd84
+100108d7	pointer	10010190
+100108db	pointer	100105b1
+100108df	pointer	1000f915
+100108e3	pointer	1000fcf5
+100108e7	pointer	10010101
+100108eb	pointer	10010522
+100108ef	pointer	1000f886
+100108f3	pointer	1000fc66
+100108f7	pointer	10010072
+100108fb	pointer	10010493
+100108ff	pointer	1000f7f7
+10010903	pointer	1000fbd7
+10010907	pointer	1000ffe3
+1001090b	pointer	10010404
+1001090f	pointer	1000f774
+10010913	pointer	1000fb48
+10010917	pointer	1000ff54
+1001091b	pointer	10010374
+100156c5	pointer	10014e8c
+100156c9	pointer	10014c6e
+100156cd	pointer	10014ca0
+100156d1	pointer	10014cfd
+100156d5	pointer	10014d4a
+100156d9	pointer	10014d56
+100156dd	pointer	10014d9d
+100156e1	pointer	10014ead
+100162b7	pointer	10015a87
+100162bb	pointer	1001587f
+100162bf	pointer	100158b1
+100162c3	pointer	1001590c
+100162c7	pointer	10015958
+100162cb	pointer	10015964
+100162cf	pointer	100159aa
+100162d3	pointer	10015aa9
+1001636c	pointer	10016378
+10016370	pointer	100163a4
+10016374	pointer	100163c8
+100163e8	pointer	1001644b
+100163ec	pointer	10016438
+100163f0	pointer	10016430
+100163f4	pointer	10016428
+100163f8	pointer	10016420
+100163fc	pointer	10016418
+10016400	pointer	10016410
+10016404	pointer	10016408
+10016454	pointer	10016464
+10016458	pointer	1001646c
+1001645c	pointer	10016478
+10016460	pointer	1001648c
+100164f8	pointer	10016504
+100164fc	pointer	10016528
+10016500	pointer	10016550
+10016584	pointer	100165a4
+10016588	pointer	100165ac
+1001658c	pointer	100165b4
+10016590	pointer	100165bc
+10016594	pointer	100165c4
+10016598	pointer	100165cc
+1001659c	pointer	100165d4
+100165a0	pointer	100165e7
+100165f0	pointer	10016600
+100165f4	pointer	10016608
+100165f8	pointer	10016618
+100165fc	pointer	1001662c
+100166dc	pointer	100166e8
+100166e0	pointer	10016714
+100166e4	pointer	10016738
+10016758	pointer	100167bb
+1001675c	pointer	100167a8
+10016760	pointer	100167a0
+10016764	pointer	10016798
+10016768	pointer	10016790
+1001676c	pointer	10016788
+10016770	pointer	10016780
+10016774	pointer	10016778
+100167c4	pointer	100167d4
+100167c8	pointer	100167dc
+100167cc	pointer	100167e8
+100167d0	pointer	100167fc
+10016868	pointer	10016874
+1001686c	pointer	10016898
+10016870	pointer	100168c0
+100168f4	pointer	10016914
+100168f8	pointer	1001691c
+100168fc	pointer	10016924
+10016900	pointer	1001692c
+10016904	pointer	10016934
+10016908	pointer	1001693c
+1001690c	pointer	10016944
+10016910	pointer	10016957
+10016960	pointer	10016970
+10016964	pointer	10016978
+10016968	pointer	10016988
+1001696c	pointer	1001699c
+1001c965	pointer	1001c337
+1001c969	pointer	1001c38b
+1001c96d	pointer	1001c3e1
+1001c971	pointer	1001c414
+1001c975	pointer	1001c459
+1001c979	pointer	1001c491
+1001c97d	pointer	1001c4a5
+1001c981	pointer	1001c500
+1001c985	pointer	1001c4eb
+1001c989	pointer	1001c56a
+1001c98d	pointer	1001c55f
+1001c991	pointer	1001c50e
+1001f000	pointer	000268fa
+1001f004	pointer	000268e8
+1001f008	pointer	000268d6
+1001f00c	pointer	000268c8
+1001f010	pointer	000268ba
+1001f014	pointer	000268aa
+1001f018	pointer	0002689a
+1001f01c	pointer	00026886
+1001f020	pointer	00026878
+1001f028	pointer	000267fc
+1001f02c	pointer	00026808
+1001f030	pointer	0002681a
+1001f034	pointer	00026772
+1001f038	pointer	000267e8
+1001f03c	pointer	000267d6
+1001f040	pointer	000267c0
+1001f044	pointer	000267ac
+1001f048	pointer	00026796
+1001f04c	pointer	000266c4
+1001f050	pointer	00026768
+1001f054	pointer	0002675a
+1001f058	pointer	0002674e
+1001f05c	pointer	00026740
+1001f060	pointer	00026734
+1001f064	pointer	00026724
+1001f068	pointer	00026716
+1001f06c	pointer	00026708
+1001f070	pointer	000266f8
+1001f074	pointer	000266ea
+1001f078	pointer	000266de
+1001f07c	pointer	000266d4
+1001f080	pointer	00026782
+1001f088	pointer	00025dbe
+1001f08c	pointer	00025dd0
+1001f090	pointer	00025ddc
+1001f094	pointer	00025de8
+1001f098	pointer	00025df4
+1001f09c	pointer	00025dfc
+1001f0a0	pointer	00025e0a
+1001f0a4	pointer	00025e1c
+1001f0a8	pointer	00025e28
+1001f0ac	pointer	00025e36
+1001f0b0	pointer	00025e4a
+1001f0b4	pointer	00025e66
+1001f0b8	pointer	00025e84
+1001f0bc	pointer	00025e98
+1001f0c0	pointer	00025eaa
+1001f0c4	pointer	00025eba
+1001f0c8	pointer	00025ec8
+1001f0cc	pointer	00025eda
+1001f0d0	pointer	00025ef0
+1001f0d4	pointer	00025f0a
+1001f0d8	pointer	00025f22
+1001f0dc	pointer	00025f3c
+1001f0e0	pointer	00025f56
+1001f0e4	pointer	00025f64
+1001f0e8	pointer	00025f72
+1001f0ec	pointer	00025f80
+1001f0f0	pointer	00025faa
+1001f0f4	pointer	00025fc4
+1001f0f8	pointer	00025fd4
+1001f0fc	pointer	00025ffc
+1001f100	pointer	00026008
+1001f104	pointer	00026012
+1001f108	pointer	0002601e
+1001f10c	pointer	00026030
+1001f110	pointer	00026042
+1001f114	pointer	00026052
+1001f118	pointer	00026064
+1001f11c	pointer	00026076
+1001f120	pointer	00026088
+1001f124	pointer	00026098
+1001f128	pointer	000260a8
+1001f12c	pointer	000260b8
+1001f130	pointer	000260c8
+1001f134	pointer	000260de
+1001f138	pointer	000260ee
+1001f13c	pointer	00025db2
+1001f140	pointer	00025d9e
+1001f144	pointer	00025d8a
+1001f148	pointer	00025d78
+1001f14c	pointer	00025d6c
+1001f150	pointer	00025d5a
+1001f154	pointer	00025d4a
+1001f158	pointer	00025d3a
+1001f15c	pointer	00025d22
+1001f160	pointer	00025d10
+1001f164	pointer	00025d02
+1001f168	pointer	00025cee
+1001f16c	pointer	00025cd0
+1001f170	pointer	00025cc0
+1001f174	pointer	00025cb4
+1001f178	pointer	00025caa
+1001f17c	pointer	00025c9c
+1001f180	pointer	00025c84
+1001f184	pointer	00025c74
+1001f188	pointer	00025c66
+1001f18c	pointer	00025c5a
+1001f190	pointer	00025c3e
+1001f194	pointer	00025c2e
+1001f198	pointer	00025c1e
+1001f19c	pointer	00025c0e
+1001f1a0	pointer	00025bf6
+1001f1a4	pointer	00025be8
+1001f1a8	pointer	00025bd0
+1001f1ac	pointer	00025bc4
+1001f1b0	pointer	00025bb6
+1001f1b4	pointer	00025b9e
+1001f1b8	pointer	00025b88
+1001f1bc	pointer	00025b78
+1001f1c0	pointer	00025b68
+1001f1c4	pointer	00025b56
+1001f1c8	pointer	00025b48
+1001f1cc	pointer	00025b34
+1001f1d0	pointer	00025b20
+1001f1d4	pointer	00025b0a
+1001f1d8	pointer	00025af2
+1001f1dc	pointer	00025ad8
+1001f1e0	pointer	00025ac2
+1001f1e4	pointer	00025ab6
+1001f1e8	pointer	00025aa4
+1001f1ec	pointer	00025a94
+1001f1f0	pointer	00025a7e
+1001f1f4	pointer	00025a6e
+1001f1f8	pointer	00025a5e
+1001f1fc	pointer	00025a4e
+1001f200	pointer	00025a3c
+1001f204	pointer	00025a26
+1001f208	pointer	00025a10
+1001f20c	pointer	00025a02
+1001f210	pointer	000259f6
+1001f214	pointer	000259e8
+1001f218	pointer	000259da
+1001f21c	pointer	000259ca
+1001f220	pointer	000259b6
+1001f224	pointer	00025f9a
+1001f228	pointer	000259a4
+1001f230	pointer	80000009
+1001f234	pointer	8000000c
+1001f238	pointer	80000008
+1001f240	pointer	00026930
+1001f244	pointer	0002691a
+1001f24c	pointer	000266aa
+1001f250	pointer	0002669c
+1001f254	pointer	00026688
+1001f258	pointer	0002667a
+1001f25c	pointer	00026660
+1001f260	pointer	00026654
+1001f264	pointer	00026648
+1001f268	pointer	0002663a
+1001f26c	pointer	0002662a
+1001f270	pointer	0002661e
+1001f274	pointer	00026612
+1001f278	pointer	00026604
+1001f27c	pointer	000265f8
+1001f280	pointer	000265e2
+1001f284	pointer	000265d4
+1001f288	pointer	000265c4
+1001f28c	pointer	000265b4
+1001f290	pointer	000265a2
+1001f294	pointer	00026580
+1001f298	pointer	00026576
+1001f29c	pointer	00026560
+1001f2a0	pointer	00026550
+1001f2a4	pointer	0002653e
+1001f2a8	pointer	0002652c
+1001f2ac	pointer	0002651c
+1001f2b0	pointer	0002650a
+1001f2b4	pointer	000264f4
+1001f2b8	pointer	000264e2
+1001f2bc	pointer	000264d0
+1001f2c0	pointer	000264c4
+1001f2c4	pointer	000264ba
+1001f2c8	pointer	000264a8
+1001f2cc	pointer	00026498
+1001f2d0	pointer	00026480
+1001f2d4	pointer	00026474
+1001f2d8	pointer	0002645e
+1001f2dc	pointer	0002644a
+1001f2e0	pointer	0002643a
+1001f2e4	pointer	0002642c
+1001f2e8	pointer	00026420
+1001f2ec	pointer	00026410
+1001f2f0	pointer	00026400
+1001f2f4	pointer	0002610a
+1001f2f8	pointer	0002611c
+1001f2fc	pointer	0002612c
+1001f300	pointer	0002613c
+1001f304	pointer	000263f0
+1001f308	pointer	000263e4
+1001f30c	pointer	000263d2
+1001f310	pointer	000263c0
+1001f314	pointer	000263b2
+1001f318	pointer	000263a6
+1001f31c	pointer	0002639e
+1001f320	pointer	0002638c
+1001f324	pointer	0002637e
+1001f328	pointer	00026592
+1001f32c	pointer	0002614e
+1001f330	pointer	0002615e
+1001f334	pointer	0002616c
+1001f338	pointer	0002617c
+1001f33c	pointer	00026188
+1001f340	pointer	00026194
+1001f344	pointer	000261a2
+1001f348	pointer	000261c0
+1001f34c	pointer	000261d6
+1001f350	pointer	000261e6
+1001f354	pointer	000261f6
+1001f358	pointer	00026206
+1001f35c	pointer	00026214
+1001f360	pointer	00026226
+1001f364	pointer	00026238
+1001f368	pointer	0002624c
+1001f36c	pointer	00026260
+1001f370	pointer	0002626e
+1001f374	pointer	00026280
+1001f378	pointer	00026294
+1001f37c	pointer	00026370
+1001f380	pointer	00026364
+1001f384	pointer	00026352
+1001f388	pointer	0002633e
+1001f38c	pointer	0002632a
+1001f390	pointer	00026314
+1001f394	pointer	000262f8
+1001f398	pointer	000262e6
+1001f39c	pointer	000262d0
+1001f3a0	pointer	000262be
+1001f3a4	pointer	000262ae
+1001f3a8	pointer	000262a0
+1001f3b0	pointer	00026844
+1001f3b4	pointer	0002685a
+1001f3b8	pointer	00026834
+1001f3c4	undefined *	1001ead8
+1001f3c8	undefined *	1001eae4
+1001f3cc	undefined *	1001eb88
+1001f3d0	undefined *	1001eac2
+1001f3d4	undefined *	1001ed87
+1001f3d8	undefined *	1001eaf0
+1001f3dc	undefined *	1001eafc
+1001f3e0	undefined *	1001eb08
+1001f3e4	undefined *	1001eb14
+1001f3e8	undefined *	1001eb4e
+1001f3ec	undefined *	1001eb92
+1001f3f0	undefined *	1001eb9e
+1001f3f4	undefined *	1001ebaf
+1001f3f8	undefined *	1001ec17
+1001f3fc	undefined *	1001ec84
+1001f400	undefined *	1001ecee
+1001f404	undefined *	1001ed5b
+1001f408	undefined *	1001ed71
+1001f40c	undefined *	1001ed7c
+1001f410	undefined *	1001eaa0
+1001f41c	undefined *	1000df30
+1001f420	undefined *	10016b4d
+1001f424	undefined *	100185c2
+1001f428	undefined *	1001976b
+1001f474	string	CWinApp
+1001f47c	unicode	Settings
+1001f490	unicode	PreviewPages
+1001f4ac	pointer	1001f474
+1001f4c8	pointer	100027b0
+1001f530	string	DeactivateActCtx
+1001f544	string	ActivateActCtx
+1001f554	string	ReleaseActCtx
+1001f564	string	CreateActCtxW
+1001f574	unicode	KERNEL32
+1001f588	unicode	Software\Microsoft\Windows\CurrentVersion\Policies\Explorer
+1001f600	unicode	NoRun
+1001f60c	unicode	NoDrives
+1001f620	unicode	RestrictRun
+1001f638	unicode	NoNetConnectDisconnect
+1001f668	unicode	NoRecentDocsHistory
+1001f690	unicode	NoClose
+1001f6a0	unicode	Software\Microsoft\Windows\CurrentVersion\Policies\Network
+1001f718	unicode	NoEntireNetwork
+1001f738	unicode	Software\Microsoft\Windows\CurrentVersion\Policies\Comdlg32
+1001f7b0	unicode	NoPlacesBar
+1001f7c8	unicode	NoBackButton
+1001f7e4	unicode	NoFileMru
+1001f800	unicode	ntdll.dll
+1001f814	string	GetSystemDefaultUILanguage
+1001f830	string	GetUserDefaultUILanguage
+1001f84c	unicode	kernel32.dll
+1001f868	unicode	%s%s.dll
+1001f880	pointer	10022f54
+1001f93c	unicode	%s (%s:%d)
+1001f954	unicode	%s (%s:%d)\n%s
+1001f970	unicode	Exception thrown in destructor
+1001f9b0	unicode	f:\dd\vctools\vc7libs\ship\atlmfc\src\mfc\appcore.cpp
+1001fa1c	string	CCmdTarget
+1001fa4c	undefined *	1001fa28
+1001fa50	undefined *	100270ac
+1001fa54	undefined *	100270b0
+1001fa84	undefined *	1001fa58
+1001fa88	undefined *	100270b4
+1001fa8c	undefined *	10022d30
+1001fac8	undefined1	0x6
+1001fac9	undefined1	0xf
+1001faf4	pointer	10022f68
+1001fb08	string	CWinThread
+1001fb14	pointer	1001fb08
+1001fb30	pointer	10022fb0
+1001fbb0	unicode	Software\Classes\
+1001fbd8	unicode	Software\
+1001fbec	string	CObject
+1001fbf4	unicode	Delete
+1001fc04	unicode	NoRemove
+1001fc18	unicode	ForceRemove
+1001fc48	undefined *	1001fc44
+1001fc4c	undefined *	1001fc40
+1001fc50	undefined *	1001fc3c
+1001fc54	undefined *	1001fc38
+1001fc58	undefined *	1001fc30
+1001fc5c	undefined *	1001fc18
+1001fc60	undefined *	1001fc04
+1001fc64	undefined *	1001fbf4
+1001fc68	pointer	1001fbec
+1001fc84	pointer	10022fc4
+1001fc8c	pointer	10023044
+1001fc94	pointer	10023090
+1001fc9c	pointer	100230dc
+1001fca4	pointer	10023128
+1001fcac	unicode	comctl32.dll
+1001fcc8	pointer	10023178
+1001fcd0	unicode	comdlg32.dll
+1001fcec	pointer	100231c8
+1001fcf4	unicode	shell32.dll
+1001fd0c	pointer	10023218
+1001fd14	pointer	10023268
+1001fd1c	pointer	100232b4
+1001fd28	unicode	.INI
+1001fd34	unicode	.HLP
+1001fd40	unicode	.CHM
+1001fd4c	string	NotifyWinEvent
+1001fd5c	unicode	user32.dll
+1001fd74	string	CInvalidArgException
+1001fd8c	string	CNotSupportedException
+1001fda4	string	CMemoryException
+1001fdb8	string	CSimpleException
+1001fdcc	string	CException
+1001fdf4	pointer	1001fdb8
+1001fe10	pointer	1001fda4
+1001fe2c	pointer	1001fd8c
+1001fe48	pointer	1001fd74
+1001fe64	pointer	100232fc
+1001fe80	pointer	10023384
+1001fe9c	pointer	100233d8
+1001feb8	pointer	1002342c
+1001fed4	unicode	software
+1001fef0	string	CGdiObject
+1001ff00	string	CUserException
+1001ff10	string	CResourceException
+1001ff24	pointer	1001ff10
+1001ff40	pointer	1001ff00
+1001ff5c	pointer	1001fefc
+1001ff78	pointer	1001fef0
+1001ff94	pointer	10023480
+1001ffb0	pointer	100234d4
+1001ffcc	pointer	10023528
+1001ffdc	pointer	00000000
+1001ffe0	pointer	10023574
+1002005c	pointer	00000000
+10020060	unicode	f:\dd\vctools\vc7libs\ship\atlmfc\include\afxwin1.inl
+100200cc	string	COleException
+100200dc	pointer	100200cc
+100200f8	pointer	100235c0
+10020114	pointer	10023610
+1002013c	unicode	AfxWnd90su
+10020154	unicode	AfxControlBar90su
+10020178	unicode	AfxMDIFrame90su
+10020198	unicode	AfxFrameOrView90su
+100201c0	unicode	AfxOleControl90su
+100201e4	unicode	AfxOldWndProc423
+10020208	pointer	1001fa9c
+10020210	pointer	1002012c
+1002022c	string	GetMonitorInfoA
+1002023c	string	GetMonitorInfoW
+1002024c	string	EnumDisplayDevicesW
+10020260	string	EnumDisplayMonitors
+10020274	string	MonitorFromPoint
+10020288	string	MonitorFromRect
+10020298	string	MonitorFromWindow
+100202ac	string	GetSystemMetrics
+100202c0	unicode	USER32
+100202d0	string	DISPLAY
+100202d8	unicode	accParent
+100202ec	unicode	accChildCount
+10020308	unicode	accChild
+1002031c	unicode	accName
+1002032c	unicode	accValue
+10020340	unicode	accDescription
+10020360	unicode	accRole
+10020370	unicode	accState
+10020384	unicode	accHelp
+10020394	unicode	accHelpTopic
+100203b0	unicode	accKeyboardShortcut
+100203d8	unicode	accFocus
+100203ec	unicode	accSelection
+10020408	unicode	accDefaultAction
+1002042c	unicode	accSelect
+10020440	unicode	accLocation
+10020458	unicode	accNavigate
+10020470	unicode	accHitTest
+10020488	unicode	accDoDefaultAction
+100204b0	pointer	10023690
+10020524	pointer	100236d8
+10020540	pointer	10023720
+10020680	pointer	10023770
+10020688	pointer	100237bc
+100206bc	string	InitCommonControls
+100206d0	string	InitCommonControlsEx
+100206e8	pointer	10023b7c
+10020700	pointer	10023b68
+10020714	pointer	00000000
+10020718	pointer	10023984
+10020790	pointer	100206ac
+100207ec	string	HtmlHelpW
+100207f8	string	hhctrl.ocx
+10020804	unicode	#32768
+10020818	unicode	f:\dd\vctools\vc7libs\ship\atlmfc\include\afxwin2.inl
+10020884	pointer	100027b0
+10020b60	unicode	commctrl_DragListMsg
+10020b90	unicode	f:\dd\vctools\vc7libs\ship\atlmfc\src\mfc\auxdata.cpp
+10020c00	string	CMapPtrToPtr
+10020c10	pointer	10020c00
+10020c2c	pointer	10023b90
+10020c3c	string	CMenu
+10020c44	pointer	10020c3c
+10020c60	pointer	10023bdc
+10020c78	string	CArchiveException
+10020c8c	pointer	10020c78
+10020ca8	pointer	10023c28
+10020cc4	pointer	00000000
+10020cd4	unicode	%2\CLSID
+10020cec	unicode	%2\Insertable
+10020d10	unicode	%2\protocol\StdFileEditing\verb\0
+10020d60	unicode	%2\protocol\StdFileEditing\server
+10020dac	unicode	CLSID\%1
+10020dc4	unicode	CLSID\%1\ProgID
+10020df0	unicode	CLSID\%1\InprocHandler32
+10020e22	unicode	ole32.dll
+10020e38	unicode	CLSID\%1\LocalServer32
+10020e6c	unicode	CLSID\%1\Verb\0
+10020ea0	unicode	CLSID\%1\Verb\1
+10020ed4	unicode	CLSID\%1\Insertable
+10020f00	unicode	CLSID\%1\AuxUserType\2
+10020f34	unicode	CLSID\%1\AuxUserType\3
+10020f68	unicode	CLSID\%1\DefaultIcon
+10020fa0	unicode	CLSID\%1\MiscStatus
+10020fd0	unicode	CLSID\%1\InProcServer32
+10021008	unicode	CLSID\%1\DocObject
+10021034	unicode	%2\DocObject
+10021054	unicode	CLSID\%1\Printable
+10021080	unicode	CLSID\%1\DefaultExtension
+100210c4	undefined *	10020cc8
+100210c8	undefined *	10020cec
+100210cc	undefined *	10020d10
+100210d0	undefined *	10020dac
+100210d4	undefined *	10020e6c
+100210d8	undefined *	10020ea0
+100210dc	undefined *	10020ed4
+100210e0	undefined *	10020f00
+100210e4	undefined *	10020f34
+100210e8	undefined *	10020fa0
+100210f0	undefined *	10020cc8
+100210f4	undefined *	10020cec
+100210f8	undefined *	10020d10
+100210fc	undefined *	10020dac
+10021100	undefined *	10020e6c
+10021104	undefined *	10020ed4
+10021108	undefined *	10020f00
+1002110c	undefined *	10020f34
+10021110	undefined *	10020fa0
+10021118	undefined *	10020cc8
+1002111c	undefined *	10020cec
+10021120	undefined *	10020d10
+10021124	undefined *	10020dac
+10021128	undefined *	10020e6c
+1002112c	undefined *	10020ea0
+10021130	undefined *	10020ed4
+10021134	undefined *	10020f00
+10021138	undefined *	10020f34
+1002113c	undefined *	10020fa0
+10021140	undefined *	10021008
+10021144	undefined *	10021034
+10021148	undefined *	10021054
+10021150	undefined *	10020cd4
+10021154	undefined *	10020d60
+10021158	undefined *	10020dc4
+1002115c	undefined *	10020df0
+10021160	undefined *	10020e38
+10021164	undefined *	10020f68
+1002116c	undefined *	10020cd4
+10021170	undefined *	10020d60
+10021174	undefined *	10020dc4
+10021178	undefined *	10020fd0
+1002117c	undefined *	10020f68
+10021184	pointer	10020cc8
+10021190	undefined *	10020cd4
+10021194	undefined *	10020dc4
+10021198	undefined *	10020df0
+1002119c	undefined *	10020e38
+100211a0	undefined *	10020f68
+100211a8	pointer	10020cc8
+100211b4	undefined *	10020cd4
+100211b8	undefined *	10020dc4
+100211bc	undefined *	10020df0
+100211c0	undefined *	10020e38
+100211c8	undefined *	10020cd4
+100211cc	undefined *	10020dc4
+100211d0	undefined *	10020fd0
+100211d8	undefined *	10020cd4
+100211dc	undefined *	10020d60
+100211e0	undefined *	10020dc4
+100211e4	undefined *	10020df0
+100211e8	undefined *	10020e38
+100211ec	undefined *	10020f68
+100211f0	undefined *	10021080
+100211f8	undefined *	100210c4
+100211fc	undefined *	10021150
+10021200	undefined *	100210f0
+10021204	undefined *	10021150
+10021208	undefined *	10021184
+1002120c	undefined *	10021190
+10021210	undefined *	100211a8
+10021214	undefined *	100211b4
+10021218	undefined *	10021118
+1002121c	undefined *	100211d8
+10021220	undefined *	100210c4
+10021224	undefined *	1002116c
+10021228	undefined *	100210f0
+1002122c	undefined *	1002116c
+10021230	undefined *	10021184
+10021234	undefined *	10021190
+10021238	undefined *	100211a8
+1002123c	undefined *	100211c8
+10021240	undefined *	10021118
+10021244	undefined *	100211d8
+10021248	string	CByteArray
+10021254	pointer	10023c78
+10021264	pointer	10023cfc
+10021274	string	CObArray
+10021280	pointer	10023d48
+10021298	string	CPtrArray
+100212a4	pointer	10021298
+100212c0	pointer	10023d5c
+100212f0	string	bad allocation
+10021300	pointer	10023da8
+10021308	pointer	00000000
+1002130c	string	CorExitProcess
+1002131c	unicode	mscoree.dll
+10021334	undefined4	-0x1f928c9d
+10021338	undefined4	0x1
+10021354	string	HeapQueryInformation
+1002136c	undefined *	1001124c
+10021370	undefined *	10012554
+10021374	undefined *	10012554
+10021378	pointer	1002afe0
+10021380	string	EncodePointer
+10021390	unicode	KERNEL32.DLL
+100213ac	string	DecodePointer
+100213bc	string	FlsFree
+100213c4	string	FlsSetValue
+100213d0	string	FlsGetValue
+100213dc	string	FlsAlloc
+10021460	string	runtime error 
+10021474	string	TLOSS error\r\n
+10021484	string	SING error\r\n
+10021494	string	DOMAIN error\r\n
+100214a8	string	R6034\r\nAn application has made an attempt to load the C runtime library incorrectly.\nPlease contact the application's support team for more information.\r\n
+10021548	string	R6033\r\n- Attempt to use MSIL code from this assembly during native code initialization\nThis indicates a bug in your application. It is most likely the result of calling an MSIL-compiled (/clr) function from a native constructor or from DllMain.\r\n
+10021640	string	R6032\r\n- not enough space for locale information\r\n
+10021678	string	R6031\r\n- Attempt to initialize the CRT more than once.\nThis indicates a bug in your application.\r\n
+100216dc	string	R6030\r\n- CRT not initialized\r\n
+100216fc	string	R6028\r\n- unable to initialize heap\r\n
+10021724	string	R6027\r\n- not enough space for lowio initialization\r\n
+1002175c	string	R6026\r\n- not enough space for stdio initialization\r\n
+10021794	string	R6025\r\n- pure virtual function call\r\n
+100217bc	string	R6024\r\n- not enough space for _onexit/atexit table\r\n
+100217f4	string	R6019\r\n- unable to open console device\r\n
+10021820	string	R6018\r\n- unexpected heap error\r\n
+10021844	string	R6017\r\n- unexpected multithread lock error\r\n
+10021874	string	R6016\r\n- not enough space for thread data\r\n
+100218a0	string	\r\nThis application has requested the Runtime to terminate it in an unusual way.\nPlease contact the application's support team for more information.\r\n
+10021938	string	R6009\r\n- not enough space for environment\r\n
+10021964	string	R6008\r\n- not enough space for arguments\r\n
+10021990	string	R6002\r\n- floating point support not loaded\r\n
+100219c0	string	Microsoft Visual C++ Runtime Library
+100219f0	string	<program name unknown>
+10021a08	string	Runtime Error!\n\nProgram: 
+10021a24	pointer	10013817
+10021a28	pointer	10023df0
+10021a34	string	bad exception
+10021a44	string	e+000
+10021a5e	string	GAIsProcessorFeaturePresent
+10021a7c	string	KERNEL32
+10021a88	string	SunMonTueWedThuFriSat
+10021aa0	string	JanFebMarAprMayJunJulAugSepOctNovDec
+10021b4c	string	 Complete Object Locator'
+10021b68	string	 Class Hierarchy Descriptor'
+10021b88	string	 Base Class Array'
+10021b9c	string	 Base Class Descriptor at (
+10021bb8	string	 Type Descriptor'
+10021bcc	string	`local static thread guard'
+10021be8	string	`managed vector copy constructor iterator'
+10021c14	string	`vector vbase copy constructor iterator'
+10021c40	string	`vector copy constructor iterator'
+10021c64	string	`dynamic atexit destructor for '
+10021c88	string	`dynamic initializer for '
+10021ca4	string	`eh vector vbase copy constructor iterator'
+10021cd0	string	`eh vector copy constructor iterator'
+10021cf8	string	`managed vector destructor iterator'
+10021d20	string	`managed vector constructor iterator'
+10021d48	string	`placement delete[] closure'
+10021d68	string	`placement delete closure'
+10021d84	string	`omni callsig'
+10021d94	string	 delete[]
+10021da0	string	 new[]
+10021da8	string	`local vftable constructor closure'
+10021dcc	string	`local vftable'
+10021ddc	string	`RTTI
+10021de8	string	`udt returning'
+10021df8	string	`copy constructor closure'
+10021e14	string	`eh vector vbase constructor iterator'
+10021e3c	string	`eh vector destructor iterator'
+10021e5c	string	`eh vector constructor iterator'
+10021e80	string	`virtual displacement map'
+10021e9c	string	`vector vbase constructor iterator'
+10021ec0	string	`vector destructor iterator'
+10021ee0	string	`vector constructor iterator'
+10021f00	string	`scalar deleting destructor'
+10021f20	string	`default constructor closure'
+10021f40	string	`vector deleting destructor'
+10021f60	string	`vbase destructor'
+10021f74	string	`string'
+10021f80	string	`local static guard'
+10021f98	string	`typeof'
+10021fa4	string	`vcall'
+10021fac	string	`vbtable'
+10021fb8	string	`vftable'
+10022040	string	operator
+10022064	string	 delete
+10022074	string	__unaligned
+10022080	string	__restrict
+1002208c	string	__ptr64
+10022094	string	__clrcall
+100220a0	string	__fastcall
+100220ac	string	__thiscall
+100220b8	string	__stdcall
+100220c4	string	__pascal
+100220d0	string	__cdecl
+100220d8	string	__based(
+100220e8	undefined *	100220d8
+100220ec	undefined *	100220d0
+100220f0	undefined *	100220c4
+100220f4	undefined *	100220b8
+100220f8	undefined *	100220ac
+100220fc	undefined *	100220a0
+10022100	undefined *	10022094
+10022104	undefined *	1002208c
+10022108	undefined *	10022080
+1002210c	undefined *	10022074
+10022110	undefined *	10021b4a
+10022114	undefined *	10021bb8
+10022118	undefined *	10021b9c
+1002211c	undefined *	10021b88
+10022120	undefined *	10021b68
+10022124	undefined *	10021b4c
+10022128	undefined *	1002206c
+1002212c	undefined *	10022064
+10022130	undefined *	10021b48
+10022134	undefined *	10022060
+10022138	undefined *	1002205c
+1002213c	undefined *	10022058
+10022140	undefined *	10022054
+10022144	undefined *	10022050
+10022148	undefined *	1002204c
+1002214c	undefined *	10022040
+10022150	undefined *	1002203c
+10022154	undefined *	10022038
+10022158	undefined *	10022034
+1002215c	undefined *	10022030
+10022160	undefined *	1002202c
+10022164	undefined *	10022028
+10022168	undefined *	10022024
+1002216c	undefined *	10022020
+10022170	undefined *	1002201c
+10022174	undefined *	10022018
+10022178	undefined *	10022014
+1002217c	undefined *	10022010
+10022180	undefined *	1002200c
+10022184	undefined *	10022008
+10022188	undefined *	10022004
+1002218c	undefined *	10022000
+10022190	undefined *	10021ffc
+10022194	undefined *	10021ff8
+10022198	undefined *	10021ff4
+1002219c	undefined *	10021ff0
+100221a0	undefined *	10021fec
+100221a4	undefined *	10021fe8
+100221a8	undefined *	10021fe4
+100221ac	undefined *	10021fe0
+100221b0	undefined *	10021fdc
+100221b4	undefined *	10021fd8
+100221b8	undefined *	10021fd4
+100221bc	undefined *	10021fd0
+100221c0	undefined *	10021fcc
+100221c4	undefined *	10021fc8
+100221c8	undefined *	10021fc4
+100221cc	undefined *	10021fb8
+100221d0	undefined *	10021fac
+100221d4	undefined *	10021fa4
+100221d8	undefined *	10021f98
+100221dc	undefined *	10021f80
+100221e0	undefined *	10021f74
+100221e4	undefined *	10021f60
+100221e8	undefined *	10021f40
+100221ec	undefined *	10021f20
+100221f0	undefined *	10021f00
+100221f4	undefined *	10021ee0
+100221f8	undefined *	10021ec0
+100221fc	undefined *	10021e9c
+10022200	undefined *	10021e80
+10022204	undefined *	10021e5c
+10022208	undefined *	10021e3c
+1002220c	undefined *	10021e14
+10022210	undefined *	10021df8
+10022214	undefined *	10021de8
+10022218	undefined *	10021de4
+1002221c	undefined *	10021ddc
+10022220	undefined *	10021dcc
+10022224	undefined *	10021da8
+10022228	undefined *	10021da0
+1002222c	undefined *	10021d94
+10022230	undefined *	10021d84
+10022234	undefined *	10021d68
+10022238	undefined *	10021d48
+1002223c	undefined *	10021d20
+10022240	undefined *	10021cf8
+10022244	undefined *	10021cd0
+10022248	undefined *	10021ca4
+1002224c	undefined *	10021c88
+10022250	undefined *	10021c64
+10022254	undefined *	10021c40
+10022258	undefined *	10021c14
+1002225c	undefined *	10021be8
+10022260	undefined *	10021bcc
+10022264	undefined *	10021b4a
+10022268	string	GetProcessWindowStation
+10022280	string	GetUserObjectInformationA
+1002229c	string	GetLastActivePopup
+100222b0	string	GetActiveWindow
+100222c0	string	MessageBoxA
+100222cc	string	USER32.DLL
+100222d8	pointer	10023e70
+100222e4	string	Unknown exception
+100222f8	unicode	(null)
+10022308	undefined1	0x28
+1002230a	undefined1	0x75
+10022bd8	string	HH:mm:ss
+10022be4	string	dddd, MMMM dd, yyyy
+10022bf8	string	MM/dd/yy
+10022c0c	string	December
+10022c18	string	November
+10022c24	string	October
+10022c2c	string	September
+10022c38	string	August
+10022c50	string	April
+10022c58	string	March
+10022c60	string	February
+10022c6c	string	January
+10022ca4	string	Saturday
+10022cb0	string	Friday
+10022cb8	string	Thursday
+10022cc4	string	Wednesday
+10022cd0	string	Tuesday
+10022cd8	string	Monday
+10022ce0	string	Sunday
+10022d08	string	1#QNAN
+10022d10	string	1#INF
+10022d18	string	1#IND
+10022d20	string	1#SNAN
+10022d28	string	CONOUT$
+10022d40	undefined4	0x0
+10022d44	undefined4	0x0
+10022d48	undefined4	0xc0
+10022d4c	undefined4	0x46000000
+10022d70	TerminatedCString	OLEACC.dll
+10022d94	pointer	10001256
+10022da0	pointer	10023e84
+10022e5c	string	GetNativeSystemInfo
+10022e70	unicode	kernel32
+10023fd0	ImageBaseOffset32	1000e4bd
+10023fd4	ImageBaseOffset32	1000e5c7
+10023fd8	ImageBaseOffset32	100109a0
+10023fdc	ImageBaseOffset32	10016bec
+10023fe0	ImageBaseOffset32	10018b4c
+10023fe4	ImageBaseOffset32	1001e3b1
+10023fe8	ImageBaseOffset32	1001e3d7
+10023fec	ImageBaseOffset32	1001e407
+10023ff0	ImageBaseOffset32	1001e438
+10023ff4	ImageBaseOffset32	1001e460
+10023ff8	ImageBaseOffset32	1001e483
+10023ffc	ImageBaseOffset32	1001e4b7
+10024000	ImageBaseOffset32	1001e4f3
+10024004	ImageBaseOffset32	1001e53c
+10024008	ImageBaseOffset32	1001e564
+1002400c	ImageBaseOffset32	1001e595
+10024010	ImageBaseOffset32	1001e5b8
+10024014	ImageBaseOffset32	1001e604
+10024018	ImageBaseOffset32	1001e61f
+1002401c	ImageBaseOffset32	1001e63a
+10024020	ImageBaseOffset32	1001e665
+10024024	ImageBaseOffset32	1001e6a1
+10024028	ImageBaseOffset32	1001e6bc
+1002402c	ImageBaseOffset32	1001e6df
+10024030	ImageBaseOffset32	1001e70a
+10024034	ImageBaseOffset32	1001e72f
+10024038	ImageBaseOffset32	1001e755
+1002403c	ImageBaseOffset32	1001e785
+10024040	ImageBaseOffset32	1001e7a9
+10024044	ImageBaseOffset32	1001e7d0
+10024048	ImageBaseOffset32	1001e7eb
+1002404c	ImageBaseOffset32	1001e80e
+10024050	ImageBaseOffset32	1001e833
+10024054	ImageBaseOffset32	1001e84e
+10024058	ImageBaseOffset32	1001e874
+1002405c	ImageBaseOffset32	1001e8bc
+10024060	ImageBaseOffset32	1001e8df
+10024064	ImageBaseOffset32	1001e905
+10024068	ImageBaseOffset32	1001e935
+1002406c	ImageBaseOffset32	1001e950
+10024070	ImageBaseOffset32	1001e976
+10024074	ImageBaseOffset32	1001e9ae
+10024078	ImageBaseOffset32	1001e9d4
+1002407c	ImageBaseOffset32	1001e9f8
+10024080	ImageBaseOffset32	1001ea1c
+10024084	ImageBaseOffset32	1001ea49
+10024088	ImageBaseOffset32	1001ea64
+1002408c	ImageBaseOffset32	1001ea7f
+10024094	undefined4	0x0
+10024098	undefined4	0x0
+1002409c	undefined4	0x0
+10024690	undefined *	100246a4
+10024694	undefined *	100246c0
+10024698	undefined *	100246dc
+1002469c	undefined *	100246f8
+100246a0	undefined *	10024714
+10024744	undefined *	10024758
+10024748	undefined *	100246c0
+1002474c	undefined *	100246dc
+10024750	undefined *	100246f8
+10024754	undefined *	10024714
+10024788	undefined *	1002479c
+1002478c	undefined *	100246c0
+10024790	undefined *	100246dc
+10024794	undefined *	100246f8
+10024798	undefined *	10024714
+100247cc	undefined *	100247e0
+100247d0	undefined *	100246c0
+100247d4	undefined *	100246dc
+100247d8	undefined *	100246f8
+100247dc	undefined *	10024714
+1002489c	undefined *	100248ac
+100248a0	undefined *	100246dc
+100248a4	undefined *	100246f8
+100248a8	undefined *	10024714
+10024e14	undefined *	10024e24
+10024e18	undefined *	100246dc
+10024e1c	undefined *	100246f8
+10024e20	undefined *	10024714
+100254fc	ImageBaseOffset32	10025524
+10025500	ImageBaseOffset32	10025508
+10025504	dword	0x0
+10025538	dword	0x0
+10025544	dword	0x2566c
+10025548	dword	0x0
+1002554c	dword	0x0
+10025550	dword	0x260fc
+10025554	dword	0x1f088
+10025558	dword	0x25830
+1002555c	dword	0x0
+10025560	dword	0x0
+10025564	dword	0x266b8
+10025568	dword	0x1f24c
+1002556c	dword	0x2560c
+10025570	dword	0x0
+10025574	dword	0x0
+10025578	dword	0x2682a
+1002557c	dword	0x1f028
+10025580	dword	0x25994
+10025584	dword	0x0
+10025588	dword	0x0
+1002558c	dword	0x2686a
+10025590	dword	0x1f3b0
+10025594	dword	0x255e4
+10025598	dword	0x0
+1002559c	dword	0x0
+100255a0	dword	0x2690c
+100255a4	dword	0x1f000
+100255a8	dword	0x25824
+100255ac	dword	0x0
+100255b0	dword	0x0
+100255b4	dword	0x26944
+100255b8	dword	0x1f240
+100255bc	dword	0x25814
+100255c0	dword	0x0
+100255c4	dword	0x0
+100255c8	dword	0x26950
+100255cc	dword	0x1f230
+100255e4	dword	0x268fa
+100255e8	dword	0x268e8
+100255ec	dword	0x268d6
+100255f0	dword	0x268c8
+100255f4	dword	0x268ba
+100255f8	dword	0x268aa
+100255fc	dword	0x2689a
+10025600	dword	0x26886
+10025604	dword	0x26878
+1002560c	dword	0x267fc
+10025610	dword	0x26808
+10025614	dword	0x2681a
+10025618	dword	0x26772
+1002561c	dword	0x267e8
+10025620	dword	0x267d6
+10025624	dword	0x267c0
+10025628	dword	0x267ac
+1002562c	dword	0x26796
+10025630	dword	0x266c4
+10025634	dword	0x26768
+10025638	dword	0x2675a
+1002563c	dword	0x2674e
+10025640	dword	0x26740
+10025644	dword	0x26734
+10025648	dword	0x26724
+1002564c	dword	0x26716
+10025650	dword	0x26708
+10025654	dword	0x266f8
+10025658	dword	0x266ea
+1002565c	dword	0x266de
+10025660	dword	0x266d4
+10025664	dword	0x26782
+1002566c	dword	0x25dbe
+10025670	dword	0x25dd0
+10025674	dword	0x25ddc
+10025678	dword	0x25de8
+1002567c	dword	0x25df4
+10025680	dword	0x25dfc
+10025684	dword	0x25e0a
+10025688	dword	0x25e1c
+1002568c	dword	0x25e28
+10025690	dword	0x25e36
+10025694	dword	0x25e4a
+10025698	dword	0x25e66
+1002569c	dword	0x25e84
+100256a0	dword	0x25e98
+100256a4	dword	0x25eaa
+100256a8	dword	0x25eba
+100256ac	dword	0x25ec8
+100256b0	dword	0x25eda
+100256b4	dword	0x25ef0
+100256b8	dword	0x25f0a
+100256bc	dword	0x25f22
+100256c0	dword	0x25f3c
+100256c4	dword	0x25f56
+100256c8	dword	0x25f64
+100256cc	dword	0x25f72
+100256d0	dword	0x25f80
+100256d4	dword	0x25faa
+100256d8	dword	0x25fc4
+100256dc	dword	0x25fd4
+100256e0	dword	0x25ffc
+100256e4	dword	0x26008
+100256e8	dword	0x26012
+100256ec	dword	0x2601e
+100256f0	dword	0x26030
+100256f4	dword	0x26042
+100256f8	dword	0x26052
+100256fc	dword	0x26064
+10025700	dword	0x26076
+10025704	dword	0x26088
+10025708	dword	0x26098
+1002570c	dword	0x260a8
+10025710	dword	0x260b8
+10025714	dword	0x260c8
+10025718	dword	0x260de
+1002571c	dword	0x260ee
+10025720	dword	0x25db2
+10025724	dword	0x25d9e
+10025728	dword	0x25d8a
+1002572c	dword	0x25d78
+10025730	dword	0x25d6c
+10025734	dword	0x25d5a
+10025738	dword	0x25d4a
+1002573c	dword	0x25d3a
+10025740	dword	0x25d22
+10025744	dword	0x25d10
+10025748	dword	0x25d02
+1002574c	dword	0x25cee
+10025750	dword	0x25cd0
+10025754	dword	0x25cc0
+10025758	dword	0x25cb4
+1002575c	dword	0x25caa
+10025760	dword	0x25c9c
+10025764	dword	0x25c84
+10025768	dword	0x25c74
+1002576c	dword	0x25c66
+10025770	dword	0x25c5a
+10025774	dword	0x25c3e
+10025778	dword	0x25c2e
+1002577c	dword	0x25c1e
+10025780	dword	0x25c0e
+10025784	dword	0x25bf6
+10025788	dword	0x25be8
+1002578c	dword	0x25bd0
+10025790	dword	0x25bc4
+10025794	dword	0x25bb6
+10025798	dword	0x25b9e
+1002579c	dword	0x25b88
+100257a0	dword	0x25b78
+100257a4	dword	0x25b68
+100257a8	dword	0x25b56
+100257ac	dword	0x25b48
+100257b0	dword	0x25b34
+100257b4	dword	0x25b20
+100257b8	dword	0x25b0a
+100257bc	dword	0x25af2
+100257c0	dword	0x25ad8
+100257c4	dword	0x25ac2
+100257c8	dword	0x25ab6
+100257cc	dword	0x25aa4
+100257d0	dword	0x25a94
+100257d4	dword	0x25a7e
+100257d8	dword	0x25a6e
+100257dc	dword	0x25a5e
+100257e0	dword	0x25a4e
+100257e4	dword	0x25a3c
+100257e8	dword	0x25a26
+100257ec	dword	0x25a10
+100257f0	dword	0x25a02
+100257f4	dword	0x259f6
+100257f8	dword	0x259e8
+100257fc	dword	0x259da
+10025800	dword	0x259ca
+10025804	dword	0x259b6
+10025808	dword	0x25f9a
+1002580c	dword	0x259a4
+10025814	dword	0x80000009
+10025818	dword	0x8000000c
+1002581c	dword	0x80000008
+10025824	dword	0x26930
+10025828	dword	0x2691a
+10025830	dword	0x266aa
+10025834	dword	0x2669c
+10025838	dword	0x26688
+1002583c	dword	0x2667a
+10025840	dword	0x26660
+10025844	dword	0x26654
+10025848	dword	0x26648
+1002584c	dword	0x2663a
+10025850	dword	0x2662a
+10025854	dword	0x2661e
+10025858	dword	0x26612
+1002585c	dword	0x26604
+10025860	dword	0x265f8
+10025864	dword	0x265e2
+10025868	dword	0x265d4
+1002586c	dword	0x265c4
+10025870	dword	0x265b4
+10025874	dword	0x265a2
+10025878	dword	0x26580
+1002587c	dword	0x26576
+10025880	dword	0x26560
+10025884	dword	0x26550
+10025888	dword	0x2653e
+1002588c	dword	0x2652c
+10025890	dword	0x2651c
+10025894	dword	0x2650a
+10025898	dword	0x264f4
+1002589c	dword	0x264e2
+100258a0	dword	0x264d0
+100258a4	dword	0x264c4
+100258a8	dword	0x264ba
+100258ac	dword	0x264a8
+100258b0	dword	0x26498
+100258b4	dword	0x26480
+100258b8	dword	0x26474
+100258bc	dword	0x2645e
+100258c0	dword	0x2644a
+100258c4	dword	0x2643a
+100258c8	dword	0x2642c
+100258cc	dword	0x26420
+100258d0	dword	0x26410
+100258d4	dword	0x26400
+100258d8	dword	0x2610a
+100258dc	dword	0x2611c
+100258e0	dword	0x2612c
+100258e4	dword	0x2613c
+100258e8	dword	0x263f0
+100258ec	dword	0x263e4
+100258f0	dword	0x263d2
+100258f4	dword	0x263c0
+100258f8	dword	0x263b2
+100258fc	dword	0x263a6
+10025900	dword	0x2639e
+10025904	dword	0x2638c
+10025908	dword	0x2637e
+1002590c	dword	0x26592
+10025910	dword	0x2614e
+10025914	dword	0x2615e
+10025918	dword	0x2616c
+1002591c	dword	0x2617c
+10025920	dword	0x26188
+10025924	dword	0x26194
+10025928	dword	0x261a2
+1002592c	dword	0x261c0
+10025930	dword	0x261d6
+10025934	dword	0x261e6
+10025938	dword	0x261f6
+1002593c	dword	0x26206
+10025940	dword	0x26214
+10025944	dword	0x26226
+10025948	dword	0x26238
+1002594c	dword	0x2624c
+10025950	dword	0x26260
+10025954	dword	0x2626e
+10025958	dword	0x26280
+1002595c	dword	0x26294
+10025960	dword	0x26370
+10025964	dword	0x26364
+10025968	dword	0x26352
+1002596c	dword	0x2633e
+10025970	dword	0x2632a
+10025974	dword	0x26314
+10025978	dword	0x262f8
+1002597c	dword	0x262e6
+10025980	dword	0x262d0
+10025984	dword	0x262be
+10025988	dword	0x262ae
+1002598c	dword	0x262a0
+10025994	dword	0x26844
+10025998	dword	0x2685a
+1002599c	dword	0x26834
+100259a4	word	0x220
+100259a6	TerminatedCString	GetProcAddress
+100259b6	word	0x1f9
+100259b8	TerminatedCString	GetModuleHandleW
+100259ca	word	0x249
+100259cc	TerminatedCString	GetSystemInfo
+100259da	word	0x14c
+100259dc	TerminatedCString	FreeLibrary
+100259e8	word	0x285
+100259ea	TerminatedCString	GlobalAlloc
+100259f6	word	0x4aa
+100259f8	TerminatedCString	lstrcmpW
+10025a02	word	0x290
+10025a04	TerminatedCString	GlobalLock
+10025a10	word	0x2bd
+10025a12	TerminatedCString	InterlockedExchange
+10025a26	word	0x47a
+10025a28	TerminatedCString	WideCharToMultiByte
+10025a3c	word	0x420
+10025a3e	TerminatedCString	SizeofResource
+10025a4e	word	0x307
+10025a50	TerminatedCString	LockResource
+10025a5e	word	0x2f6
+10025a60	TerminatedCString	LoadResource
+10025a6e	word	0x139
+10025a70	TerminatedCString	FindResourceW
+10025a7e	word	0x31a
+10025a80	TerminatedCString	MultiByteToWideChar
+10025a94	word	0x2f4
+10025a96	TerminatedCString	LoadLibraryW
+10025aa4	word	0x1ea
+10025aa6	TerminatedCString	GetLocaleInfoW
+10025ab6	word	0x4a9
+10025ab8	TerminatedCString	lstrcmpA
+10025ac2	word	0x1f5
+10025ac4	TerminatedCString	GetModuleFileNameW
+10025ad8	word	0xe9
+10025ada	TerminatedCString	EnumResourceLanguagesW
+10025af2	word	0x5a
+10025af4	TerminatedCString	ConvertDefaultLocale
+10025b0a	word	0x1ad
+10025b0c	TerminatedCString	GetCurrentThreadId
+10025b20	word	0x1ac
+10025b22	TerminatedCString	GetCurrentThread
+10025b34	word	0x287
+10025b36	TerminatedCString	GlobalDeleteAtom
+10025b48	word	0x43
+10025b4a	TerminatedCString	CloseHandle
+10025b56	word	0x284
+10025b58	TerminatedCString	GlobalAddAtomW
+10025b68	word	0x3ec
+10025b6a	TerminatedCString	SetLastError
+10025b78	word	0x1e6
+10025b7a	TerminatedCString	GetLastError
+10025b88	word	0x1aa
+10025b8a	TerminatedCString	GetCurrentProcessId
+10025b9e	word	0x2bc
+10025ba0	TerminatedCString	InterlockedDecrement
+10025bb6	word	0x2f9
+10025bb8	TerminatedCString	LocalAlloc
+10025bc4	word	0x2fd
+10025bc6	TerminatedCString	LocalFree
+10025bd0	word	0x2ef
+10025bd2	TerminatedCString	LeaveCriticalSection
+10025be8	word	0x434
+10025bea	TerminatedCString	TlsGetValue
+10025bf6	word	0xd9
+10025bf8	TerminatedCString	EnterCriticalSection
+10025c0e	word	0x293
+10025c10	TerminatedCString	GlobalReAlloc
+10025c1e	word	0x297
+10025c20	TerminatedCString	GlobalUnlock
+10025c2e	word	0x28f
+10025c30	TerminatedCString	GlobalHandle
+10025c3e	word	0x2b4
+10025c40	TerminatedCString	InitializeCriticalSection
+10025c5a	word	0x432
+10025c5c	TerminatedCString	TlsAlloc
+10025c66	word	0x435
+10025c68	TerminatedCString	TlsSetValue
+10025c74	word	0x300
+10025c76	TerminatedCString	LocalReAlloc
+10025c84	word	0xbe
+10025c86	TerminatedCString	DeleteCriticalSection
+10025c9c	word	0x28c
+10025c9e	TerminatedCString	GlobalFree
+10025caa	word	0x433
+10025cac	TerminatedCString	TlsFree
+10025cb4	word	0x4b6
+10025cb6	TerminatedCString	lstrlenW
+10025cc0	word	0x3d2
+10025cc2	TerminatedCString	SetErrorMode
+10025cd0	word	0x493
+10025cd2	TerminatedCString	WritePrivateProfileStringW
+10025cee	word	0x1f6
+10025cf0	TerminatedCString	GetModuleHandleA
+10025d02	word	0x28b
+10025d04	TerminatedCString	GlobalFlags
+10025d10	word	0x148
+10025d12	TerminatedCString	FormatMessageW
+10025d22	word	0x2c0
+10025d24	TerminatedCString	InterlockedIncrement
+10025d3a	word	0x275
+10025d3c	TerminatedCString	GetVersionExA
+10025d4a	word	0x2f1
+10025d4c	TerminatedCString	LoadLibraryA
+10025d5a	word	0x289
+10025d5c	TerminatedCString	GlobalFindAtomW
+10025d6c	word	0x48d
+10025d6e	TerminatedCString	WriteFile
+10025d78	word	0x3df
+10025d7a	TerminatedCString	SetFilePointer
+10025d8a	word	0x141
+10025d8c	TerminatedCString	FlushFileBuffers
+10025d9e	word	0x1a9
+10025da0	TerminatedCString	GetCurrentProcess
+10025db2	word	0x4b5
+10025db4	TerminatedCString	lstrlenA
+10025dbe	word	0x16f
+10025dc0	TerminatedCString	GetCommandLineA
+10025dd0	word	0x29d
+10025dd2	TerminatedCString	HeapAlloc
+10025ddc	word	0x2a1
+10025dde	TerminatedCString	HeapFree
+10025de8	word	0x392
+10025dea	TerminatedCString	RtlUnwind
+10025df4	word	0x421
+10025df6	TerminatedCString	Sleep
+10025dfc	word	0x104
+10025dfe	TerminatedCString	ExitProcess
+10025e0a	word	0x35a
+10025e0c	TerminatedCString	RaiseException
+10025e1c	word	0x2a6
+10025e1e	TerminatedCString	HeapSize
+10025e28	word	0x2a4
+10025e2a	TerminatedCString	HeapReAlloc
+10025e36	word	0x42d
+10025e38	TerminatedCString	TerminateProcess
+10025e4a	word	0x43e
+10025e4c	TerminatedCString	UnhandledExceptionFilter
+10025e66	word	0x415
+10025e68	TerminatedCString	SetUnhandledExceptionFilter
+10025e84	word	0x2d1
+10025e86	TerminatedCString	IsDebuggerPresent
+10025e98	word	0x3e8
+10025e9a	TerminatedCString	SetHandleCount
+10025eaa	word	0x23b
+10025eac	TerminatedCString	GetStdHandle
+10025eba	word	0x1d7
+10025ebc	TerminatedCString	GetFileType
+10025ec8	word	0x239
+10025eca	TerminatedCString	GetStartupInfoA
+10025eda	word	0x1f4
+10025edc	TerminatedCString	GetModuleFileNameA
+10025ef0	word	0x14a
+10025ef2	TerminatedCString	FreeEnvironmentStringsA
+10025f0a	word	0x1bf
+10025f0c	TerminatedCString	GetEnvironmentStrings
+10025f22	word	0x14b
+10025f24	TerminatedCString	FreeEnvironmentStringsW
+10025f3c	word	0x1c1
+10025f3e	TerminatedCString	GetEnvironmentStringsW
+10025f56	word	0x29f
+10025f58	TerminatedCString	HeapCreate
+10025f64	word	0x2a0
+10025f66	TerminatedCString	HeapDestroy
+10025f72	word	0x457
+10025f74	TerminatedCString	VirtualFree
+10025f80	word	0x354
+10025f82	TerminatedCString	QueryPerformanceCounter
+10025f9a	word	0x266
+10025f9c	TerminatedCString	GetTickCount
+10025faa	word	0x24f
+10025fac	TerminatedCString	GetSystemTimeAsFileTime
+10025fc4	word	0x454
+10025fc6	TerminatedCString	VirtualAlloc
+10025fd4	word	0x2b5
+10025fd6	TerminatedCString	InitializeCriticalSectionAndSpinCount
+10025ffc	word	0x15b
+10025ffe	TerminatedCString	GetCPInfo
+10026008	word	0x152
+1002600a	TerminatedCString	GetACP
+10026012	word	0x213
+10026014	TerminatedCString	GetOEMCP
+1002601e	word	0x2db
+10026020	TerminatedCString	IsValidCodePage
+10026030	word	0x1e8
+10026032	TerminatedCString	GetLocaleInfoA
+10026042	word	0x183
+10026044	TerminatedCString	GetConsoleCP
+10026052	word	0x195
+10026054	TerminatedCString	GetConsoleMode
+10026064	word	0x23d
+10026066	TerminatedCString	GetStringTypeA
+10026076	word	0x240
+10026078	TerminatedCString	GetStringTypeW
+10026088	word	0x2e1
+1002608a	TerminatedCString	LCMapStringA
+10026098	word	0x2e3
+1002609a	TerminatedCString	LCMapStringW
+100260a8	word	0x3fc
+100260aa	TerminatedCString	SetStdHandle
+100260b8	word	0x482
+100260ba	TerminatedCString	WriteConsoleA
+100260c8	word	0x199
+100260ca	TerminatedCString	GetConsoleOutputCP
+100260de	word	0x48c
+100260e0	TerminatedCString	WriteConsoleW
+100260ee	word	0x78
+100260f0	TerminatedCString	CreateFileA
+100260fc	TerminatedCString	KERNEL32.dll
+1002610a	word	0x220
+1002610c	TerminatedCString	PostQuitMessage
+1002611c	word	0x21f
+1002611e	TerminatedCString	PostMessageW
+1002612c	word	0x3d
+1002612e	TerminatedCString	CheckMenuItem
+1002613c	word	0xcf
+1002613e	TerminatedCString	EnableMenuItem
+1002614e	word	0x147
+10026150	TerminatedCString	GetMenuState
+1002615e	word	0x201
+10026160	TerminatedCString	ModifyMenuW
+1002616c	word	0x263
+1002616e	TerminatedCString	SendMessageW
+1002617c	word	0x155
+1002617e	TerminatedCString	GetParent
+10026188	word	0x124
+1002618a	TerminatedCString	GetFocus
+10026194	word	0x1d1
+10026196	TerminatedCString	LoadBitmapW
+100261a2	word	0x13e
+100261a4	TerminatedCString	GetMenuCheckMarkDimensions
+100261c0	word	0x283
+100261c2	TerminatedCString	SetMenuItemBitmaps
+100261d6	word	0x2f2
+100261d8	TerminatedCString	ValidateRect
+100261e6	word	0x119
+100261e8	TerminatedCString	GetCursorPos
+100261f6	word	0x21c
+100261f8	TerminatedCString	PeekMessageW
+10026206	word	0x131
+10026208	TerminatedCString	GetKeyState
+10026214	word	0x1ca
+10026216	TerminatedCString	IsWindowVisible
+10026226	word	0xf9
+10026228	TerminatedCString	GetActiveWindow
+10026238	word	0xa9
+1002623a	TerminatedCString	DispatchMessageW
+1002624c	word	0x2d5
+1002624e	TerminatedCString	TranslateMessage
+10026260	word	0x14e
+10026262	TerminatedCString	GetMessageW
+1002626e	word	0x1b
+10026270	TerminatedCString	CallNextHookEx
+10026280	word	0x2b0
+10026282	TerminatedCString	SetWindowsHookExW
+10026294	word	0x270
+10026296	TerminatedCString	SetCursor
+100262a0	word	0x1ff
+100262a2	TerminatedCString	MessageBoxW
+100262ae	word	0xd1
+100262b0	TerminatedCString	EnableWindow
+100262be	word	0x1c6
+100262c0	TerminatedCString	IsWindowEnabled
+100262d0	word	0x138
+100262d2	TerminatedCString	GetLastActivePopup
+100262e6	word	0x182
+100262e8	TerminatedCString	GetWindowLongW
+100262f8	word	0x190
+100262fa	TerminatedCString	GetWindowThreadProcessId
+10026314	word	0x2d9
+10026316	TerminatedCString	UnhookWindowsHookEx
+1002632a	word	0x2df
+1002632c	TerminatedCString	UnregisterClassW
+1002633e	word	0x142
+10026340	TerminatedCString	GetMenuItemCount
+10026352	word	0x2c7
+10026354	TerminatedCString	TabbedTextOutW
+10026364	word	0xc8
+10026366	TerminatedCString	DrawTextW
+10026370	word	0xc7
+10026372	TerminatedCString	DrawTextExW
+1002637e	word	0x194
+10026380	TerminatedCString	GrayStringW
+1002638c	word	0x45
+1002638e	TerminatedCString	ClientToScreen
+1002639e	word	0x11a
+100263a0	TerminatedCString	GetDC
+100263a6	word	0x24c
+100263a8	TerminatedCString	ReleaseDC
+100263b2	word	0x16c
+100263b4	TerminatedCString	GetSysColor
+100263c0	word	0x2ac
+100263c2	TerminatedCString	SetWindowTextW
+100263d2	word	0x18f
+100263d4	TerminatedCString	GetWindowTextW
+100263e4	word	0x229
+100263e6	TerminatedCString	PtInRect
+100263f0	word	0x10b
+100263f2	TerminatedCString	GetClassNameW
+10026400	word	0x188
+10026402	TerminatedCString	GetWindowRect
+10026410	word	0x11e
+10026412	TerminatedCString	GetDlgCtrlID
+10026420	word	0x17d
+10026422	TerminatedCString	GetWindow
+1002642c	word	0x16b
+1002642e	TerminatedCString	GetSubMenu
+1002643a	word	0x143
+1002643c	TerminatedCString	GetMenuItemID
+1002644a	word	0x16f
+1002644c	TerminatedCString	GetSystemMetrics
+1002645e	word	0x187
+10026460	TerminatedCString	GetWindowPlacement
+10026474	word	0x1bd
+10026476	TerminatedCString	IsIconic
+10026480	word	0x2c4
+10026482	TerminatedCString	SystemParametersInfoA
+10026498	word	0x2a7
+1002649a	TerminatedCString	SetWindowPos
+100264a8	word	0x2a5
+100264aa	TerminatedCString	SetWindowLongW
+100264ba	word	0x13c
+100264bc	TerminatedCString	GetMenu
+100264c4	word	0x4f
+100264c6	TerminatedCString	CopyRect
+100264d0	word	0x1d
+100264d2	TerminatedCString	CallWindowProcW
+100264e2	word	0x96
+100264e4	TerminatedCString	DefWindowProcW
+100264f4	word	0x3
+100264f6	TerminatedCString	AdjustWindowRectEx
+1002650a	word	0x236
+1002650c	TerminatedCString	RegisterClassW
+1002651c	word	0x107
+1002651e	TerminatedCString	GetClassInfoW
+1002652c	word	0x106
+1002652e	TerminatedCString	GetClassInfoExW
+1002653e	word	0x68
+10026540	TerminatedCString	CreateWindowExW
+10026550	word	0x10d
+10026552	TerminatedCString	GetClientRect
+10026560	word	0x27a
+10026562	TerminatedCString	SetForegroundWindow
+10026576	word	0x27f
+10026578	TerminatedCString	SetMenu
+10026580	word	0x1f3
+10026582	TerminatedCString	MapWindowPoints
+10026592	word	0x14c
+10026594	TerminatedCString	GetMessagePos
+100265a2	word	0x14d
+100265a4	TerminatedCString	GetMessageTime
+100265b4	word	0xa0
+100265b6	TerminatedCString	DestroyWindow
+100265c4	word	0x175
+100265c6	TerminatedCString	GetTopWindow
+100265d4	word	0x11f
+100265d6	TerminatedCString	GetDlgItem
+100265e2	word	0x125
+100265e4	TerminatedCString	GetForegroundWindow
+100265f8	word	0x1c5
+100265fa	TerminatedCString	IsWindow
+10026604	word	0x250
+10026606	TerminatedCString	RemovePropW
+10026612	word	0x15c
+10026614	TerminatedCString	GetPropW
+1002661e	word	0x290
+10026620	TerminatedCString	SetPropW
+1002662a	word	0x109
+1002662c	TerminatedCString	GetClassLongW
+1002663a	word	0x101
+1002663c	TerminatedCString	GetCapture
+10026648	word	0x300
+1002664a	TerminatedCString	WinHelpW
+10026654	word	0x1d7
+10026656	TerminatedCString	LoadIconW
+10026660	word	0x24a
+10026662	TerminatedCString	RegisterWindowMessageW
+1002667a	word	0x2b8
+1002667c	TerminatedCString	ShowWindow
+10026688	word	0x16d
+1002668a	TerminatedCString	GetSysColorBrush
+1002669c	word	0x1d5
+1002669e	TerminatedCString	LoadCursorW
+100266aa	word	0x9e
+100266ac	TerminatedCString	DestroyMenu
+100266b8	TerminatedCString	USER32.dll
+100266c4	word	0x28
+100266c6	TerminatedCString	CreateBitmap
+100266d4	word	0x257
+100266d6	TerminatedCString	SaveDC
+100266de	word	0x250
+100266e0	TerminatedCString	RestoreDC
+100266ea	word	0x265
+100266ec	TerminatedCString	SetBkColor
+100266f8	word	0x28d
+100266fa	TerminatedCString	SetTextColor
+10026708	word	0x27b
+1002670a	TerminatedCString	SetMapMode
+10026716	word	0x1aa
+10026718	TerminatedCString	GetClipBox
+10026724	word	0xd0
+10026726	TerminatedCString	DeleteObject
+10026734	word	0x241
+10026736	TerminatedCString	PtVisible
+10026740	word	0x245
+10026742	TerminatedCString	RectVisible
+1002674e	word	0x2a0
+10026750	TerminatedCString	TextOutW
+1002675a	word	0x123
+1002675c	TerminatedCString	ExtTextOutW
+10026768	word	0x119
+1002676a	TerminatedCString	Escape
+10026772	word	0x25e
+10026774	TerminatedCString	SelectObject
+10026782	word	0x290
+10026784	TerminatedCString	SetViewportOrgEx
+10026796	word	0x225
+10026798	TerminatedCString	OffsetViewportOrgEx
+100267ac	word	0x28f
+100267ae	TerminatedCString	SetViewportExtEx
+100267c0	word	0x258
+100267c2	TerminatedCString	ScaleViewportExtEx
+100267d6	word	0x293
+100267d8	TerminatedCString	SetWindowExtEx
+100267e8	word	0x259
+100267ea	TerminatedCString	ScaleWindowExtEx
+100267fc	word	0xcd
+100267fe	TerminatedCString	DeleteDC
+10026808	word	0x1f4
+1002680a	TerminatedCString	GetStockObject
+1002681a	word	0x1b5
+1002681c	TerminatedCString	GetDeviceCaps
+1002682a	TerminatedCString	GDI32.dll
+10026834	word	0x1d
+10026836	TerminatedCString	ClosePrinter
+10026844	word	0x4e
+10026846	TerminatedCString	DocumentPropertiesW
+1002685a	word	0x8f
+1002685c	TerminatedCString	OpenPrinterW
+1002686a	TerminatedCString	WINSPOOL.DRV
+10026878	word	0x22a
+1002687a	TerminatedCString	RegCloseKey
+10026886	word	0x268
+10026888	TerminatedCString	RegQueryValueExW
+1002689a	word	0x25b
+1002689c	TerminatedCString	RegOpenKeyExW
+100268aa	word	0x23e
+100268ac	TerminatedCString	RegDeleteKeyW
+100268ba	word	0x24a
+100268bc	TerminatedCString	RegEnumKeyW
+100268c8	word	0x25e
+100268ca	TerminatedCString	RegOpenKeyW
+100268d6	word	0x269
+100268d8	TerminatedCString	RegQueryValueW
+100268e8	word	0x233
+100268ea	TerminatedCString	RegCreateKeyExW
+100268fa	word	0x278
+100268fc	TerminatedCString	RegSetValueExW
+1002690c	TerminatedCString	ADVAPI32.dll
+1002691a	word	0x47
+1002691c	TerminatedCString	PathFindExtensionW
+10026930	word	0x49
+10026932	TerminatedCString	PathFindFileNameW
+10026944	TerminatedCString	SHLWAPI.dll
+10026950	TerminatedCString	OLEAUT32.dll
+10026988	ImageBaseOffset32	10001060
+1002698c	ImageBaseOffset32	1002699e
+10026990	word	0x0
+10026992	TerminatedCString	SysInfo.dll
+1002699e	TerminatedCString	GetSysBit
+10027000	pointer	10001200
+10027008	pointer	1001f588
+1002700c	pointer	10027028
+10027010	undefined *	1001f6a0
+10027014	undefined *	10027060
+10027018	undefined *	1001f738
+1002701c	undefined *	10027070
+10027028	pointer	1001f600
+1002702c	undefined4	0x1
+10027030	pointer	1001f60c
+10027060	pointer	1001f718
+10027070	pointer	1001f7b0
+10027098	char[20]	.PAVCException@@
+100270c0	char[16]	.?AVCCmdUI@@
+100270d8	char[24]	.PAVCMemoryException@@
+100270f8	char[24]	.?AV_AFX_THREAD_STATE@@
+10027118	char[24]	.?AVCNoTrackObject@@
+10027138	char[32]	.?AVAFX_MODULE_THREAD_STATE@@
+10027160	char[24]	.?AVAFX_MODULE_STATE@@
+10027180	char[32]	.?AVCDllIsolationWrapperBase@@
+100271a8	char[24]	.?AVCComCtlWrapper@@
+100271c8	char[24]	.?AVCCommDlgWrapper@@
+100271e8	char[20]	.?AVCShellWrapper@@
+10027204	char[32]	.?AV_AFX_BASE_MODULE_STATE@@
+1002722c	char[20]	.?AUCThreadData@@
+10027248	char[20]	.?AVCHandleMap@@
+10027264	char[24]	.PAVCSimpleException@@
+10027284	char[16]	.PAVCObject@@
+1002729c	char[8]	.PAX
+100272ac	char[32]	.PAVCNotSupportedException@@
+100272d4	char[28]	.PAVCInvalidArgException@@
+100272f8	char[24]	.?AVCSimpleException@@
+10027318	char[20]	.?AVCException@@
+10027334	char[24]	.?AVCMemoryException@@
+10027354	char[32]	.?AVCNotSupportedException@@
+1002737c	char[28]	.?AVCInvalidArgException@@
+10027398	pointer	1001fe84
+100274b0	pointer	1001fea0
+100275c8	pointer	1001febc
+100276e8	char[24]	.PAVCUserException@@
+10027708	char[28]	.?AVCResourceException@@
+1002772c	char[24]	.?AVCUserException@@
+1002774c	char[20]	.?AVCGdiObject@@
+10027768	char[12]	.?AVCDC@@
+1002777c	char[20]	.?AVCOleException@@
+10027798	char[20]	.PAVCOleException@@
+100277b4	char[20]	.?AVCAfxStringMgr@@
+100277d0	char[24]	.?AUIAtlStringMgr@ATL@@
+100277e8	undefined4	-0x1388
+10027838	pointer	100202d8
+1002783c	undefined *	100202ec
+10027840	undefined *	10020308
+10027844	undefined *	1002031c
+10027848	undefined *	1002032c
+1002784c	undefined *	10020340
+10027850	undefined *	10020360
+10027854	undefined *	10020370
+10027858	undefined *	10020384
+1002785c	undefined *	10020394
+10027860	undefined *	100203b0
+10027864	undefined *	100203d8
+10027868	undefined *	100203ec
+1002786c	undefined *	10020408
+10027870	undefined *	1002042c
+10027874	undefined *	10020440
+10027878	undefined *	10020458
+1002787c	undefined *	10020470
+10027880	undefined *	10020488
+1002788c	char[24]	.?AVXAccessible@CWnd@@
+100278ac	char[32]	.?AVXAccessibleServer@CWnd@@
+100278d4	char[12]	.?AVCWnd@@
+100278e8	char[28]	.?AV_AFX_HTMLHELP_STATE@@
+1002790c	char[20]	.?AVCTestCmdUI@@
+10027928	char[60]	.?AV?$IAccessibleProxyImpl@VCAccessibleProxy@ATL@@@ATL@@
+1002796c	char[20]	.?AUIAccessible@@
+10027988	char[16]	.?AUIDispatch@@
+100279a0	char[16]	.?AUIUnknown@@
+100279b8	char[24]	.?AUIAccessibleProxy@@
+100279d8	char[48]	.?AV?$CMFCComObject@VCAccessibleProxy@ATL@@@@
+10027a10	char[28]	.?AVCAccessibleProxy@ATL@@
+10027a38	char[60]	.?AV?$CComObjectRootEx@VCComSingleThreadModel@ATL@@@ATL@@
+10027a7c	char[32]	.?AVCComObjectRootBase@ATL@@
+10027aa4	char[20]	.?AUIOleWindow@@
+10027ac0	char[20]	.?AVCMapPtrToPtr@@
+10027adc	char[12]	.?AVCMenu@@
+10027af0	char[24]	.PAVCArchiveException@@
+10027b10	char[24]	.?AVCArchiveException@@
+10027b70	unicode	Apartment
+10027b9c	pointer	10021248
+10027bc0	char[20]	.?AVCByteArray@@
+10027bdc	char[16]	.?AVCObArray@@
+10027c04	char[52]	.?AV?$CArray@W4LoadArrayObjType@CArchive@@ABW412@@@
+10027c38	pointer	10021274
+10027c5c	char[16]	.?AVCPtrArray@@
+10027c78	char[16]	.?AVtype_info@@
+10027c88	pointer	1000eb8a
+10027c90	undefined4	0x1
+10027c98	undefined4	0x2
+10027c9c	undefined4	0x2
+10027e00	undefined4	-0x44bf19b2
+10027e04	undefined4	0x44bf19b1
+10027e20	undefined4	-0x1
+10027e24	undefined4	-0x1
+10027e34	undefined1	-0x80
+10027e54	undefined1	0x0
+10027e74	undefined4	0x3
+10027e78	undefined4	0x7
+10027e80	undefined4	0xa
+10027e88	undefined4	0x0
+10027e8c	undefined4	0x1
+10027e90	undefined4	0x0
+10027e94	undefined4	0x1
+10027fa8	undefined4	0x2
+10027fb0	undefined4	0x8
+10027fbc	pointer	10021938
+1002806c	char[24]	.?AVbad_exception@std@@
+1002808c	char[20]	.?AVexception@std@@
+100280a0	pointer	10018c63
+100280a4	pointer	10018c63
+100280a8	pointer	10018c63
+100280ac	pointer	10018c63
+100280b0	pointer	10018c63
+100280b4	pointer	10018c63
+100280b8	pointer	10018c63
+100280bc	pointer	10018c63
+100280c0	pointer	10018c63
+100280c4	pointer	10018c63
+100280d0	undefined4	0x3
+100282d8	undefined *	100224d0
+100282dc	undefined *	10022958
+100282e0	undefined *	10022ad8
+100282e4	undefined *	10028ad8
+100282e8	pointer	10028210
+100282f0	pointer	10028210
+10028456	string	abcdefghijklmnopqrstuvwxyz
+10028476	string	ABCDEFGHIJKLMNOPQRSTUVWXYZ
+10028518	undefined1	0x0
+10028519	undefined1	0x0
+10028620	undefined1	0x0
+10028621	undefined1	0x0
+10028661	string	abcdefghijklmnopqrstuvwxyz
+10028681	string	ABCDEFGHIJKLMNOPQRSTUVWXYZ
+10028720	pointer	100282f8
+10028728	undefined4	0x3a4
+10028758	undefined4	0x3a8
+10028828	undefined4	0x0
+1002882c	undefined4	0x0
+10028830	undefined4	0x0
+10028838	pointer	1002bb40
+10028848	undefined4	0x0
+10028868	undefined4	0x1
+10028ab8	undefined4	-0x2
+10028abc	pointer	10022308
+10028ac0	pointer	100222f8
+10028ad8	undefined *	10022d00
+10028adc	undefined *	10022cfc
+10028ae0	undefined *	10022cf8
+10028ae4	undefined *	10022cf4
+10028ae8	undefined *	10022cf0
+10028aec	undefined *	10022cec
+10028af0	undefined *	10022ce8
+10028af4	undefined *	10022ce0
+10028af8	undefined *	10022cd8
+10028afc	undefined *	10022cd0
+10028b00	undefined *	10022cc4
+10028b04	undefined *	10022cb8
+10028b08	undefined *	10022cb0
+10028b0c	undefined *	10022ca4
+10028b10	undefined *	10022ca0
+10028b14	undefined *	10022c9c
+10028b18	undefined *	10022c98
+10028b1c	undefined *	10022c94
+10028b20	undefined *	10022c90
+10028b24	undefined *	10022c8c
+10028b28	undefined *	10022c88
+10028b2c	undefined *	10022c84
+10028b30	undefined *	10022c80
+10028b34	undefined *	10022c7c
+10028b38	undefined *	10022c78
+10028b3c	undefined *	10022c74
+10028b40	undefined *	10022c6c
+10028b44	undefined *	10022c60
+10028b48	undefined *	10022c58
+10028b4c	undefined *	10022c50
+10028b50	undefined *	10022c90
+10028b54	undefined *	10022c48
+10028b58	undefined *	10022c40
+10028b5c	undefined *	10022c38
+10028b60	undefined *	10022c2c
+10028b64	undefined *	10022c24
+10028b68	undefined *	10022c18
+10028b6c	undefined *	10022c0c
+10028b70	undefined *	10022c08
+10028b74	undefined *	10022c04
+10028b78	undefined *	10022bf8
+10028b7c	undefined *	10022be4
+10028b80	undefined *	10022bd8
+10028b98	pointer	10028b94
+10028b9c	pointer	1002ba2c
+10028ba0	pointer	1002ba2c
+10028ba4	pointer	1002ba2c
+10028ba8	pointer	1002ba2c
+10028bac	pointer	1002ba2c
+10028bb0	pointer	1002ba2c
+10028bb4	pointer	1002ba2c
+10028bb8	pointer	1002ba2c
+10028bbc	pointer	1002ba2c
+10028be0	undefined4	0x2
+10028be4	undefined4	0x400
+10028be8	undefined4	-0x3ff
+10028bec	undefined4	0x35
+10028bf0	undefined4	0xb
+10028bf4	undefined4	0x40
+10028bf8	undefined4	0x3ff
+10028bfc	undefined4	0x80
+10028c00	undefined4	-0x7f
+10028c04	undefined4	0x18
+10028c08	undefined4	0x8
+10028c0c	undefined4	0x20
+10028c10	undefined4	0x7f
+10028c18	undefined4	-0x2
+10028ef4	undefined4	0x1
+10029008	char[16]	.?AVCObject@@
+10029020	char[20]	.?AVCCmdTarget@@
+1002903c	char[20]	.?AVCWinThread@@
+10029058	char[16]	.?AVCWinApp@@
+10029070	char[20]	.?AVCSysInfoApp@@
+10029084	pointer32	1001e15b
+10029088	pointer32	1001e13a
+1002908c	dword	0x0
+100290a4	undefined4	0x0
+100290b0	undefined4	0x0
+100290b4	undefined4	0x0
+100290b8	undefined4	0x0
+100290bc	undefined4	0x0
+100290c0	undefined4	0x0
+100290c4	undefined4	0x0
+100290c8	undefined1	0x0
+100290d0	undefined4	0x0
+100290d4	undefined4	0x0
+100290d8	undefined4	0x0
+100290dc	undefined4	0x0
+100290e0	undefined4	0x0
+100290e4	undefined4	0x0
+100290f0	undefined4	0x0
+10029128	undefined4	0x0
+1002912c	undefined4	0x0
+100292e0	undefined4	0x0
+100292e4	undefined4	0x0
+1002ad7c	undefined4	0x0
+1002ad88	undefined4	0x0
+1002ad94	undefined4	0x0
+1002ad98	undefined4	0x0
+1002af04	undefined2	0x0
+1002af4c	undefined4	0x0
+1002af50	undefined4	0x0
+1002af60	undefined4	0x0
+1002af84	undefined4	0x0
+1002af88	undefined4	0x0
+1002af90	undefined4	0x0
+1002af94	undefined4	0x0
+1002afa8	undefined4	0x0
+1002afc4	undefined4	0x0
+1002afc8	undefined4	0x0
+1002afcc	undefined4	0x0
+1002afd0	undefined4	0x0
+1002b030	undefined4	0x0
+1002b0f0	undefined4	0x0
+1002b304	undefined4	0x0
+1002b308	undefined4	0x0
+1002b30c	undefined4	0x0
+1002b310	undefined4	0x0
+1002b314	undefined4	0x0
+1002b31c	undefined4	0x0
+1002b428	undefined4	0x0
+1002b42c	undefined4	0x0
+1002b580	undefined4	0x0
+1002b89c	undefined4	0x0
+1002b8a0	undefined4	0x0
+1002b8a4	undefined4	0x0
+1002b8a8	undefined4	0x0
+1002b8ac	undefined4	0x0
+1002b8b0	undefined4	0x0
+1002b8b4	undefined4	0x0
+1002b8b8	undefined4	0x0
+1002b8cc	undefined4	0x0
+1002b990	undefined4	0x0
+1002b9b4	undefined4	0x0
+1002b9b8	undefined2	0x0
+1002b9ba	undefined2	0x0
+1002ba0c	undefined4	0x0
+1002ba10	undefined4	0x0
+1002ba14	undefined4	0x0
+1002ba18	undefined4	0x0
+1002ba1c	undefined4	0x0
+1002ba24	undefined4	0x0
+1002ba30	undefined4	0x0
+1002ba34	undefined4	0x0
+1002ba7c	undefined4	0x0
+1002ba80	undefined4	0x0
+1002ba84	undefined4	0x0
+1002bb38	undefined4	0x0
+1002cb40	undefined4	0x0
+1002cb48	undefined4	0x0
+1002cb4c	undefined4	0x0
+1002cb50	undefined4	0x0
+1002cb54	undefined4	0x0
+1002cb58	undefined4	0x0
+1002cb5c	undefined4	0x0
+1002cb60	undefined4	0x0
+1002cb64	undefined4	0x0
+1002cb68	undefined4	0x0
+1002cb80	undefined4	0x0
+1002cb84	undefined4	0x0
+1002cc84	undefined4	0x0
+1002cc88	undefined4	0x0
+1002cc8c	undefined4	0x0
+1002cc90	undefined4	0x0
+1002cc94	undefined4	0x0
+1002ecd8	BitmapResource	<Bitmap-Image>
+1002ed90	BitmapResource	<Bitmap-Image>
+1002eed4	DialogResource	Dialog
+1002efbc	DialogResource	Dialog
+1002eff0	PascalUnicode	Open
+1002effa	PascalUnicode	Save As
+1002f00a	PascalUnicode	All Files (*.*)
+1002f02a	PascalUnicode	Untitled
+1002f03c	PascalUnicode	
+1002f03e	PascalUnicode	
+1002f040	PascalUnicode	an unnamed file
+1002f060	PascalUnicode	
+1002f062	PascalUnicode	
+1002f064	PascalUnicode	
+1002f066	PascalUnicode	
+1002f068	PascalUnicode	
+1002f06a	PascalUnicode	
+1002f06c	PascalUnicode	
+1002f06e	PascalUnicode	
+1002f070	PascalUnicode	
+1002f074	PascalUnicode	
+1002f076	PascalUnicode	&Hide
+1002f082	PascalUnicode	
+1002f084	PascalUnicode	
+1002f086	PascalUnicode	
+1002f088	PascalUnicode	
+1002f08a	PascalUnicode	
+1002f08c	PascalUnicode	
+1002f08e	PascalUnicode	
+1002f090	PascalUnicode	
+1002f092	PascalUnicode	
+1002f094	PascalUnicode	
+1002f096	PascalUnicode	
+1002f098	PascalUnicode	
+1002f09a	PascalUnicode	
+1002f09c	PascalUnicode	
+1002f0a0	PascalUnicode	No error message is available.
+1002f0de	PascalUnicode	Attempted an unsupported operation.
+1002f126	PascalUnicode	A required resource was unavailable.
+1002f170	PascalUnicode	Out of memory.
+1002f18e	PascalUnicode	An unknown error has occurred.
+1002f1cc	PascalUnicode	Encountered an improper argument.
+1002f210	PascalUnicode	
+1002f212	PascalUnicode	
+1002f214	PascalUnicode	
+1002f216	PascalUnicode	
+1002f218	PascalUnicode	
+1002f21a	PascalUnicode	
+1002f21c	PascalUnicode	
+1002f21e	PascalUnicode	
+1002f220	PascalUnicode	
+1002f222	PascalUnicode	
+1002f224	PascalUnicode	Incorrect filename.
+1002f24c	PascalUnicode	Failed to open document.
+1002f27e	PascalUnicode	Failed to save document.
+1002f2b0	PascalUnicode	Save changes to %1?
+1002f2d8	PascalUnicode	Failed to create empty document.
+1002f31a	PascalUnicode	The file is too large to open.
+1002f358	PascalUnicode	Could not start print job.
+1002f38e	PascalUnicode	Failed to launch help.
+1002f3bc	PascalUnicode	Internal application error.
+1002f3f4	PascalUnicode	Command failed.
+1002f414	PascalUnicode	Insufficient memory to perform operation.
+1002f468	PascalUnicode	System registry entries have been removed and the INI file (if any) was deleted.
+1002f50a	PascalUnicode	Not all of the system registry entries (or INI file) were removed.
+1002f590	PascalUnicode	This program requires the file %s, which was not found on this system.
+1002f61e	PascalUnicode	This program is linked to the missing export %s in the file %s. This machine may have an incompatible version of %s.
+1002f708	PascalUnicode	
+1002f70c	PascalUnicode	Enter an integer.
+1002f730	PascalUnicode	Enter a number.
+1002f750	PascalUnicode	Enter an integer between %1 and %2.
+1002f798	PascalUnicode	Enter a number between %1 and %2.
+1002f7dc	PascalUnicode	Enter no more than %1 characters.
+1002f820	PascalUnicode	Select a button.
+1002f842	PascalUnicode	Enter an integer between 0 and 255.
+1002f88a	PascalUnicode	Enter a positive integer.
+1002f8be	PascalUnicode	Enter a date and/or time.
+1002f8f2	PascalUnicode	Enter a currency.
+1002f916	PascalUnicode	Enter a GUID.
+1002f932	PascalUnicode	Enter a time.
+1002f94e	PascalUnicode	Enter a date.
+1002f96a	PascalUnicode	
+1002f96c	PascalUnicode	
+1002f96e	PascalUnicode	
+1002f970	PascalUnicode	Unexpected file format.
+1002f9a0	PascalUnicode	%1\nCannot find this file.\nVerify that the correct path and file name are given.
+1002fa40	PascalUnicode	Destination disk drive is full.
+1002fa80	PascalUnicode	Unable to read from %1, it is opened by someone else.
+1002faec	PascalUnicode	Unable to write to %1, it is read-only or opened by someone else.
+1002fb70	PascalUnicode	Encountered an unexpected error while reading %1.
+1002fbd4	PascalUnicode	Encountered an unexpected error while writing %1.
+1002fc38	PascalUnicode	
+1002fc3a	PascalUnicode	
+1002fc3c	PascalUnicode	
+1002fc3e	PascalUnicode	
+1002fc40	PascalUnicode	
+1002fc42	PascalUnicode	
+1002fc44	PascalUnicode	
+1002fc46	PascalUnicode	
+1002fc48	PascalUnicode	
+1002fc4c	PascalUnicode	%1: %2\nContinue running script?
+1002fc8c	PascalUnicode	Dispatch exception: %1
+1002fcba	PascalUnicode	
+1002fcbc	PascalUnicode	
+1002fcbe	PascalUnicode	
+1002fcc0	PascalUnicode	
+1002fcc2	PascalUnicode	
+1002fcc4	PascalUnicode	
+1002fcc6	PascalUnicode	
+1002fcc8	PascalUnicode	
+1002fcca	PascalUnicode	
+1002fccc	PascalUnicode	
+1002fcce	PascalUnicode	
+1002fcd0	PascalUnicode	
+1002fcd2	PascalUnicode	
+1002fcd4	PascalUnicode	
+1002fcd8	PascalUnicode	
+1002fcda	PascalUnicode	
+1002fcdc	PascalUnicode	
+1002fcde	PascalUnicode	
+1002fce0	PascalUnicode	
+1002fce2	PascalUnicode	
+1002fce4	PascalUnicode	
+1002fce6	PascalUnicode	
+1002fce8	PascalUnicode	
+1002fcea	PascalUnicode	
+1002fcec	PascalUnicode	
+1002fcee	PascalUnicode	
+1002fcf0	PascalUnicode	Unable to read write-only property.
+1002fd38	PascalUnicode	Unable to write read-only property.
+1002fd80	PascalUnicode	
+1002fd82	PascalUnicode	
+1002fd84	PascalUnicode	Unable to load mail system support.
+1002fdcc	PascalUnicode	Mail system DLL is invalid.
+1002fe04	PascalUnicode	Send Mail failed to send message.
+1002fe48	PascalUnicode	
+1002fe4a	PascalUnicode	
+1002fe4c	PascalUnicode	
+1002fe4e	PascalUnicode	
+1002fe50	PascalUnicode	
+1002fe52	PascalUnicode	
+1002fe54	PascalUnicode	
+1002fe56	PascalUnicode	
+1002fe58	PascalUnicode	
+1002fe5a	PascalUnicode	
+1002fe5c	PascalUnicode	
+1002fe5e	PascalUnicode	
+1002fe60	PascalUnicode	
+1002fe64	PascalUnicode	No error occurred.
+1002fe8a	PascalUnicode	An unknown error occurred while accessing %1.
+1002fee6	PascalUnicode	%1 was not found.
+1002ff0a	PascalUnicode	%1 contains an incorrect path.
+1002ff48	PascalUnicode	Could not open %1 because there are too many open files.
+1002ffba	PascalUnicode	Access to %1 was denied.
+1002ffec	PascalUnicode	An incorrect file handle was associated with %1.
+1003004e	PascalUnicode	Could not remove %1 because it is the current directory.
+100300c0	PascalUnicode	Could not create %1 because the directory is full.
+10030126	PascalUnicode	Seek failed on %1
+1003014a	PascalUnicode	Encountered a hardware I/O error while accessing %1.
+100301b4	PascalUnicode	Encountered a sharing violation while accessing %1.
+1003021c	PascalUnicode	Encountered a locking violation while accessing %1.
+10030284	PascalUnicode	Disk full while accessing %1.
+100302c0	PascalUnicode	Attempted to access %1 past its end.
+1003030a	PascalUnicode	
+1003030c	PascalUnicode	No error occurred.
+10030332	PascalUnicode	An unknown error occurred while accessing %1.
+1003038e	PascalUnicode	Attempted to write to the reading %1.
+100303da	PascalUnicode	Attempted to access %1 past its end.
+10030424	PascalUnicode	Attempted to read from the writing %1.
+10030472	PascalUnicode	%1 has a bad format.
+1003049c	PascalUnicode	%1 contained an unexpected object.
+100304e2	PascalUnicode	%1 contains an incorrect schema.
+10030524	PascalUnicode	
+10030526	PascalUnicode	
+10030528	PascalUnicode	
+1003052a	PascalUnicode	
+1003052c	PascalUnicode	
+1003052e	PascalUnicode	
+10030530	PascalUnicode	
+10030532	PascalUnicode	
+10030534	PascalUnicode	pixels
+10030542	PascalUnicode	
+10030544	PascalUnicode	
+10030546	PascalUnicode	
+10030548	PascalUnicode	
+1003054a	PascalUnicode	
+1003054c	PascalUnicode	
+1003054e	PascalUnicode	
+10030550	PascalUnicode	
+10030552	PascalUnicode	
+10030554	PascalUnicode	
+10030556	PascalUnicode	
+10030558	PascalUnicode	
+1003055a	PascalUnicode	
+1003055c	PascalUnicode	
+1003055e	PascalUnicode	
+10030560	PascalUnicode	
+10030562	PascalUnicode	Uncheck
+10030572	PascalUnicode	Check
+1003057e	PascalUnicode	Mixed
+1003058a	PascalUnicode	
+1003058c	PascalUnicode	
+1003058e	PascalUnicode	
+10030590	PascalUnicode	
+10030592	PascalUnicode	
+10030594	PascalUnicode	
+10030596	PascalUnicode	
+10030598	PascalUnicode	
+1003059a	PascalUnicode	
+1003059c	PascalUnicode	
+1003059e	PascalUnicode	
+100305a0	PascalUnicode	
+10030742	TerminatedUnicode	StringFileInfo
+10030766	TerminatedUnicode	040904e4
+1003077e	TerminatedUnicode	CompanyName
+10030798	TerminatedUnicode	TODO: <Company name>
+100307ca	TerminatedUnicode	FileDescription
+100307ec	TerminatedUnicode	TODO: <File description>
+10030826	TerminatedUnicode	FileVersion
+10030840	TerminatedUnicode	1.0.0.1
+10030856	TerminatedUnicode	InternalName
+10030870	TerminatedUnicode	SysInfo.dll
+1003088e	TerminatedUnicode	LegalCopyright
+100308ac	TerminatedUnicode	TODO: (c) <Company name>.  All rights reserved.
+10030912	TerminatedUnicode	OriginalFilename
+10030934	TerminatedUnicode	SysInfo.dll
+10030952	TerminatedUnicode	ProductName
+1003096c	TerminatedUnicode	TODO: <Product name>
+1003099e	TerminatedUnicode	ProductVersion
+100309bc	TerminatedUnicode	1.0.0.1
+100309d2	TerminatedUnicode	VarFileInfo
+100309f2	TerminatedUnicode	Translation
+10030a0c	dword	0x4e40409
+10030a10	TerminatedCString	<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">\r\n  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">\r\n    <security>\r\n      <requestedPrivileges>\r\n        <requestedExecutionLevel level="asInvoker" uiAccess="false"></requestedExecutionLevel>\r\n      </requestedPrivileges>\r\n    </security>\r\n  </trustInfo>\r\n</assembly>PAPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADD
+10031008	word	0x3001
+1003100a	word	0x3067
+1003100c	word	0x306c
+1003100e	word	0x3099
+10031010	word	0x30a0
+10031012	word	0x30b8
+10031014	word	0x311f
+10031016	word	0x31d5
+10031018	word	0x320e
+1003101a	word	0x3214
+1003101c	word	0x3225
+1003101e	word	0x3257
+10031020	word	0x328e
+10031022	word	0x329b
+10031024	word	0x32a1
+10031026	word	0x32b2
+10031028	word	0x32b7
+1003102a	word	0x32bf
+1003102c	word	0x32c5
+1003102e	word	0x32cc
+10031030	word	0x32d2
+10031032	word	0x32d9
+10031034	word	0x32df
+10031036	word	0x32e7
+10031038	word	0x32ee
+1003103a	word	0x32f6
+1003103c	word	0x32fe
+1003103e	word	0x330c
+10031040	word	0x3314
+10031042	word	0x3323
+10031044	word	0x3333
+10031046	word	0x3369
+10031048	word	0x3398
+1003104a	word	0x33ac
+1003104c	word	0x33e0
+1003104e	word	0x33e6
+10031050	word	0x3401
+10031052	word	0x3421
+10031054	word	0x3465
+10031056	word	0x3480
+10031058	word	0x3497
+1003105a	word	0x34ac
+1003105c	word	0x34e4
+1003105e	word	0x34e9
+10031060	word	0x353a
+10031062	word	0x35a3
+10031064	word	0x35e7
+10031066	word	0x3601
+10031068	word	0x36aa
+1003106a	word	0x36be
+1003106c	word	0x36f8
+1003106e	word	0x3732
+10031070	word	0x373a
+10031072	word	0x37e4
+10031074	word	0x37f2
+10031076	word	0x3804
+10031078	word	0x384b
+1003107a	word	0x39e5
+1003107c	word	0x3a01
+1003107e	word	0x3a22
+10031080	word	0x3a8f
+10031082	word	0x3aa7
+10031084	word	0x3abf
+10031086	word	0x3aef
+10031088	word	0x3af5
+1003108a	word	0x3b4b
+1003108c	word	0x3b8c
+1003108e	word	0x3bd0
+10031090	word	0x3beb
+10031092	word	0x3cb8
+10031094	word	0x3cc6
+10031096	word	0x3cd6
+10031098	word	0x3cf0
+1003109a	word	0x3cf5
+1003109c	word	0x3d0e
+1003109e	word	0x3d4d
+100310a0	word	0x3db0
+100310a2	word	0x3dc2
+100310a4	word	0x3dd3
+100310a6	word	0x3de9
+100310a8	word	0x3e4d
+100310aa	word	0x3e54
+100310ac	word	0x3f2f
+100310ae	word	0x3f4d
+100310b0	word	0x3f63
+100310b2	word	0x3f6d
+100310b4	word	0x3fed
+100310b6	word	0x0
+100310c0	word	0x3007
+100310c2	word	0x3042
+100310c4	word	0x304b
+100310c6	word	0x31c2
+100310c8	word	0x31d5
+100310ca	word	0x320d
+100310cc	word	0x321e
+100310ce	word	0x3224
+100310d0	word	0x3235
+100310d2	word	0x3262
+100310d4	word	0x3275
+100310d6	word	0x3311
+100310d8	word	0x3316
+100310da	word	0x3321
+100310dc	word	0x3336
+100310de	word	0x333b
+100310e0	word	0x3346
+100310e2	word	0x3377
+100310e4	word	0x343c
+100310e6	word	0x3506
+100310e8	word	0x350a
+100310ea	word	0x350e
+100310ec	word	0x3512
+100310ee	word	0x3516
+100310f0	word	0x351a
+100310f2	word	0x351e
+100310f4	word	0x3522
+100310f6	word	0x3526
+100310f8	word	0x352a
+100310fa	word	0x352e
+100310fc	word	0x3532
+100310fe	word	0x3666
+10031100	word	0x366c
+10031102	word	0x3672
+10031104	word	0x36a8
+10031106	word	0x36b3
+10031108	word	0x36be
+1003110a	word	0x36ee
+1003110c	word	0x3706
+1003110e	word	0x3724
+10031110	word	0x373f
+10031112	word	0x37b1
+10031114	word	0x3806
+10031116	word	0x3814
+10031118	word	0x3827
+1003111a	word	0x3889
+1003111c	word	0x38ea
+1003111e	word	0x3933
+10031120	word	0x3941
+10031122	word	0x39cf
+10031124	word	0x3a1c
+10031126	word	0x3a23
+10031128	word	0x3a34
+1003112a	word	0x3a39
+1003112c	word	0x3a7d
+1003112e	word	0x3a8a
+10031130	word	0x3a92
+10031132	word	0x3aa7
+10031134	word	0x3ae3
+10031136	word	0x3b0d
+10031138	word	0x3b5e
+1003113a	word	0x3b88
+1003113c	word	0x3b96
+1003113e	word	0x3ba4
+10031140	word	0x3bce
+10031142	word	0x3be5
+10031144	word	0x3bf5
+10031146	word	0x3c07
+10031148	word	0x3c6b
+1003114a	word	0x3cba
+1003114c	word	0x3d7f
+1003114e	word	0x3d87
+10031150	word	0x3efb
+10031152	word	0x3f17
+10031154	word	0x3f62
+10031156	word	0x3f83
+10031158	word	0x3fa2
+1003115a	word	0x3fa9
+1003115c	word	0x3feb
+1003115e	word	0x3ff0
+10031168	word	0x300e
+1003116a	word	0x30a5
+1003116c	word	0x30d6
+1003116e	word	0x30db
+10031170	word	0x3160
+10031172	word	0x3168
+10031174	word	0x3170
+10031176	word	0x31a2
+10031178	word	0x31fa
+1003117a	word	0x35b4
+1003117c	word	0x3609
+1003117e	word	0x36ad
+10031180	word	0x36f4
+10031182	word	0x373a
+10031184	word	0x3788
+10031186	word	0x37ab
+10031188	word	0x3819
+1003118a	word	0x3842
+1003118c	word	0x3850
+1003118e	word	0x3872
+10031190	word	0x38db
+10031192	word	0x38fc
+10031194	word	0x395e
+10031196	word	0x397b
+10031198	word	0x399b
+1003119a	word	0x39b6
+1003119c	word	0x3a00
+1003119e	word	0x3a1f
+100311a0	word	0x3a25
+100311a2	word	0x3a4d
+100311a4	word	0x3b2d
+100311a6	word	0x3b9f
+100311a8	word	0x3be0
+100311aa	word	0x3c14
+100311ac	word	0x3c2e
+100311ae	word	0x3c74
+100311b0	word	0x3ca1
+100311b2	word	0x3cd3
+100311b4	word	0x3ce7
+100311b6	word	0x3cfa
+100311b8	word	0x3d18
+100311ba	word	0x3d5b
+100311bc	word	0x3d6f
+100311be	word	0x3d79
+100311c0	word	0x3d91
+100311c2	word	0x3e0d
+100311c4	word	0x3e54
+100311c6	word	0x3ec2
+100311c8	word	0x3f0f
+100311ca	word	0x3f17
+100311cc	word	0x3f59
+100311ce	word	0x3fd9
+100311d0	word	0x3fe1
+100311d2	word	0x3fe7
+100311d4	word	0x3fec
+100311d6	word	0x3ffc
+100311e0	word	0x3001
+100311e2	word	0x3009
+100311e4	word	0x300f
+100311e6	word	0x3014
+100311e8	word	0x301b
+100311ea	word	0x3021
+100311ec	word	0x3026
+100311ee	word	0x302d
+100311f0	word	0x3033
+100311f2	word	0x3038
+100311f4	word	0x303f
+100311f6	word	0x304b
+100311f8	word	0x3063
+100311fa	word	0x3078
+100311fc	word	0x308f
+100311fe	word	0x30b2
+10031200	word	0x30df
+10031202	word	0x310d
+10031204	word	0x3124
+10031206	word	0x31da
+10031208	word	0x3207
+1003120a	word	0x3214
+1003120c	word	0x3230
+1003120e	word	0x3236
+10031210	word	0x3267
+10031212	word	0x3330
+10031214	word	0x334f
+10031216	word	0x3375
+10031218	word	0x337a
+1003121a	word	0x3390
+1003121c	word	0x33a0
+1003121e	word	0x3440
+10031220	word	0x3463
+10031222	word	0x346e
+10031224	word	0x34c1
+10031226	word	0x34cd
+10031228	word	0x34f6
+1003122a	word	0x36e5
+1003122c	word	0x36f1
+1003122e	word	0x371a
+10031230	word	0x3768
+10031232	word	0x3774
+10031234	word	0x379c
+10031236	word	0x37af
+10031238	word	0x37bf
+1003123a	word	0x3834
+1003123c	word	0x38f5
+1003123e	word	0x3900
+10031240	word	0x392d
+10031242	word	0x3932
+10031244	word	0x394c
+10031246	word	0x3951
+10031248	word	0x39bc
+1003124a	word	0x39db
+1003124c	word	0x39f3
+1003124e	word	0x3a07
+10031250	word	0x3a1d
+10031252	word	0x3a28
+10031254	word	0x3a44
+10031256	word	0x3a70
+10031258	word	0x3a82
+1003125a	word	0x3a97
+1003125c	word	0x3b14
+1003125e	word	0x3b28
+10031260	word	0x3c36
+10031262	word	0x3c8c
+10031264	word	0x3c95
+10031266	word	0x3c9f
+10031268	word	0x3cb8
+1003126a	word	0x3cca
+1003126c	word	0x3cd1
+1003126e	word	0x3cda
+10031270	word	0x3ce6
+10031272	word	0x3d2e
+10031274	word	0x3d5a
+10031276	word	0x3d70
+10031278	word	0x3d8c
+1003127a	word	0x3dd5
+1003127c	word	0x3de3
+1003127e	word	0x3dfa
+10031280	word	0x3e18
+10031282	word	0x3e4c
+10031284	word	0x3e62
+10031286	word	0x3e8a
+10031288	word	0x3eab
+1003128a	word	0x3eb8
+1003128c	word	0x3ee8
+1003128e	word	0x3f09
+10031290	word	0x3f91
+10031292	word	0x3fa1
+10031294	word	0x3faa
+10031296	word	0x3fbc
+10031298	word	0x3fd6
+1003129a	word	0x3fe4
+100312a4	word	0x3019
+100312a6	word	0x3026
+100312a8	word	0x3049
+100312aa	word	0x3052
+100312ac	word	0x306a
+100312ae	word	0x3081
+100312b0	word	0x3095
+100312b2	word	0x30ba
+100312b4	word	0x30d4
+100312b6	word	0x3110
+100312b8	word	0x311e
+100312ba	word	0x3127
+100312bc	word	0x312e
+100312be	word	0x3138
+100312c0	word	0x3162
+100312c2	word	0x316b
+100312c4	word	0x3173
+100312c6	word	0x3184
+100312c8	word	0x318c
+100312ca	word	0x3194
+100312cc	word	0x319a
+100312ce	word	0x31a4
+100312d0	word	0x31a9
+100312d2	word	0x31b0
+100312d4	word	0x31b9
+100312d6	word	0x31c2
+100312d8	word	0x31c7
+100312da	word	0x31ce
+100312dc	word	0x31d3
+100312de	word	0x31e9
+100312e0	word	0x320a
+100312e2	word	0x3218
+100312e4	word	0x321f
+100312e6	word	0x3229
+100312e8	word	0x323a
+100312ea	word	0x3241
+100312ec	word	0x3248
+100312ee	word	0x324e
+100312f0	word	0x3257
+100312f2	word	0x327b
+100312f4	word	0x3282
+100312f6	word	0x3296
+100312f8	word	0x32ab
+100312fa	word	0x331f
+100312fc	word	0x3368
+100312fe	word	0x3437
+10031300	word	0x3447
+10031302	word	0x351a
+10031304	word	0x36ee
+10031306	word	0x37e2
+10031308	word	0x3801
+1003130a	word	0x3828
+1003130c	word	0x38d5
+1003130e	word	0x392a
+10031310	word	0x3937
+10031312	word	0x3961
+10031314	word	0x3994
+10031316	word	0x39ae
+10031318	word	0x3a66
+1003131a	word	0x3a6d
+1003131c	word	0x3aaa
+1003131e	word	0x3af2
+10031320	word	0x3b4b
+10031322	word	0x3b51
+10031324	word	0x3b5a
+10031326	word	0x3b61
+10031328	word	0x3b66
+1003132a	word	0x3b96
+1003132c	word	0x3bff
+1003132e	word	0x3c05
+10031330	word	0x3c0b
+10031332	word	0x3c11
+10031334	word	0x3c48
+10031336	word	0x3c53
+10031338	word	0x3c64
+1003133a	word	0x3c6f
+1003133c	word	0x3c80
+1003133e	word	0x3c8b
+10031340	word	0x3d15
+10031342	word	0x3d42
+10031344	word	0x3d5b
+10031346	word	0x3d75
+10031348	word	0x3d9c
+1003134a	word	0x3df0
+1003134c	word	0x3df7
+1003134e	word	0x3e0d
+10031350	word	0x3e41
+10031352	word	0x3e4a
+10031354	word	0x3e5e
+10031356	word	0x3e78
+10031358	word	0x3ee4
+1003135a	word	0x3f1a
+1003135c	word	0x3f5c
+1003135e	word	0x3f8f
+10031360	word	0x3fc1
+10031362	word	0x3ff0
+10031364	word	0x3ff9
+10031366	word	0x0
+10031370	word	0x3000
+10031372	word	0x3006
+10031374	word	0x300c
+10031376	word	0x3018
+10031378	word	0x3023
+1003137a	word	0x305e
+1003137c	word	0x307c
+1003137e	word	0x3091
+10031380	word	0x30af
+10031382	word	0x30d6
+10031384	word	0x30fd
+10031386	word	0x312c
+10031388	word	0x314d
+1003138a	word	0x317f
+1003138c	word	0x319d
+1003138e	word	0x31b3
+10031390	word	0x31f2
+10031392	word	0x3231
+10031394	word	0x3270
+10031396	word	0x32bb
+10031398	word	0x32fa
+1003139a	word	0x3347
+1003139c	word	0x3366
+1003139e	word	0x3382
+100313a0	word	0x33a5
+100313a2	word	0x33b0
+100313a4	word	0x33cd
+100313a6	word	0x33f2
+100313a8	word	0x33f7
+100313aa	word	0x33fc
+100313ac	word	0x346e
+100313ae	word	0x347c
+100313b0	word	0x3484
+100313b2	word	0x34a1
+100313b4	word	0x34c6
+100313b6	word	0x34cb
+100313b8	word	0x34d0
+100313ba	word	0x3546
+100313bc	word	0x357b
+100313be	word	0x3584
+100313c0	word	0x35c1
+100313c2	word	0x35fe
+100313c4	word	0x360d
+100313c6	word	0x3655
+100313c8	word	0x365a
+100313ca	word	0x3665
+100313cc	word	0x3677
+100313ce	word	0x367c
+100313d0	word	0x3687
+100313d2	word	0x36b8
+100313d4	word	0x36ea
+100313d6	word	0x370c
+100313d8	word	0x3744
+100313da	word	0x3756
+100313dc	word	0x3762
+100313de	word	0x3792
+100313e0	word	0x37af
+100313e2	word	0x37c1
+100313e4	word	0x37cc
+100313e6	word	0x383c
+100313e8	word	0x3842
+100313ea	word	0x3850
+100313ec	word	0x3860
+100313ee	word	0x3872
+100313f0	word	0x3882
+100313f2	word	0x3913
+100313f4	word	0x3928
+100313f6	word	0x3933
+100313f8	word	0x3965
+100313fa	word	0x3999
+100313fc	word	0x39c1
+100313fe	word	0x39da
+10031400	word	0x3a3b
+10031402	word	0x3aca
+10031404	word	0x3b12
+10031406	word	0x3b8b
+10031408	word	0x3ba5
+1003140a	word	0x3bd7
+1003140c	word	0x3bfa
+1003140e	word	0x3c04
+10031410	word	0x3c15
+10031412	word	0x3c1a
+10031414	word	0x3c20
+10031416	word	0x3c30
+10031418	word	0x3c35
+1003141a	word	0x3c3d
+1003141c	word	0x3c4a
+1003141e	word	0x3c52
+10031420	word	0x3c5b
+10031422	word	0x3c63
+10031424	word	0x3c6c
+10031426	word	0x3c74
+10031428	word	0x3c7d
+1003142a	word	0x3c85
+1003142c	word	0x3c8e
+1003142e	word	0x3c96
+10031430	word	0x3ca0
+10031432	word	0x3ca7
+10031434	word	0x3cae
+10031436	word	0x3cb6
+10031438	word	0x3cc5
+1003143a	word	0x3cd1
+1003143c	word	0x3cd7
+1003143e	word	0x3cdd
+10031440	word	0x3ce3
+10031442	word	0x3ce9
+10031444	word	0x3cef
+10031446	word	0x3cf5
+10031448	word	0x3d0e
+1003144a	word	0x3d2b
+1003144c	word	0x3d67
+1003144e	word	0x3d7f
+10031450	word	0x3d90
+10031452	word	0x3d9f
+10031454	word	0x3dd7
+10031456	word	0x3de5
+10031458	word	0x3dfd
+1003145a	word	0x3e27
+1003145c	word	0x3e38
+1003145e	word	0x3e66
+10031460	word	0x3e70
+10031462	word	0x3f40
+10031464	word	0x3f5e
+10031466	word	0x3f96
+10031470	word	0x300e
+10031472	word	0x3067
+10031474	word	0x30c6
+10031476	word	0x31a1
+10031478	word	0x31c7
+1003147a	word	0x32ef
+1003147c	word	0x3364
+1003147e	word	0x33f2
+10031480	word	0x3401
+10031482	word	0x3405
+10031484	word	0x3409
+10031486	word	0x340d
+10031488	word	0x3411
+1003148a	word	0x3415
+1003148c	word	0x3419
+1003148e	word	0x341d
+10031490	word	0x3421
+10031492	word	0x3425
+10031494	word	0x3429
+10031496	word	0x342d
+10031498	word	0x3431
+1003149a	word	0x3435
+1003149c	word	0x3439
+1003149e	word	0x343d
+100314a0	word	0x3441
+100314a2	word	0x3445
+100314a4	word	0x3449
+100314a6	word	0x346b
+100314a8	word	0x3473
+100314aa	word	0x347d
+100314ac	word	0x34c1
+100314ae	word	0x34c8
+100314b0	word	0x34cf
+100314b2	word	0x34ff
+100314b4	word	0x3546
+100314b6	word	0x355b
+100314b8	word	0x35ab
+100314ba	word	0x35db
+100314bc	word	0x35fe
+100314be	word	0x360c
+100314c0	word	0x36c5
+100314c2	word	0x3712
+100314c4	word	0x371c
+100314c6	word	0x378e
+100314c8	word	0x3abb
+100314ca	word	0x3ace
+100314cc	word	0x3adc
+100314ce	word	0x3b14
+100314d0	word	0x3b4b
+100314d2	word	0x3b66
+100314d4	word	0x3b6e
+100314d6	word	0x3bac
+100314d8	word	0x3be0
+100314da	word	0x3bfa
+100314dc	word	0x3c02
+100314de	word	0x3c40
+100314e0	word	0x3c74
+100314e2	word	0x3c8e
+100314e4	word	0x3c96
+100314e6	word	0x3cef
+100314e8	word	0x3d23
+100314ea	word	0x3d3d
+100314ec	word	0x3d45
+100314ee	word	0x3d7d
+100314f0	word	0x3db1
+100314f2	word	0x3dcb
+100314f4	word	0x3ded
+100314f6	word	0x3e02
+100314f8	word	0x3e1d
+100314fa	word	0x3e2f
+100314fc	word	0x3e3b
+100314fe	word	0x3eb4
+10031500	word	0x3ebb
+10031502	word	0x3ec2
+10031504	word	0x3f21
+10031506	word	0x3feb
+10031510	word	0x3000
+10031512	word	0x3033
+10031514	word	0x310d
+10031516	word	0x3155
+10031518	word	0x319d
+1003151a	word	0x31eb
+1003151c	word	0x3247
+1003151e	word	0x3295
+10031520	word	0x32e3
+10031522	word	0x333d
+10031524	word	0x3397
+10031526	word	0x33f1
+10031528	word	0x344b
+1003152a	word	0x34a5
+1003152c	word	0x34ff
+1003152e	word	0x3559
+10031530	word	0x35b6
+10031532	word	0x3610
+10031534	word	0x365e
+10031536	word	0x36ac
+10031538	word	0x3706
+1003153a	word	0x3760
+1003153c	word	0x37c3
+1003153e	word	0x3820
+10031540	word	0x3874
+10031542	word	0x38cb
+10031544	word	0x3925
+10031546	word	0x397f
+10031548	word	0x39c7
+1003154a	word	0x3a0f
+1003154c	word	0x3a5d
+1003154e	word	0x3b28
+10031550	word	0x3b35
+10031552	word	0x3b4b
+10031554	word	0x3b58
+10031556	word	0x3b7b
+10031558	word	0x3bba
+1003155a	word	0x3bf7
+1003155c	word	0x3c02
+1003155e	word	0x3c08
+10031560	word	0x3c26
+10031562	word	0x3cd9
+10031564	word	0x3ce4
+10031566	word	0x3d11
+10031568	word	0x3d45
+1003156a	word	0x3d55
+1003156c	word	0x3d78
+1003156e	word	0x3d84
+10031570	word	0x3d9b
+10031572	word	0x3e1b
+10031574	word	0x3e27
+10031576	word	0x3e3e
+10031578	word	0x3ec6
+1003157a	word	0x3ee1
+1003157c	word	0x3f0a
+1003157e	word	0x3f0f
+10031580	word	0x3f25
+10031582	word	0x3f2e
+10031584	word	0x3f4a
+10031586	word	0x3f4f
+10031588	word	0x3f79
+1003158a	word	0x3f96
+1003158c	word	0x3fbb
+1003158e	word	0x3fc0
+10031590	word	0x3fc5
+10031592	word	0x0
+1003159c	word	0x30a7
+1003159e	word	0x30ac
+100315a0	word	0x30d5
+100315a2	word	0x31e7
+100315a4	word	0x31f0
+100315a6	word	0x3226
+100315a8	word	0x328a
+100315aa	word	0x32b4
+100315ac	word	0x32b9
+100315ae	word	0x32ff
+100315b0	word	0x3305
+100315b2	word	0x3359
+100315b4	word	0x3398
+100315b6	word	0x33b8
+100315b8	word	0x33bd
+100315ba	word	0x342f
+100315bc	word	0x345f
+100315be	word	0x34ec
+100315c0	word	0x34ff
+100315c2	word	0x3b2a
+100315c4	word	0x3b3f
+100315c6	word	0x3b79
+100315c8	word	0x3bc6
+100315ca	word	0x3bd0
+100315cc	word	0x3bd5
+100315ce	word	0x3c98
+100315d0	word	0x3cfa
+100315d2	word	0x3d06
+100315d4	word	0x3d16
+100315d6	word	0x3d26
+100315d8	word	0x3d2e
+100315da	word	0x3d36
+100315dc	word	0x3d3e
+100315de	word	0x3db7
+100315e0	word	0x3dbc
+100315e2	word	0x3e40
+100315e4	word	0x3eba
+100315e6	word	0x3ef2
+100315e8	word	0x3f1d
+100315ea	word	0x3f30
+100315ec	word	0x3f5d
+100315ee	word	0x0
+100315f8	word	0x3039
+100315fa	word	0x3040
+100315fc	word	0x3047
+100315fe	word	0x3189
+10031600	word	0x3199
+10031602	word	0x31a0
+10031604	word	0x31a7
+10031606	word	0x3271
+10031608	word	0x333e
+1003160a	word	0x3343
+1003160c	word	0x335e
+1003160e	word	0x3374
+10031610	word	0x337b
+10031612	word	0x338b
+10031614	word	0x3402
+10031616	word	0x3407
+10031618	word	0x345e
+1003161a	word	0x3469
+1003161c	word	0x346e
+1003161e	word	0x34f3
+10031620	word	0x3501
+10031622	word	0x350c
+10031624	word	0x3554
+10031626	word	0x35e4
+10031628	word	0x3623
+1003162a	word	0x3672
+1003162c	word	0x36c6
+1003162e	word	0x36ff
+10031630	word	0x3742
+10031632	word	0x3754
+10031634	word	0x3772
+10031636	word	0x3785
+10031638	word	0x3792
+1003163a	word	0x379a
+1003163c	word	0x37f4
+1003163e	word	0x381b
+10031640	word	0x3823
+10031642	word	0x382a
+10031644	word	0x3834
+10031646	word	0x3888
+10031648	word	0x38ca
+1003164a	word	0x38d5
+1003164c	word	0x38e5
+1003164e	word	0x38ea
+10031650	word	0x391b
+10031652	word	0x3960
+10031654	word	0x3985
+10031656	word	0x3996
+10031658	word	0x39a8
+1003165a	word	0x39b2
+1003165c	word	0x39ed
+1003165e	word	0x39fd
+10031660	word	0x3a43
+10031662	word	0x3a69
+10031664	word	0x3a78
+10031666	word	0x3a80
+10031668	word	0x3a92
+1003166a	word	0x3a9a
+1003166c	word	0x3aa9
+1003166e	word	0x3aae
+10031670	word	0x3ab7
+10031672	word	0x3ac9
+10031674	word	0x3add
+10031676	word	0x3af7
+10031678	word	0x3afc
+1003167a	word	0x3b20
+1003167c	word	0x3b28
+1003167e	word	0x3b30
+10031680	word	0x3c47
+10031682	word	0x3c93
+10031684	word	0x3ca9
+10031686	word	0x3dcb
+10031688	word	0x3e5c
+1003168a	word	0x0
+10031694	word	0x326a
+10031696	word	0x326e
+10031698	word	0x3272
+1003169a	word	0x3276
+1003169c	word	0x327a
+1003169e	word	0x327e
+100316a0	word	0x3282
+100316a2	word	0x3286
+100316a4	word	0x328a
+100316a6	word	0x328e
+100316a8	word	0x3292
+100316aa	word	0x3296
+100316ac	word	0x329a
+100316ae	word	0x329e
+100316b0	word	0x32a2
+100316b2	word	0x32a6
+100316b4	word	0x32aa
+100316b6	word	0x32ae
+100316b8	word	0x32b2
+100316ba	word	0x32b6
+100316bc	word	0x32ba
+100316be	word	0x32be
+100316c0	word	0x32c2
+100316c2	word	0x32c6
+100316c4	word	0x32ca
+100316c6	word	0x32ce
+100316c8	word	0x32d2
+100316ca	word	0x32d6
+100316cc	word	0x32da
+100316ce	word	0x32de
+100316d0	word	0x32e2
+100316d2	word	0x32e6
+100316d4	word	0x32ea
+100316d6	word	0x32ee
+100316d8	word	0x32f2
+100316da	word	0x32f6
+100316dc	word	0x32fa
+100316de	word	0x32fe
+100316e0	word	0x3302
+100316e2	word	0x3306
+100316e4	word	0x330a
+100316e6	word	0x330e
+100316e8	word	0x3312
+100316ea	word	0x3316
+100316ec	word	0x331a
+100316ee	word	0x331e
+100316f0	word	0x3322
+100316f2	word	0x3326
+100316f4	word	0x332a
+100316f6	word	0x332e
+100316f8	word	0x3332
+100316fa	word	0x3336
+100316fc	word	0x333a
+100316fe	word	0x333e
+10031700	word	0x3342
+10031702	word	0x3346
+10031704	word	0x334a
+10031706	word	0x334e
+10031708	word	0x3352
+1003170a	word	0x3356
+1003170c	word	0x335a
+1003170e	word	0x335e
+10031710	word	0x3362
+10031712	word	0x3366
+10031714	word	0x336a
+10031716	word	0x336e
+10031718	word	0x3372
+1003171a	word	0x3376
+1003171c	word	0x337a
+1003171e	word	0x337e
+10031720	word	0x3382
+10031722	word	0x3386
+10031724	word	0x338a
+10031726	word	0x338e
+10031728	word	0x3392
+1003172a	word	0x3396
+1003172c	word	0x339a
+1003172e	word	0x339e
+10031730	word	0x33a2
+10031732	word	0x33a6
+10031734	word	0x33aa
+10031736	word	0x33ae
+10031738	word	0x33b2
+1003173a	word	0x33b6
+1003173c	word	0x34a3
+1003173e	word	0x34d0
+10031740	word	0x3545
+10031742	word	0x356d
+10031744	word	0x358d
+10031746	word	0x35e9
+10031748	word	0x35ee
+1003174a	word	0x35f9
+1003174c	word	0x360e
+1003174e	word	0x3613
+10031750	word	0x361e
+10031752	word	0x364f
+10031754	word	0x3657
+10031756	word	0x369b
+10031758	word	0x36c7
+1003175a	word	0x377d
+1003175c	word	0x3785
+1003175e	word	0x382d
+10031760	word	0x3889
+10031762	word	0x38a5
+10031764	word	0x38c0
+10031766	word	0x38e2
+10031768	word	0x3902
+1003176a	word	0x3925
+1003176c	word	0x394a
+1003176e	word	0x3b5e
+10031770	word	0x3b85
+10031772	word	0x3b9f
+10031774	word	0x3bbf
+10031776	word	0x3bde
+10031778	word	0x3c01
+1003177a	word	0x3c3f
+1003177c	word	0x3c6a
+1003177e	word	0x3c9d
+10031780	word	0x3cc5
+10031782	word	0x3ce3
+10031784	word	0x3d00
+10031786	word	0x3d0a
+10031788	word	0x3d10
+1003178a	word	0x3d16
+1003178c	word	0x3d31
+1003178e	word	0x3d53
+10031790	word	0x3d88
+10031792	word	0x3ddf
+10031794	word	0x3de4
+10031796	word	0x3def
+10031798	word	0x3e01
+1003179a	word	0x3e06
+1003179c	word	0x3e11
+1003179e	word	0x3e42
+100317a8	word	0x305f
+100317aa	word	0x3074
+100317ac	word	0x3099
+100317ae	word	0x3153
+100317b0	word	0x3288
+100317b2	word	0x32ae
+100317b4	word	0x32cc
+100317b6	word	0x32d7
+100317b8	word	0x32f4
+100317ba	word	0x3319
+100317bc	word	0x331e
+100317be	word	0x3323
+100317c0	word	0x33ba
+100317c2	word	0x33c9
+100317c4	word	0x340e
+100317c6	word	0x3419
+100317c8	word	0x3424
+100317ca	word	0x342f
+100317cc	word	0x3511
+100317ce	word	0x3519
+100317d0	word	0x3533
+100317d2	word	0x39d7
+100317d4	word	0x3a07
+100317d6	word	0x3bae
+100317d8	word	0x3c01
+100317da	word	0x3c09
+100317dc	word	0x3ca8
+100317de	word	0x3cba
+100317e0	word	0x3cd4
+100317e2	word	0x3d0b
+100317e4	word	0x3d2b
+100317e6	word	0x3d5d
+100317e8	word	0x3e24
+100317ea	word	0x3eae
+100317ec	word	0x3efa
+100317ee	word	0x3f63
+100317f0	word	0x3f6e
+100317f2	word	0x3f84
+100317fc	word	0x31b4
+100317fe	word	0x33a2
+10031800	word	0x3461
+10031802	word	0x3510
+10031804	word	0x3535
+10031806	word	0x39f5
+10031808	word	0x3b4d
+1003180a	word	0x3b8a
+1003180c	word	0x3ba0
+1003180e	word	0x3d74
+10031810	word	0x3d7f
+10031812	word	0x3d95
+10031814	word	0x3e69
+10031816	word	0x3e81
+10031818	word	0x3e8c
+1003181a	word	0x3f06
+1003181c	word	0x3f1f
+1003181e	word	0x3f48
+10031820	word	0x3f4d
+10031822	word	0x3f64
+10031824	word	0x3fb9
+10031826	word	0x0
+10031830	word	0x303d
+10031832	word	0x3042
+10031834	word	0x304c
+10031836	word	0x3080
+10031838	word	0x3098
+1003183a	word	0x30a0
+1003183c	word	0x30a6
+1003183e	word	0x30ec
+10031840	word	0x30f2
+10031842	word	0x310d
+10031844	word	0x313d
+10031846	word	0x3159
+10031848	word	0x3171
+1003184a	word	0x31c4
+1003184c	word	0x31f1
+1003184e	word	0x3256
+10031850	word	0x3268
+10031852	word	0x32b8
+10031854	word	0x32be
+10031856	word	0x32de
+10031858	word	0x3315
+1003185a	word	0x3326
+1003185c	word	0x336f
+1003185e	word	0x3381
+10031860	word	0x33d0
+10031862	word	0x33d6
+10031864	word	0x33e7
+10031866	word	0x344a
+10031868	word	0x3503
+1003186a	word	0x351b
+1003186c	word	0x3520
+1003186e	word	0x3789
+10031870	word	0x37a9
+10031872	word	0x37f8
+10031874	word	0x382b
+10031876	word	0x3861
+10031878	word	0x3897
+1003187a	word	0x38f8
+1003187c	word	0x3901
+1003187e	word	0x392e
+10031880	word	0x3949
+10031882	word	0x394f
+10031884	word	0x3958
+10031886	word	0x395f
+10031888	word	0x3981
+1003188a	word	0x39e0
+1003188c	word	0x39e8
+1003188e	word	0x39fb
+10031890	word	0x3a06
+10031892	word	0x3a0b
+10031894	word	0x3a1b
+10031896	word	0x3a25
+10031898	word	0x3a2c
+1003189a	word	0x3a37
+1003189c	word	0x3a40
+1003189e	word	0x3a56
+100318a0	word	0x3a61
+100318a2	word	0x3a7b
+100318a4	word	0x3a87
+100318a6	word	0x3a8f
+100318a8	word	0x3a9f
+100318aa	word	0x3ab4
+100318ac	word	0x3af4
+100318ae	word	0x3b01
+100318b0	word	0x3b2b
+100318b2	word	0x3b30
+100318b4	word	0x3b3b
+100318b6	word	0x3b40
+100318b8	word	0x3b5e
+100318ba	word	0x3bea
+100318bc	word	0x3bf7
+100318be	word	0x3cd1
+100318c0	word	0x3e29
+100318c2	word	0x3efd
+100318c4	word	0x3f26
+100318c6	word	0x0
+100318d0	word	0x30cb
+100318d2	word	0x30e7
+100318d4	word	0x310a
+100318d6	word	0x311d
+100318d8	word	0x3170
+100318da	word	0x3769
+100318e4	word	0x389f
+100318e6	word	0x38a3
+100318e8	word	0x38a7
+100318ea	word	0x38ab
+100318ec	word	0x38af
+100318ee	word	0x38b3
+100318f0	word	0x38b7
+100318f2	word	0x38bb
+100318f4	word	0x38bf
+100318f6	word	0x38c3
+100318f8	word	0x38c7
+100318fa	word	0x38cb
+100318fc	word	0x38cf
+100318fe	word	0x38d3
+10031900	word	0x38d7
+10031902	word	0x38db
+10031904	word	0x38df
+10031906	word	0x38e3
+10031908	word	0x38e7
+1003190a	word	0x38eb
+1003190c	word	0x38ef
+1003190e	word	0x38f3
+10031910	word	0x38f7
+10031912	word	0x38fb
+10031914	word	0x38ff
+10031916	word	0x3903
+10031918	word	0x3907
+1003191a	word	0x390b
+1003191c	word	0x390f
+1003191e	word	0x3913
+10031920	word	0x3917
+10031922	word	0x391b
+10031924	word	0x3941
+10031926	word	0x395e
+10031928	word	0x39b2
+1003192a	word	0x3a8c
+1003192c	word	0x3a94
+1003192e	word	0x3aac
+10031930	word	0x3ac4
+10031932	word	0x3b1b
+10031934	word	0x3b3d
+10031936	word	0x3b70
+10031938	word	0x3b7b
+1003193a	word	0x3bb3
+1003193c	word	0x3bf6
+1003193e	word	0x3bfc
+10031940	word	0x3d7e
+10031942	word	0x3de7
+10031944	word	0x3def
+10031946	word	0x3df5
+10031948	word	0x3dfe
+1003194a	word	0x3e05
+1003194c	word	0x3e11
+1003194e	word	0x3e17
+10031950	word	0x3e26
+10031952	word	0x3e3a
+10031954	word	0x3e5d
+10031956	word	0x3eac
+10031958	word	0x3ed5
+1003195a	word	0x3f11
+1003195c	word	0x3f17
+1003195e	word	0x3f2b
+10031960	word	0x3f5d
+10031962	word	0x3f63
+10031964	word	0x3f6f
+10031966	word	0x3f75
+10031968	word	0x3f9d
+1003196a	word	0x3fd0
+10031974	word	0x3008
+10031976	word	0x3073
+10031978	word	0x3079
+1003197a	word	0x30ca
+1003197c	word	0x30d0
+1003197e	word	0x30f4
+10031980	word	0x3117
+10031982	word	0x314b
+10031984	word	0x3151
+10031986	word	0x315d
+10031988	word	0x31a4
+1003198a	word	0x31ed
+1003198c	word	0x31f2
+1003198e	word	0x31f8
+10031990	word	0x31fc
+10031992	word	0x3202
+10031994	word	0x3206
+10031996	word	0x320c
+10031998	word	0x3210
+1003199a	word	0x3216
+1003199c	word	0x321a
+1003199e	word	0x321f
+100319a0	word	0x3225
+100319a2	word	0x3229
+100319a4	word	0x322f
+100319a6	word	0x3233
+100319a8	word	0x3239
+100319aa	word	0x323d
+100319ac	word	0x3243
+100319ae	word	0x3247
+100319b0	word	0x3260
+100319b2	word	0x3272
+100319b4	word	0x328e
+100319b6	word	0x347b
+100319b8	word	0x3481
+100319ba	word	0x3487
+100319bc	word	0x348d
+100319be	word	0x3493
+100319c0	word	0x3499
+100319c2	word	0x34a0
+100319c4	word	0x34a7
+100319c6	word	0x34ae
+100319c8	word	0x34b5
+100319ca	word	0x34bc
+100319cc	word	0x34c3
+100319ce	word	0x34ca
+100319d0	word	0x34d2
+100319d2	word	0x34da
+100319d4	word	0x34e2
+100319d6	word	0x34ee
+100319d8	word	0x34f7
+100319da	word	0x34fc
+100319dc	word	0x3502
+100319de	word	0x350c
+100319e0	word	0x3515
+100319e2	word	0x3520
+100319e4	word	0x352c
+100319e6	word	0x3531
+100319e8	word	0x3541
+100319ea	word	0x3546
+100319ec	word	0x354c
+100319ee	word	0x3552
+100319f0	word	0x3568
+100319f2	word	0x356f
+100319f4	word	0x357d
+100319f6	word	0x3583
+100319f8	word	0x358e
+100319fa	word	0x359a
+100319fc	word	0x35af
+100319fe	word	0x35b6
+10031a00	word	0x35ca
+10031a02	word	0x35d1
+10031a04	word	0x35f8
+10031a06	word	0x35fe
+10031a08	word	0x3609
+10031a0a	word	0x3615
+10031a0c	word	0x362a
+10031a0e	word	0x3631
+10031a10	word	0x3645
+10031a12	word	0x364c
+10031a14	word	0x3664
+10031a16	word	0x3670
+10031a18	word	0x3676
+10031a1a	word	0x3682
+10031a1c	word	0x3691
+10031a1e	word	0x3697
+10031a20	word	0x36a0
+10031a22	word	0x36ac
+10031a24	word	0x36ba
+10031a26	word	0x36c0
+10031a28	word	0x36cc
+10031a2a	word	0x36d2
+10031a2c	word	0x36df
+10031a2e	word	0x36e9
+10031a30	word	0x36f0
+10031a32	word	0x3708
+10031a34	word	0x3717
+10031a36	word	0x371e
+10031a38	word	0x372b
+10031a3a	word	0x374e
+10031a3c	word	0x3763
+10031a3e	word	0x3789
+10031a40	word	0x37c9
+10031a42	word	0x37cf
+10031a44	word	0x37f9
+10031a46	word	0x37ff
+10031a48	word	0x381b
+10031a4a	word	0x3833
+10031a4c	word	0x3859
+10031a4e	word	0x38d3
+10031a50	word	0x38f6
+10031a52	word	0x3900
+10031a54	word	0x3938
+10031a56	word	0x3940
+10031a58	word	0x398c
+10031a5a	word	0x399c
+10031a5c	word	0x39a2
+10031a5e	word	0x39ae
+10031a60	word	0x39b4
+10031a62	word	0x39c4
+10031a64	word	0x39ca
+10031a66	word	0x39df
+10031a68	word	0x39ed
+10031a6a	word	0x39f8
+10031a6c	word	0x39ff
+10031a6e	word	0x3a1a
+10031a70	word	0x3a1f
+10031a72	word	0x3a27
+10031a74	word	0x3a2d
+10031a76	word	0x3a34
+10031a78	word	0x3a3a
+10031a7a	word	0x3a41
+10031a7c	word	0x3a47
+10031a7e	word	0x3a4f
+10031a80	word	0x3a56
+10031a82	word	0x3a5b
+10031a84	word	0x3a63
+10031a86	word	0x3a6c
+10031a88	word	0x3a78
+10031a8a	word	0x3a7d
+10031a8c	word	0x3a82
+10031a8e	word	0x3a88
+10031a90	word	0x3a8c
+10031a92	word	0x3a92
+10031a94	word	0x3a97
+10031a96	word	0x3a9d
+10031a98	word	0x3aa2
+10031a9a	word	0x3ab1
+10031a9c	word	0x3ac7
+10031a9e	word	0x3ad2
+10031aa0	word	0x3ad7
+10031aa2	word	0x3ae2
+10031aa4	word	0x3ae7
+10031aa6	word	0x3af2
+10031aa8	word	0x3af7
+10031aaa	word	0x3b04
+10031aac	word	0x3b12
+10031aae	word	0x3b18
+10031ab0	word	0x3b25
+10031ab2	word	0x3b45
+10031ab4	word	0x3b4b
+10031ab6	word	0x3b67
+10031ab8	word	0x3b9a
+10031aba	word	0x3ba3
+10031abc	word	0x3baf
+10031abe	word	0x3be6
+10031ac0	word	0x3bef
+10031ac2	word	0x3bfb
+10031ac4	word	0x3c34
+10031ac6	word	0x3c3d
+10031ac8	word	0x3c49
+10031aca	word	0x3c62
+10031acc	word	0x3c82
+10031ace	word	0x3c87
+10031ad0	word	0x3d5b
+10031ad2	word	0x3d6f
+10031ad4	word	0x3d90
+10031ad6	word	0x3d96
+10031ad8	word	0x3dc8
+10031ada	word	0x3e1f
+10031adc	word	0x3e27
+10031ade	word	0x3e67
+10031ae0	word	0x3e71
+10031ae2	word	0x3e99
+10031ae4	word	0x3eb2
+10031ae6	word	0x3ef3
+10031ae8	word	0x3f23
+10031aea	word	0x3f35
+10031aec	word	0x3f87
+10031aee	word	0x3f8d
+10031af0	word	0x3fb1
+10031af2	word	0x3fcf
+10031af4	word	0x3ff1
+10031af6	word	0x3ffc
+10031b00	word	0x300b
+10031b02	word	0x3043
+10031b04	word	0x304d
+10031b06	word	0x309d
+10031b08	word	0x30a8
+10031b0a	word	0x30b2
+10031b0c	word	0x30c3
+10031b0e	word	0x30ce
+10031b10	word	0x3281
+10031b12	word	0x3292
+10031b14	word	0x329a
+10031b16	word	0x32a0
+10031b18	word	0x32a5
+10031b1a	word	0x32ab
+10031b1c	word	0x3317
+10031b1e	word	0x331d
+10031b20	word	0x3333
+10031b22	word	0x333e
+10031b24	word	0x3355
+10031b26	word	0x3361
+10031b28	word	0x336e
+10031b2a	word	0x3375
+10031b2c	word	0x33ac
+10031b2e	word	0x33fb
+10031b30	word	0x340e
+10031b32	word	0x3440
+10031b34	word	0x3459
+10031b36	word	0x3468
+10031b38	word	0x346d
+10031b3a	word	0x348e
+10031b3c	word	0x3493
+10031b3e	word	0x34c7
+10031b40	word	0x34cc
+10031b42	word	0x34da
+10031b44	word	0x34e2
+10031b46	word	0x34ee
+10031b48	word	0x34f5
+10031b4a	word	0x34fe
+10031b4c	word	0x3511
+10031b4e	word	0x351b
+10031b50	word	0x3527
+10031b52	word	0x3530
+10031b54	word	0x3538
+10031b56	word	0x3542
+10031b58	word	0x3548
+10031b5a	word	0x354e
+10031b5c	word	0x3570
+10031b5e	word	0x35e9
+10031b60	word	0x35ef
+10031b62	word	0x3608
+10031b64	word	0x360e
+10031b66	word	0x36de
+10031b68	word	0x3701
+10031b6a	word	0x370e
+10031b6c	word	0x371a
+10031b6e	word	0x3722
+10031b70	word	0x372a
+10031b72	word	0x3736
+10031b74	word	0x375a
+10031b76	word	0x3762
+10031b78	word	0x3772
+10031b7a	word	0x3779
+10031b7c	word	0x3783
+10031b7e	word	0x37ad
+10031b80	word	0x37bb
+10031b82	word	0x37c1
+10031b84	word	0x37e4
+10031b86	word	0x37eb
+10031b88	word	0x3804
+10031b8a	word	0x3818
+10031b8c	word	0x381e
+10031b8e	word	0x3827
+10031b90	word	0x383a
+10031b92	word	0x385e
+10031b94	word	0x38f3
+10031b96	word	0x3913
+10031b98	word	0x3921
+10031b9a	word	0x3926
+10031b9c	word	0x3b69
+10031b9e	word	0x3b77
+10031ba0	word	0x3b7d
+10031ba2	word	0x3b97
+10031ba4	word	0x3b9c
+10031ba6	word	0x3bab
+10031ba8	word	0x3bb4
+10031baa	word	0x3bc1
+10031bac	word	0x3bcc
+10031bae	word	0x3bde
+10031bb0	word	0x3bf1
+10031bb2	word	0x3bfc
+10031bb4	word	0x3c02
+10031bb6	word	0x3c08
+10031bb8	word	0x3c0d
+10031bba	word	0x3c16
+10031bbc	word	0x3c33
+10031bbe	word	0x3c39
+10031bc0	word	0x3c44
+10031bc2	word	0x3c49
+10031bc4	word	0x3c51
+10031bc6	word	0x3c57
+10031bc8	word	0x3c61
+10031bca	word	0x3c68
+10031bcc	word	0x3c7c
+10031bce	word	0x3c83
+10031bd0	word	0x3c89
+10031bd2	word	0x3c97
+10031bd4	word	0x3c9e
+10031bd6	word	0x3ca3
+10031bd8	word	0x3cac
+10031bda	word	0x3cb9
+10031bdc	word	0x3cbf
+10031bde	word	0x3cd9
+10031be0	word	0x3cea
+10031be2	word	0x3cf0
+10031be4	word	0x3d01
+10031be6	word	0x3d66
+10031bf0	word	0x3102
+10031bf2	word	0x310e
+10031bf4	word	0x3141
+10031bf6	word	0x3167
+10031bf8	word	0x31a1
+10031bfa	word	0x31e6
+10031bfc	word	0x33b9
+10031bfe	word	0x33c4
+10031c00	word	0x33cc
+10031c02	word	0x33f5
+10031c04	word	0x342c
+10031c06	word	0x3444
+10031c08	word	0x344f
+10031c0a	word	0x3473
+10031c0c	word	0x347c
+10031c0e	word	0x3483
+10031c10	word	0x348c
+10031c12	word	0x34cc
+10031c14	word	0x34d1
+10031c16	word	0x34f9
+10031c18	word	0x351e
+10031c1a	word	0x3543
+10031c1c	word	0x3556
+10031c1e	word	0x356e
+10031c20	word	0x3580
+10031c22	word	0x35a4
+10031c24	word	0x35cb
+10031c26	word	0x35d8
+10031c28	word	0x360c
+10031c2a	word	0x3619
+10031c2c	word	0x362c
+10031c2e	word	0x36f4
+10031c30	word	0x381a
+10031c32	word	0x3913
+10031c34	word	0x395c
+10031c36	word	0x3af8
+10031c38	word	0x3c77
+10031c3a	word	0x3f8f
+10031c3c	word	0x3fb6
+10031c3e	word	0x3fc3
+10031c48	word	0x31c1
+10031c4a	word	0x32b5
+10031c4c	word	0x3301
+10031c4e	word	0x330c
+10031c50	word	0x3337
+10031c52	word	0x3342
+10031c54	word	0x33a5
+10031c56	word	0x33b7
+10031c58	word	0x3489
+10031c5a	word	0x3493
+10031c5c	word	0x34a0
+10031c5e	word	0x34bb
+10031c60	word	0x34c2
+10031c62	word	0x34da
+10031c64	word	0x3501
+10031c66	word	0x35b8
+10031c68	word	0x35bd
+10031c6a	word	0x35cf
+10031c6c	word	0x35ed
+10031c6e	word	0x3601
+10031c70	word	0x3607
+10031c72	word	0x3676
+10031c74	word	0x367b
+10031c76	word	0x3680
+10031c78	word	0x3685
+10031c7a	word	0x3695
+10031c7c	word	0x36c4
+10031c7e	word	0x36d2
+10031c80	word	0x3719
+10031c82	word	0x371e
+10031c84	word	0x3763
+10031c86	word	0x3768
+10031c88	word	0x376f
+10031c8a	word	0x3774
+10031c8c	word	0x377b
+10031c8e	word	0x3780
+10031c90	word	0x37ef
+10031c92	word	0x37f8
+10031c94	word	0x37fe
+10031c96	word	0x3888
+10031c98	word	0x3897
+10031c9a	word	0x38a6
+10031c9c	word	0x38af
+10031c9e	word	0x38c4
+10031ca0	word	0x38f4
+10031ca2	word	0x3a10
+10031ca4	word	0x3a17
+10031ca6	word	0x3a9a
+10031ca8	word	0x3aa2
+10031caa	word	0x3ab7
+10031cac	word	0x3ac2
+10031cae	word	0x3b59
+10031cb0	word	0x3c40
+10031cb2	word	0x3c4f
+10031cb4	word	0x3c6a
+10031cb6	word	0x3f8f
+10031cc0	word	0x30d2
+10031cc2	word	0x3259
+10031cc4	word	0x3289
+10031cc6	word	0x32af
+10031cc8	word	0x3497
+10031cca	word	0x36c5
+10031ccc	word	0x36c9
+10031cce	word	0x36cd
+10031cd0	word	0x36d1
+10031cd2	word	0x36d5
+10031cd4	word	0x36d9
+10031cd6	word	0x36dd
+10031cd8	word	0x36e1
+10031cda	word	0x3743
+10031cdc	word	0x383f
+10031cde	word	0x3857
+10031ce0	word	0x387b
+10031ce2	word	0x3b8b
+10031ce4	word	0x3ccf
+10031ce6	word	0x3e52
+10031ce8	word	0x3e82
+10031cea	word	0x3ea8
+10031cf4	word	0x3090
+10031cf6	word	0x32b7
+10031cf8	word	0x32bb
+10031cfa	word	0x32bf
+10031cfc	word	0x32c3
+10031cfe	word	0x32c7
+10031d00	word	0x32cb
+10031d02	word	0x32cf
+10031d04	word	0x32d3
+10031d06	word	0x330a
+10031d08	word	0x333f
+10031d0a	word	0x3358
+10031d0c	word	0x335f
+10031d0e	word	0x3367
+10031d10	word	0x336c
+10031d12	word	0x3370
+10031d14	word	0x3374
+10031d16	word	0x339d
+10031d18	word	0x33c3
+10031d1a	word	0x33e1
+10031d1c	word	0x33e8
+10031d1e	word	0x33ec
+10031d20	word	0x33f0
+10031d22	word	0x33f4
+10031d24	word	0x33f8
+10031d26	word	0x33fc
+10031d28	word	0x3400
+10031d2a	word	0x3404
+10031d2c	word	0x344e
+10031d2e	word	0x3454
+10031d30	word	0x3458
+10031d32	word	0x345c
+10031d34	word	0x3460
+10031d36	word	0x34c6
+10031d38	word	0x34d1
+10031d3a	word	0x34ec
+10031d3c	word	0x34f3
+10031d3e	word	0x34f8
+10031d40	word	0x34fc
+10031d42	word	0x3500
+10031d44	word	0x3521
+10031d46	word	0x354b
+10031d48	word	0x357d
+10031d4a	word	0x3584
+10031d4c	word	0x3588
+10031d4e	word	0x358c
+10031d50	word	0x3590
+10031d52	word	0x3594
+10031d54	word	0x3598
+10031d56	word	0x359c
+10031d58	word	0x35a0
+10031d5a	word	0x35ea
+10031d5c	word	0x35f0
+10031d5e	word	0x35f4
+10031d60	word	0x35f8
+10031d62	word	0x35fc
+10031d64	word	0x367a
+10031d66	word	0x36af
+10031d68	word	0x36c8
+10031d6a	word	0x36cf
+10031d6c	word	0x36d7
+10031d6e	word	0x36dc
+10031d70	word	0x36e0
+10031d72	word	0x36e4
+10031d74	word	0x370d
+10031d76	word	0x3733
+10031d78	word	0x3751
+10031d7a	word	0x3758
+10031d7c	word	0x375c
+10031d7e	word	0x3760
+10031d80	word	0x3764
+10031d82	word	0x3768
+10031d84	word	0x376c
+10031d86	word	0x3770
+10031d88	word	0x3774
+10031d8a	word	0x37be
+10031d8c	word	0x37c4
+10031d8e	word	0x37c8
+10031d90	word	0x37cc
+10031d92	word	0x37d0
+10031d94	word	0x3836
+10031d96	word	0x3841
+10031d98	word	0x385c
+10031d9a	word	0x3863
+10031d9c	word	0x3868
+10031d9e	word	0x386c
+10031da0	word	0x3870
+10031da2	word	0x3891
+10031da4	word	0x38bb
+10031da6	word	0x38ed
+10031da8	word	0x38f4
+10031daa	word	0x38f8
+10031dac	word	0x38fc
+10031dae	word	0x3900
+10031db0	word	0x3904
+10031db2	word	0x3908
+10031db4	word	0x390c
+10031db6	word	0x3910
+10031db8	word	0x395a
+10031dba	word	0x3960
+10031dbc	word	0x3964
+10031dbe	word	0x3968
+10031dc0	word	0x396c
+10031dc2	word	0x3a9e
+10031dc4	word	0x3b53
+10031dc6	word	0x3b71
+10031dc8	word	0x3b7d
+10031dca	word	0x3c89
+10031dcc	word	0x3cbb
+10031dce	word	0x3cc6
+10031dd0	word	0x3ce9
+10031dd2	word	0x3dad
+10031dd4	word	0x3dba
+10031dd6	word	0x3dcf
+10031dd8	word	0x3de1
+10031dda	word	0x0
+10031de4	word	0x3112
+10031de6	word	0x3177
+10031de8	word	0x31af
+10031dea	word	0x3709
+10031dec	word	0x37c4
+10031dee	word	0x3995
+10031df0	word	0x399e
+10031df2	word	0x39ca
+10031df4	word	0x39d0
+10031df6	word	0x39d9
+10031df8	word	0x39e0
+10031dfa	word	0x3ab5
+10031dfc	word	0x3b11
+10031dfe	word	0x3b26
+10031e00	word	0x3b6c
+10031e02	word	0x3b72
+10031e04	word	0x3b7e
+10031e06	word	0x3bd2
+10031e08	word	0x3bf0
+10031e0a	word	0x3cb5
+10031e0c	word	0x3cdf
+10031e0e	word	0x3d2a
+10031e10	word	0x3d76
+10031e12	word	0x3dc5
+10031e14	word	0x3e0d
+10031e16	word	0x3e73
+10031e18	word	0x3e8a
+10031e1a	word	0x3e9b
+10031e1c	word	0x3ed7
+10031e1e	word	0x3f5f
+10031e20	word	0x3f9c
+10031e22	word	0x3fb3
+10031e2c	word	0x3126
+10031e2e	word	0x3137
+10031e30	word	0x3171
+10031e32	word	0x317e
+10031e34	word	0x3188
+10031e36	word	0x3196
+10031e38	word	0x319f
+10031e3a	word	0x31a9
+10031e3c	word	0x31dd
+10031e3e	word	0x31e8
+10031e40	word	0x31f2
+10031e42	word	0x320b
+10031e44	word	0x3215
+10031e46	word	0x3228
+10031e48	word	0x324c
+10031e4a	word	0x3283
+10031e4c	word	0x32b8
+10031e4e	word	0x32cb
+10031e50	word	0x333b
+10031e52	word	0x3358
+10031e54	word	0x33a0
+10031e56	word	0x340c
+10031e58	word	0x342b
+10031e5a	word	0x34a0
+10031e5c	word	0x34ac
+10031e5e	word	0x34bf
+10031e60	word	0x34d1
+10031e62	word	0x34ec
+10031e64	word	0x34f4
+10031e66	word	0x34fc
+10031e68	word	0x3513
+10031e6a	word	0x352c
+10031e6c	word	0x3548
+10031e6e	word	0x3551
+10031e70	word	0x3557
+10031e72	word	0x3560
+10031e74	word	0x3565
+10031e76	word	0x3574
+10031e78	word	0x359b
+10031e7a	word	0x35c4
+10031e7c	word	0x35d5
+10031e7e	word	0x375c
+10031e80	word	0x376a
+10031e82	word	0x3770
+10031e84	word	0x3780
+10031e86	word	0x3785
+10031e88	word	0x379d
+10031e8a	word	0x37a3
+10031e8c	word	0x37b2
+10031e8e	word	0x37b8
+10031e90	word	0x37c7
+10031e92	word	0x37cd
+10031e94	word	0x37db
+10031e96	word	0x37e4
+10031e98	word	0x37f3
+10031e9a	word	0x37f8
+10031e9c	word	0x3802
+10031e9e	word	0x3810
+10031ea0	word	0x3850
+10031ea2	word	0x386d
+10031ea4	word	0x388a
+10031ea6	word	0x39f2
+10031ea8	word	0x39f9
+10031eaa	word	0x39ff
+10031eac	word	0x3a32
+10031eae	word	0x3a84
+10031eb0	word	0x3ad9
+10031eb2	word	0x3af1
+10031eb4	word	0x3b38
+10031eb6	word	0x3b9d
+10031eb8	word	0x3ba9
+10031eba	word	0x3c21
+10031ebc	word	0x3c3b
+10031ebe	word	0x3c44
+10031ec0	word	0x3cc4
+10031ec2	word	0x3cd0
+10031ec4	word	0x3d4f
+10031ec6	word	0x3d5c
+10031ec8	word	0x3d75
+10031eca	word	0x3d93
+10031ecc	word	0x3dd1
+10031ece	word	0x3e00
+10031ed0	word	0x3eb9
+10031ed2	word	0x3f1e
+10031ed4	word	0x3fd2
+10031ed6	word	0x3ff2
+10031ee0	word	0x30e2
+10031ee2	word	0x310b
+10031ee4	word	0x3164
+10031ee6	word	0x32f2
+10031ee8	word	0x33d2
+10031eea	word	0x349b
+10031eec	word	0x34cc
+10031eee	word	0x34e2
+10031ef0	word	0x3523
+10031ef2	word	0x3542
+10031ef4	word	0x35df
+10031ef6	word	0x3613
+10031ef8	word	0x3642
+10031efa	word	0x36bf
+10031efc	word	0x3726
+10031efe	word	0x3753
+10031f00	word	0x3766
+10031f02	word	0x376c
+10031f04	word	0x3786
+10031f06	word	0x3795
+10031f08	word	0x37a2
+10031f0a	word	0x37ae
+10031f0c	word	0x37be
+10031f0e	word	0x37c5
+10031f10	word	0x37d4
+10031f12	word	0x37e0
+10031f14	word	0x37ed
+10031f16	word	0x3811
+10031f18	word	0x3823
+10031f1a	word	0x3831
+10031f1c	word	0x3846
+10031f1e	word	0x3850
+10031f20	word	0x3876
+10031f22	word	0x38a9
+10031f24	word	0x38b8
+10031f26	word	0x38c1
+10031f28	word	0x38e5
+10031f2a	word	0x3914
+10031f2c	word	0x3955
+10031f2e	word	0x3976
+10031f30	word	0x3998
+10031f32	word	0x39e1
+10031f34	word	0x3a2a
+10031f36	word	0x3ad4
+10031f38	word	0x3adf
+10031f3a	word	0x3b84
+10031f3c	word	0x3bf2
+10031f3e	word	0x3f19
+10031f40	word	0x3f47
+10031f42	word	0x3fef
+10031f4c	word	0x3213
+10031f4e	word	0x3542
+10031f50	word	0x3560
+10031f52	word	0x3750
+10031f54	word	0x3762
+10031f56	word	0x3774
+10031f58	word	0x3796
+10031f5a	word	0x37a8
+10031f5c	word	0x37ba
+10031f5e	word	0x37cc
+10031f60	word	0x37de
+10031f62	word	0x37f0
+10031f64	word	0x3802
+10031f66	word	0x386e
+10031f68	word	0x3878
+10031f6a	word	0x3890
+10031f6c	word	0x3897
+10031f6e	word	0x38a1
+10031f70	word	0x38a9
+10031f72	word	0x38b6
+10031f74	word	0x38bd
+10031f76	word	0x38ed
+10031f78	word	0x3986
+10031f7a	word	0x39fb
+10031f7c	word	0x3ab9
+10031f7e	word	0x3acb
+10031f80	word	0x3ad8
+10031f82	word	0x3ae4
+10031f84	word	0x3aee
+10031f86	word	0x3af6
+10031f88	word	0x3b01
+10031f8a	word	0x3b31
+10031f8c	word	0x3b61
+10031f8e	word	0x3bf8
+10031f90	word	0x3ca8
+10031f92	word	0x3ccb
+10031f94	word	0x3d49
+10031f96	word	0x3e1a
+10031f98	word	0x3f9f
+10031f9a	word	0x3faf
+10031f9c	word	0x3fca
+10031f9e	word	0x3fea
+10031fa8	word	0x3040
+10031faa	word	0x3051
+10031fac	word	0x308c
+10031fae	word	0x30a8
+10031fb0	word	0x3103
+10031fb2	word	0x310e
+10031fb4	word	0x313c
+10031fb6	word	0x314a
+10031fb8	word	0x3159
+10031fba	word	0x3167
+10031fbc	word	0x316f
+10031fbe	word	0x317c
+10031fc0	word	0x319a
+10031fc2	word	0x31a4
+10031fc4	word	0x31ad
+10031fc6	word	0x31b8
+10031fc8	word	0x31cd
+10031fca	word	0x31d4
+10031fcc	word	0x31da
+10031fce	word	0x31f0
+10031fd0	word	0x320b
+10031fd2	word	0x3218
+10031fd4	word	0x3239
+10031fd6	word	0x3245
+10031fd8	word	0x326c
+10031fda	word	0x3279
+10031fdc	word	0x327e
+10031fde	word	0x328c
+10031fe0	word	0x3367
+10031fe2	word	0x338a
+10031fe4	word	0x3395
+10031fe6	word	0x33b8
+10031fe8	word	0x3407
+10031fea	word	0x3551
+10031fec	word	0x3558
+10031fee	word	0x37fd
+10031ff0	word	0x3804
+10031ff2	word	0x3891
+10031ff4	word	0x3987
+10031ff6	word	0x398f
+10031ff8	word	0x3a42
+10031ffa	word	0x3b24
+10031ffc	word	0x3bbd
+10031ffe	word	0x3bc3
+10032000	word	0x3c65
+10032002	word	0x3c6b
+10032004	word	0x3c7b
+10032006	word	0x3d1b
+10032008	word	0x3d32
+1003200a	word	0x3dd5
+1003200c	word	0x3ecb
+1003200e	word	0x3ed3
+10032010	word	0x3f86
+10032012	word	0x0
+1003201c	word	0x3068
+1003201e	word	0x3101
+10032020	word	0x3107
+10032022	word	0x31a9
+10032024	word	0x31af
+10032026	word	0x31bf
+10032028	word	0x325f
+1003202a	word	0x3276
+1003202c	word	0x32a6
+1003202e	word	0x3333
+10032030	word	0x3603
+10032032	word	0x361a
+10032034	word	0x3965
+10032036	word	0x3969
+10032038	word	0x396d
+1003203a	word	0x3971
+1003203c	word	0x3975
+1003203e	word	0x3979
+10032040	word	0x397d
+10032042	word	0x3981
+10032044	word	0x3985
+10032046	word	0x3989
+10032048	word	0x398d
+1003204a	word	0x3991
+1003204c	word	0x399e
+1003204e	word	0x3a79
+10032050	word	0x3a91
+10032052	word	0x3aa0
+10032054	word	0x3acc
+10032056	word	0x3b2c
+10032058	word	0x3b50
+1003205a	word	0x0
+10032064	word	0x355a
+10032066	word	0x36ff
+10032068	word	0x371c
+1003206a	word	0x3748
+1003206c	word	0x3781
+1003206e	word	0x378e
+10032070	word	0x386d
+10032072	word	0x387c
+10032074	word	0x3902
+10032076	word	0x3908
+10032078	word	0x390d
+1003207a	word	0x3913
+1003207c	word	0x391a
+1003207e	word	0x392c
+10032080	word	0x39b9
+10032082	word	0x3a35
+10032084	word	0x3a61
+10032086	word	0x3a89
+10032088	word	0x3ac0
+1003208a	word	0x3aca
+1003208c	word	0x3b1c
+1003208e	word	0x3ce4
+10032090	word	0x3cf1
+10032092	word	0x3cff
+10032094	word	0x3d2f
+10032096	word	0x3dd8
+10032098	word	0x3e15
+1003209a	word	0x3e1f
+1003209c	word	0x3e37
+1003209e	word	0x3e60
+100320a0	word	0x3e94
+100320a2	word	0x3ec3
+100320ac	word	0x3030
+100320ae	word	0x3036
+100320b0	word	0x303c
+100320b2	word	0x3042
+100320b4	word	0x307e
+100320b6	word	0x308e
+100320b8	word	0x30ed
+100320ba	word	0x3105
+100320bc	word	0x3122
+100320be	word	0x3131
+100320c0	word	0x313b
+100320c2	word	0x3148
+100320c4	word	0x3157
+100320c6	word	0x315c
+100320c8	word	0x3167
+100320ca	word	0x3175
+100320cc	word	0x31e6
+100320ce	word	0x3217
+100320d0	word	0x3224
+100320d2	word	0x3248
+100320d4	word	0x3263
+100320d6	word	0x326f
+100320d8	word	0x3277
+100320da	word	0x32a2
+100320dc	word	0x32b4
+100320de	word	0x32c8
+100320e0	word	0x32d5
+100320e2	word	0x32dc
+100320e4	word	0x32e5
+100320e6	word	0x32ea
+100320e8	word	0x333a
+100320ea	word	0x3346
+100320ec	word	0x334e
+100320ee	word	0x3378
+100320f0	word	0x3385
+100320f2	word	0x33c3
+100320f4	word	0x33f6
+100320f6	word	0x3419
+100320f8	word	0x3457
+100320fa	word	0x3472
+100320fc	word	0x3495
+100320fe	word	0x34c9
+10032100	word	0x3512
+10032102	word	0x355b
+10032104	word	0x3576
+10032106	word	0x35a7
+10032108	word	0x35ca
+1003210a	word	0x3616
+1003210c	word	0x3631
+1003210e	word	0x364c
+10032110	word	0x3656
+10032112	word	0x3677
+10032114	word	0x36b3
+10032116	word	0x36ce
+10032118	word	0x36f1
+1003211a	word	0x371c
+1003211c	word	0x3741
+1003211e	word	0x3774
+10032120	word	0x3797
+10032122	word	0x37bb
+10032124	word	0x37e2
+10032126	word	0x37fd
+10032128	word	0x3820
+1003212a	word	0x3845
+1003212c	word	0x3860
+1003212e	word	0x3893
+10032130	word	0x38ce
+10032132	word	0x38f1
+10032134	word	0x3924
+10032136	word	0x3947
+10032138	word	0x3962
+1003213a	word	0x3995
+1003213c	word	0x39c0
+1003213e	word	0x39e6
+10032140	word	0x3a0a
+10032142	word	0x3a2e
+10032144	word	0x3a5b
+10032146	word	0x3a76
+10032148	word	0x3a91
+1003214a	word	0x3aa3
+1003214c	word	0x3aad
+1003214e	word	0x3ab3
+10032150	word	0x3ab7
+10032152	word	0x3ac8
+10032154	word	0x3ad3
+10032156	word	0x3ad9
+10032158	word	0x3ae5
+1003215a	word	0x3af1
+1003215c	word	0x3afd
+1003215e	word	0x3b09
+10032160	word	0x3b17
+10032162	word	0x3b22
+10032164	word	0x3b29
+10032166	word	0x3b2f
+10032168	word	0x3b35
+1003216a	word	0x3b39
+1003216c	word	0x3b3f
+1003216e	word	0x3b51
+10032170	word	0x3b5c
+10032172	word	0x3b63
+10032174	word	0x3b69
+10032176	word	0x3b6f
+10032178	word	0x3b73
+1003217a	word	0x3b79
+1003217c	word	0x3b89
+1003217e	word	0x3b93
+10032180	word	0x3b9f
+10032182	word	0x3ba5
+10032184	word	0x3baa
+10032186	word	0x3bb0
+10032188	word	0x3bbc
+1003218a	word	0x3bc2
+1003218c	word	0x3bc6
+1003218e	word	0x3bcc
+10032190	word	0x3bd0
+10032192	word	0x3bd6
+10032194	word	0x3bda
+10032196	word	0x3bdf
+10032198	word	0x3be4
+1003219a	word	0x3be9
+1003219c	word	0x3bee
+1003219e	word	0x3bf3
+100321a0	word	0x3bf8
+100321a2	word	0x3bfd
+100321a4	word	0x3c02
+100321a6	word	0x3c07
+100321a8	word	0x3c0c
+100321aa	word	0x3c18
+100321ac	word	0x3c24
+100321ae	word	0x3c2a
+100321b0	word	0x3c2e
+100321b2	word	0x3c34
+100321b4	word	0x3c38
+100321b6	word	0x3c3e
+100321b8	word	0x3c42
+100321ba	word	0x3c48
+100321bc	word	0x3c51
+100321be	word	0x3c56
+100321c0	word	0x3c5b
+100321c2	word	0x3c60
+100321c4	word	0x3c65
+100321c6	word	0x3c6a
+100321c8	word	0x3c6f
+100321ca	word	0x3c74
+100321cc	word	0x3c79
+100321ce	word	0x3c85
+100321d0	word	0x3c90
+100321d2	word	0x3c98
+100321d4	word	0x3c9e
+100321d6	word	0x3ca2
+100321d8	word	0x3ca8
+100321da	word	0x3cac
+100321dc	word	0x3cb2
+100321de	word	0x3cb6
+100321e0	word	0x3cbb
+100321e2	word	0x3cc0
+100321e4	word	0x3cc5
+100321e6	word	0x3cca
+100321e8	word	0x3ccf
+100321ea	word	0x3cd4
+100321ec	word	0x3cd9
+100321ee	word	0x3cde
+100321f0	word	0x3ce3
+100321f2	word	0x3cef
+100321f4	word	0x3cfb
+100321f6	word	0x3d01
+100321f8	word	0x3d05
+100321fa	word	0x3d0b
+100321fc	word	0x3d0f
+100321fe	word	0x3d15
+10032200	word	0x3d19
+10032202	word	0x3d1f
+10032204	word	0x3d28
+10032206	word	0x3d2d
+10032208	word	0x3d32
+1003220a	word	0x3d37
+1003220c	word	0x3d3c
+1003220e	word	0x3d41
+10032210	word	0x3d46
+10032212	word	0x3d4b
+10032214	word	0x3d50
+10032216	word	0x3d5c
+10032218	word	0x3d66
+1003221a	word	0x3d72
+1003221c	word	0x3d7d
+1003221e	word	0x3d88
+10032220	word	0x3d92
+10032222	word	0x3da1
+10032224	word	0x3dab
+10032226	word	0x3db5
+10032228	word	0x3dc0
+1003222a	word	0x3dc4
+1003222c	word	0x3dcb
+1003222e	word	0x3dcf
+10032230	word	0x3dd6
+10032232	word	0x3dda
+10032234	word	0x3de1
+10032236	word	0x3de5
+10032238	word	0x3dec
+1003223a	word	0x3df0
+1003223c	word	0x3df6
+1003223e	word	0x3e00
+10032240	word	0x3e0a
+10032242	word	0x3e14
+10032244	word	0x3e1e
+10032246	word	0x3e28
+10032248	word	0x3e32
+1003224a	word	0x0
+10032254	word	0x33c4
+10032256	word	0x33c8
+10032258	word	0x33cc
+1003225a	word	0x33d0
+1003225c	word	0x33d4
+1003225e	word	0x33d8
+10032260	word	0x33dc
+10032262	word	0x33e0
+10032264	word	0x33e4
+10032266	word	0x33e8
+10032268	word	0x33ec
+1003226a	word	0x33f0
+1003226c	word	0x33f4
+1003226e	word	0x33f8
+10032270	word	0x33fc
+10032272	word	0x3400
+10032274	word	0x3404
+10032276	word	0x3408
+10032278	word	0x340c
+1003227a	word	0x3410
+1003227c	word	0x341c
+1003227e	word	0x3420
+10032280	word	0x3424
+10032282	word	0x3428
+10032284	word	0x3434
+10032286	word	0x3438
+10032288	word	0x346c
+1003228a	word	0x34ac
+1003228c	word	0x34bc
+1003228e	word	0x34c8
+10032290	word	0x34cc
+10032292	word	0x34e4
+10032294	word	0x34fc
+10032296	word	0x3514
+10032298	word	0x3880
+1003229a	word	0x3884
+1003229c	word	0x3888
+1003229e	word	0x388c
+100322a0	word	0x3890
+100322a2	word	0x3894
+100322a4	word	0x3898
+100322a6	word	0x389c
+100322a8	word	0x38a0
+100322aa	word	0x38a4
+100322ac	word	0x38a8
+100322ae	word	0x38ac
+100322b0	word	0x38b0
+100322b2	word	0x38b4
+100322b4	word	0x38b8
+100322b6	word	0x38bc
+100322b8	word	0x38c0
+100322ba	word	0x38c4
+100322bc	word	0x38c8
+100322be	word	0x38cc
+100322c0	word	0x38d0
+100322c2	word	0x38d4
+100322c4	word	0x38d8
+100322c6	word	0x38dc
+100322c8	word	0x38e0
+100322ca	word	0x38e4
+100322cc	word	0x38e8
+100322ce	word	0x38ec
+100322d0	word	0x38f0
+100322d2	word	0x38f4
+100322d4	word	0x38f8
+100322d6	word	0x38fc
+100322d8	word	0x3900
+100322da	word	0x3904
+100322dc	word	0x3908
+100322de	word	0x390c
+100322e0	word	0x3910
+100322e2	word	0x3914
+100322e4	word	0x3918
+100322e6	word	0x391c
+100322e8	word	0x3920
+100322ea	word	0x3924
+100322ec	word	0x3928
+100322ee	word	0x392c
+100322f0	word	0x3930
+100322f2	word	0x3934
+100322f4	word	0x3938
+100322f6	word	0x3a4c
+100322f8	word	0x3a50
+100322fa	word	0x3a54
+100322fc	word	0x3a84
+100322fe	word	0x3a88
+10032300	word	0x3a8c
+10032302	word	0x3aa0
+10032304	word	0x3ab0
+10032306	word	0x3ac4
+10032308	word	0x3ad0
+1003230a	word	0x3ae0
+1003230c	word	0x3af0
+1003230e	word	0x3af4
+10032310	word	0x3af8
+10032312	word	0x3afc
+10032314	word	0x3b00
+10032316	word	0x3b04
+10032318	word	0x3b14
+1003231a	word	0x3b24
+1003231c	word	0x3b30
+1003231e	word	0x3b34
+10032320	word	0x3b38
+10032322	word	0x3b3c
+10032324	word	0x3b40
+10032326	word	0x3b44
+10032328	word	0x3b48
+1003232a	word	0x3b4c
+1003232c	word	0x3b50
+1003232e	word	0x3b54
+10032330	word	0x3b58
+10032332	word	0x3b5c
+10032334	word	0x3b60
+10032336	word	0x3b64
+10032338	word	0x3b68
+1003233a	word	0x3b6c
+1003233c	word	0x3b70
+1003233e	word	0x3b74
+10032340	word	0x3b78
+10032342	word	0x3b7c
+10032344	word	0x3b80
+10032346	word	0x3b84
+10032348	word	0x3b88
+1003234a	word	0x3b8c
+1003234c	word	0x3b90
+1003234e	word	0x3b94
+10032350	word	0x3b98
+10032352	word	0x3b9c
+10032354	word	0x3ba0
+10032356	word	0x3ba4
+10032358	word	0x3ba8
+1003235a	word	0x3bac
+1003235c	word	0x3c48
+1003235e	word	0x3c4c
+10032360	word	0x3c50
+10032362	word	0x3c54
+10032364	word	0x3c58
+10032366	word	0x3c5c
+10032368	word	0x3c60
+1003236a	word	0x3c64
+1003236c	word	0x3c68
+1003236e	word	0x3c84
+10032370	word	0x3c88
+10032372	word	0x3c8c
+10032374	word	0x3c90
+10032376	word	0x3c94
+10032378	word	0x3c98
+1003237a	word	0x3c9c
+1003237c	word	0x3ca0
+1003237e	word	0x3ca4
+10032380	word	0x3ca8
+10032382	word	0x3cc8
+10032384	word	0x3ccc
+10032386	word	0x3cec
+10032388	word	0x3cf0
+1003238a	word	0x3d0c
+1003238c	word	0x3d10
+1003238e	word	0x3d14
+10032390	word	0x3d18
+10032392	word	0x3d1c
+10032394	word	0x3d20
+10032396	word	0x3dd8
+10032398	word	0x3de8
+1003239a	word	0x3df4
+1003239c	word	0x3e04
+1003239e	word	0x3e10
+100323a0	word	0x3e20
+100323a2	word	0x3e2c
+100323a4	word	0x3e3c
+100323a6	word	0x3e48
+100323a8	word	0x3e58
+100323aa	word	0x3e64
+100323ac	word	0x3e68
+100323ae	word	0x3e6c
+100323b0	word	0x3e70
+100323b2	word	0x3e74
+100323b4	word	0x3e78
+100323b6	word	0x3e7c
+100323b8	word	0x3e80
+100323ba	word	0x3e84
+100323bc	word	0x3e88
+100323be	word	0x3e8c
+100323c0	word	0x3e90
+100323c2	word	0x3e94
+100323c4	word	0x3e98
+100323c6	word	0x3e9c
+100323c8	word	0x3ea0
+100323ca	word	0x3ea4
+100323cc	word	0x3ea8
+100323ce	word	0x3eac
+100323d0	word	0x3eb0
+100323d2	word	0x3eb4
+100323d4	word	0x3eb8
+100323d6	word	0x3ebc
+100323d8	word	0x3ec0
+100323da	word	0x3ec4
+100323dc	word	0x3ec8
+100323de	word	0x3ecc
+100323e0	word	0x3ed0
+100323e2	word	0x3f24
+100323e4	word	0x3f34
+100323e6	word	0x3f40
+100323e8	word	0x3f50
+100323ea	word	0x3f5c
+100323ec	word	0x3f68
+100323ee	word	0x3f6c
+100323f0	word	0x3f78
+100323f2	word	0x3f84
+100323f4	word	0x3f88
+100323f6	word	0x3f94
+100323f8	word	0x3f98
+100323fa	word	0x3f9c
+100323fc	word	0x3fa0
+100323fe	word	0x3fa4
+10032400	word	0x3fa8
+10032402	word	0x3fac
+10032404	word	0x3fb0
+10032406	word	0x3fb4
+10032408	word	0x3fb8
+1003240a	word	0x3fbc
+1003240c	word	0x3fc0
+1003240e	word	0x3fc4
+10032410	word	0x3fc8
+10032412	word	0x3fcc
+10032414	word	0x3fd0
+10032416	word	0x3fd4
+10032418	word	0x3fd8
+1003241a	word	0x3fe0
+1003241c	word	0x3fe4
+1003241e	word	0x3fe8
+10032420	word	0x3fec
+10032422	word	0x3ff0
+10032424	word	0x3ff4
+10032426	word	0x3ff8
+10032428	word	0x3ffc
+1003242a	word	0x0
+10032434	word	0x3000
+10032436	word	0x3004
+10032438	word	0x3008
+1003243a	word	0x300c
+1003243c	word	0x3010
+1003243e	word	0x3014
+10032440	word	0x3018
+10032442	word	0x301c
+10032444	word	0x3020
+10032446	word	0x3024
+10032448	word	0x3028
+1003244a	word	0x302c
+1003244c	word	0x3030
+1003244e	word	0x3034
+10032450	word	0x3038
+10032452	word	0x303c
+10032454	word	0x3040
+10032456	word	0x3044
+10032458	word	0x3048
+1003245a	word	0x304c
+1003245c	word	0x3050
+1003245e	word	0x3054
+10032460	word	0x3058
+10032462	word	0x30dc
+10032464	word	0x30ec
+10032466	word	0x30f8
+10032468	word	0x30fc
+1003246a	word	0x3100
+1003246c	word	0x3104
+1003246e	word	0x3108
+10032470	word	0x310c
+10032472	word	0x3110
+10032474	word	0x3114
+10032476	word	0x3118
+10032478	word	0x311c
+1003247a	word	0x3120
+1003247c	word	0x3124
+1003247e	word	0x3128
+10032480	word	0x3208
+10032482	word	0x320c
+10032484	word	0x3210
+10032486	word	0x321c
+10032488	word	0x3220
+1003248a	word	0x34b0
+1003248c	word	0x34b4
+1003248e	word	0x34b8
+10032490	word	0x34bc
+10032492	word	0x34c0
+10032494	word	0x34c4
+10032496	word	0x34c8
+10032498	word	0x34cc
+1003249a	word	0x34d0
+1003249c	word	0x34d4
+1003249e	word	0x34d8
+100324a0	word	0x34dc
+100324a2	word	0x34e0
+100324a4	word	0x34e4
+100324a6	word	0x34e8
+100324a8	word	0x34ec
+100324aa	word	0x34f0
+100324ac	word	0x34f4
+100324ae	word	0x34f8
+100324b0	word	0x34fc
+100324b2	word	0x3500
+100324b4	word	0x3504
+100324b6	word	0x3508
+100324b8	word	0x350c
+100324ba	word	0x3510
+100324bc	word	0x3514
+100324be	word	0x3518
+100324c0	word	0x351c
+100324c2	word	0x3520
+100324c4	word	0x3524
+100324c6	word	0x3528
+100324c8	word	0x352c
+100324ca	word	0x3530
+100324cc	word	0x3534
+100324ce	word	0x3538
+100324d0	word	0x353c
+100324d2	word	0x3540
+100324d4	word	0x3544
+100324d6	word	0x3548
+100324d8	word	0x354c
+100324da	word	0x3550
+100324dc	word	0x3554
+100324de	word	0x3558
+100324e0	word	0x355c
+100324e2	word	0x3560
+100324e4	word	0x3564
+100324e6	word	0x3568
+100324e8	word	0x356c
+100324ea	word	0x3570
+100324ec	word	0x3574
+100324ee	word	0x3578
+100324f0	word	0x357c
+100324f2	word	0x3580
+100324f4	word	0x3584
+100324f6	word	0x3588
+100324f8	word	0x358c
+100324fa	word	0x3590
+100324fc	word	0x3594
+100324fe	word	0x3598
+10032500	word	0x359c
+10032502	word	0x35a0
+10032504	word	0x35a4
+10032506	word	0x35a8
+10032508	word	0x35ac
+1003250a	word	0x35b0
+1003250c	word	0x35b4
+1003250e	word	0x35b8
+10032510	word	0x35bc
+10032512	word	0x35c0
+10032514	word	0x35c4
+10032516	word	0x35c8
+10032518	word	0x35cc
+1003251a	word	0x35d0
+1003251c	word	0x35d4
+1003251e	word	0x35d8
+10032520	word	0x35dc
+10032522	word	0x35e0
+10032524	word	0x35e4
+10032526	word	0x35e8
+10032528	word	0x35ec
+1003252a	word	0x35f0
+1003252c	word	0x35f4
+1003252e	word	0x35f8
+10032530	word	0x35fc
+10032532	word	0x3600
+10032534	word	0x3604
+10032536	word	0x3608
+10032538	word	0x360c
+1003253a	word	0x3610
+1003253c	word	0x3614
+1003253e	word	0x3618
+10032540	word	0x361c
+10032542	word	0x3620
+10032544	word	0x3624
+10032546	word	0x3628
+10032548	word	0x362c
+1003254a	word	0x3630
+1003254c	word	0x3634
+1003254e	word	0x3638
+10032550	word	0x363c
+10032552	word	0x3640
+10032554	word	0x3644
+10032556	word	0x3648
+10032558	word	0x364c
+1003255a	word	0x3650
+1003255c	word	0x3654
+1003255e	word	0x3658
+10032560	word	0x365c
+10032562	word	0x3660
+10032564	word	0x3664
+10032566	word	0x3668
+10032568	word	0x366c
+1003256a	word	0x3670
+1003256c	word	0x3674
+1003256e	word	0x3678
+10032570	word	0x367c
+10032572	word	0x3680
+10032574	word	0x3684
+10032576	word	0x3688
+10032578	word	0x368c
+1003257a	word	0x3690
+1003257c	word	0x3694
+1003257e	word	0x3698
+10032580	word	0x36e8
+10032582	word	0x36ec
+10032584	word	0x36f0
+10032586	word	0x36f4
+10032588	word	0x36f8
+1003258a	word	0x36fc
+1003258c	word	0x3700
+1003258e	word	0x3704
+10032590	word	0x3708
+10032592	word	0x370c
+10032594	word	0x3710
+10032596	word	0x3718
+10032598	word	0x371c
+1003259a	word	0x3720
+1003259c	word	0x3724
+1003259e	word	0x3728
+100325a0	word	0x372c
+100325a2	word	0x3730
+100325a4	word	0x3734
+100325a6	word	0x3738
+100325a8	word	0x373c
+100325aa	word	0x3740
+100325ac	word	0x3744
+100325ae	word	0x3748
+100325b0	word	0x374c
+100325b2	word	0x3750
+100325b4	word	0x3754
+100325b6	word	0x3758
+100325b8	word	0x375c
+100325ba	word	0x3760
+100325bc	word	0x3764
+100325be	word	0x3768
+100325c0	word	0x376c
+100325c2	word	0x3770
+100325c4	word	0x3774
+100325c6	word	0x3778
+100325c8	word	0x377c
+100325ca	word	0x3780
+100325cc	word	0x3784
+100325ce	word	0x3788
+100325d0	word	0x378c
+100325d2	word	0x3790
+100325d4	word	0x379c
+100325d6	word	0x37a8
+100325d8	word	0x37b4
+100325da	word	0x3884
+100325dc	word	0x3888
+100325de	word	0x38a4
+100325e0	word	0x38bc
+100325e2	word	0x38d4
+100325e4	word	0x38ec
+100325e6	word	0x3904
+100325e8	word	0x391c
+100325ea	word	0x3934
+100325ec	word	0x394c
+100325ee	word	0x3964
+100325f0	word	0x397c
+100325f2	word	0x3994
+100325f4	word	0x39ac
+100325f6	word	0x39c4
+100325f8	word	0x39dc
+100325fa	word	0x39f4
+100325fc	word	0x3a0c
+100325fe	word	0x3a24
+10032600	word	0x3a3c
+10032602	word	0x3a54
+10032604	word	0x3a6c
+10032606	word	0x3a84
+10032608	word	0x3a9c
+1003260a	word	0x3ab4
+1003260c	word	0x3acc
+1003260e	word	0x3ae4
+10032610	word	0x3afc
+10032612	word	0x3b14
+10032614	word	0x3b28
+10032616	word	0x3b2c
+10032618	word	0x3b44
+1003261a	word	0x3c10
+1003261c	word	0x3c20
+1003261e	word	0x3c2c
+10032620	word	0x3c30
+10032622	word	0x3c34
+10032624	word	0x3c38
+10032626	word	0x3c44
+10032628	word	0x3c50
+1003262a	word	0x3c54
+1003262c	word	0x3c60
+1003262e	word	0x3c64
+10032630	word	0x3c68
+10032632	word	0x3c6c
+10032634	word	0x3c70
+10032636	word	0x3c74
+10032638	word	0x3c8c
+1003263a	word	0x3c9c
+1003263c	word	0x3ca8
+1003263e	word	0x3cac
+10032640	word	0x3cb0
+10032642	word	0x3cb4
+10032644	word	0x3cb8
+10032646	word	0x3cbc
+10032648	word	0x3cc0
+1003264a	word	0x0
+10032654	word	0x30c4
+10032656	word	0x30c8
+10032658	word	0x30cc
+1003265a	word	0x30d0
+1003265c	word	0x30d4
+1003265e	word	0x30d8
+10032660	word	0x30dc
+10032662	word	0x30e0
+10032664	word	0x30e4
+10032666	word	0x30e8
+10032668	word	0x30f0
+1003266a	word	0x30f4
+1003266c	word	0x30f8
+1003266e	word	0x30fc
+10032670	word	0x3100
+10032672	word	0x3104
+10032674	word	0x3108
+10032676	word	0x310c
+10032678	word	0x3110
+1003267a	word	0x3118
+1003267c	word	0x311c
+1003267e	word	0x3120
+10032680	word	0x3124
+10032682	word	0x3128
+10032684	word	0x312c
+10032686	word	0x3130
+10032688	word	0x3134
+1003268a	word	0x3138
+1003268c	word	0x313c
+1003268e	word	0x3140
+10032690	word	0x3144
+10032692	word	0x3148
+10032694	word	0x3150
+10032696	word	0x3154
+10032698	word	0x3158
+1003269a	word	0x315c
+1003269c	word	0x3160
+1003269e	word	0x3164
+100326a0	word	0x316c
+100326a2	word	0x3170
+100326a4	word	0x3174
+100326a6	word	0x3178
+100326a8	word	0x317c
+100326aa	word	0x3184
+100326ac	word	0x3188
+100326ae	word	0x3190
+100326b0	word	0x3194
+100326b2	word	0x3198
+100326b4	word	0x319c
+100326b6	word	0x31a0
+100326b8	word	0x31a8
+100326ba	word	0x31ac
+100326bc	word	0x31b4
+100326be	word	0x31b8
+100326c0	word	0x31bc
+100326c2	word	0x31c0
+100326c4	word	0x31c8
+100326c6	word	0x31cc
+100326c8	word	0x31d0
+100326ca	word	0x31d8
+100326cc	word	0x31dc
+100326ce	word	0x31e0
+100326d0	word	0x31e4
+100326d2	word	0x31e8
+100326d4	word	0x31ec
+100326d6	word	0x31f0
+100326d8	word	0x31f8
+100326da	word	0x31fc
+100326dc	word	0x3200
+100326de	word	0x3204
+100326e0	word	0x3208
+100326e2	word	0x320c
+100326e4	word	0x3210
+100326e6	word	0x3214
+100326e8	word	0x3218
+100326ea	word	0x321c
+100326ec	word	0x3220
+100326ee	word	0x3224
+100326f0	word	0x3228
+100326f2	word	0x322c
+100326f4	word	0x3230
+100326f6	word	0x3234
+100326f8	word	0x3238
+100326fa	word	0x323c
+100326fc	word	0x3240
+100326fe	word	0x3244
+10032700	word	0x3254
+10032702	word	0x3258
+10032704	word	0x325c
+10032706	word	0x3260
+10032708	word	0x3264
+1003270a	word	0x3268
+1003270c	word	0x326c
+1003270e	word	0x3270
+10032710	word	0x3280
+10032712	word	0x3284
+10032714	word	0x3288
+10032716	word	0x328c
+10032718	word	0x32a4
+1003271a	word	0x32b4
+1003271c	word	0x32c0
+1003271e	word	0x32c4
+10032720	word	0x32c8
+10032722	word	0x32cc
+10032724	word	0x3300
+10032726	word	0x3304
+10032728	word	0x336c
+1003272a	word	0x3370
+1003272c	word	0x3374
+1003272e	word	0x3378
+10032730	word	0x337c
+10032732	word	0x3a24
+10032734	word	0x3a28
+10032736	word	0x3a2c
+10032738	word	0x3a30
+1003273a	word	0x0
+10032744	word	0x30e8
+10032746	word	0x30ec
+10032748	word	0x30f0
+1003274a	word	0x30f4
+1003274c	word	0x30f8
+1003274e	word	0x30fc
+10032750	word	0x3100
+10032752	word	0x3104
+10032754	word	0x3108
+10032756	word	0x310c
+10032758	word	0x3110
+1003275a	word	0x3114
+1003275c	word	0x3118
+1003275e	word	0x311c
+10032760	word	0x3120
+10032762	word	0x3124
+10032764	word	0x3128
+10032766	word	0x312c
+10032768	word	0x3130
+1003276a	word	0x3134
+1003276c	word	0x3138
+1003276e	word	0x313c
+10032770	word	0x3140
+10032772	word	0x3144
+10032774	word	0x3148
+10032776	word	0x314c
+10032778	word	0x3150
+1003277a	word	0x3154
+1003277c	word	0x3158
+1003277e	word	0x315c
+10032780	word	0x3160
+10032782	word	0x3164
+10032784	word	0x3168
+10032786	word	0x316c
+10032788	word	0x3170
+1003278a	word	0x3174
+1003278c	word	0x3178
+1003278e	word	0x317c
+10032790	word	0x3180
+10032792	word	0x3184
+10032794	word	0x3188
+10032796	word	0x318c
+10032798	word	0x3190
+1003279a	word	0x3194
+1003279c	word	0x3198
+1003279e	word	0x319c
+100327a0	word	0x31a0
+100327a2	word	0x31a4
+100327a4	word	0x31a8
+100327a6	word	0x31ac
+100327a8	word	0x31b0
+100327aa	word	0x31b4
+100327ac	word	0x31b8
+100327ae	word	0x31bc
+100327b0	word	0x31c0
+100327b2	word	0x31c4
+100327b4	word	0x31c8
+100327b6	word	0x31cc
+100327b8	word	0x31d0
+100327ba	word	0x31d4
+100327bc	word	0x31d8
+100327be	word	0x31dc
+100327c0	word	0x31e0
+100327c2	word	0x31e4
+100327c4	word	0x31e8
+100327c6	word	0x31ec
+100327c8	word	0x31f0
+100327ca	word	0x31f4
+100327cc	word	0x31f8
+100327ce	word	0x31fc
+100327d0	word	0x3200
+100327d2	word	0x3204
+100327d4	word	0x3208
+100327d6	word	0x320c
+100327d8	word	0x3210
+100327da	word	0x3214
+100327dc	word	0x3218
+100327de	word	0x321c
+100327e0	word	0x3220
+100327e2	word	0x3224
+100327e4	word	0x3228
+100327e6	word	0x322c
+100327e8	word	0x3230
+100327ea	word	0x3234
+100327ec	word	0x3238
+100327ee	word	0x323c
+100327f0	word	0x3240
+100327f2	word	0x3244
+100327f4	word	0x3248
+100327f6	word	0x324c
+100327f8	word	0x3250
+100327fa	word	0x3254
+100327fc	word	0x3258
+100327fe	word	0x325c
+10032800	word	0x3260
+10032802	word	0x3264
+10032804	word	0x32d8
+10032806	word	0x32dc
+10032808	word	0x32e0
+1003280a	word	0x3d94
+1003280c	word	0x3d98
+1003280e	word	0x3da0
+10032810	word	0x3da4
+10032812	word	0x3da8
+10032814	word	0x3dac
+10032816	word	0x3db0
+10032818	word	0x3db4
+1003281a	word	0x3db8
+1003281c	word	0x3dbc
+1003281e	word	0x3dc0
+10032820	word	0x3dc4
+10032822	word	0x3dc8
+10032824	word	0x3dcc
+10032826	word	0x3dd0
+10032828	word	0x3dd4
+1003282a	word	0x3dd8
+1003282c	word	0x3ddc
+1003282e	word	0x3de0
+10032830	word	0x3de4
+10032832	word	0x3de8
+10032834	word	0x3dec
+10032836	word	0x3df0
+10032838	word	0x3df4
+1003283a	word	0x3df8
+1003283c	word	0x3dfc
+1003283e	word	0x3e00
+10032840	word	0x3e04
+10032842	word	0x3e08
+10032844	word	0x3e0c
+10032846	word	0x3e10
+10032848	word	0x3e14
+1003284a	word	0x3e18
+1003284c	word	0x3e1c
+1003284e	word	0x3e20
+10032850	word	0x3e24
+10032852	word	0x3e28
+10032854	word	0x3e2c
+10032856	word	0x3e30
+10032858	word	0x3e34
+1003285a	word	0x3e38
+1003285c	word	0x3e3c
+1003285e	word	0x3e40
+10032860	word	0x3e44
+10032862	word	0x3e48
+10032864	word	0x3e4c
+10032866	word	0x3e50
+10032868	word	0x3e54
+1003286a	word	0x3e58
+1003286c	word	0x3ec4
+1003286e	word	0x3ec8
+10032870	word	0x3f60
+10032872	word	0x3f64
+10032874	word	0x3f74
+10032876	word	0x3f78
+10032878	word	0x3f88
+1003287a	word	0x3f8c
+1003287c	word	0x3f94
+1003287e	word	0x3fac
+10032880	word	0x3fbc
+10032882	word	0x3fc0
+10032884	word	0x3fd0
+10032886	word	0x3fd4
+10032888	word	0x3fe4
+1003288a	word	0x3fe8
+1003288c	word	0x3fec
+1003288e	word	0x3ff4
+10032898	word	0x300c
+1003289a	word	0x3010
+1003289c	word	0x3028
+1003289e	word	0x3038
+100328a0	word	0x303c
+100328a2	word	0x3050
+100328a4	word	0x3054
+100328a6	word	0x3064
+100328a8	word	0x3068
+100328aa	word	0x306c
+100328ac	word	0x3074
+100328ae	word	0x308c
+100328b0	word	0x309c
+100328b2	word	0x30a0
+100328b4	word	0x30b0
+100328b6	word	0x30b4
+100328b8	word	0x30b8
+100328ba	word	0x30c0
+100328bc	word	0x30d8
+100328be	word	0x30e8
+100328c0	word	0x30ec
+100328c2	word	0x30fc
+100328c4	word	0x3100
+100328c6	word	0x3104
+100328c8	word	0x310c
+100328ca	word	0x3124
+100328cc	word	0x3134
+100328ce	word	0x3138
+100328d0	word	0x3148
+100328d2	word	0x314c
+100328d4	word	0x3150
+100328d6	word	0x3154
+100328d8	word	0x315c
+100328da	word	0x3174
+100328dc	word	0x3184
+100328de	word	0x3188
+100328e0	word	0x3198
+100328e2	word	0x319c
+100328e4	word	0x31a0
+100328e6	word	0x31a4
+100328e8	word	0x31ac
+100328ea	word	0x31c4
+100328ec	word	0x31d4
+100328ee	word	0x31d8
+100328f0	word	0x31e8
+100328f2	word	0x31ec
+100328f4	word	0x31f0
+100328f6	word	0x31f4
+100328f8	word	0x31fc
+100328fa	word	0x3214
+100328fc	word	0x3224
+100328fe	word	0x3228
+10032900	word	0x3238
+10032902	word	0x323c
+10032904	word	0x3240
+10032906	word	0x3244
+10032908	word	0x324c
+1003290a	word	0x3264
+1003290c	word	0x3274
+1003290e	word	0x3278
+10032910	word	0x3288
+10032912	word	0x328c
+10032914	word	0x3290
+10032916	word	0x3298
+10032918	word	0x32b0
+1003291a	word	0x32c0
+1003291c	word	0x32c4
+1003291e	word	0x32d4
+10032920	word	0x32d8
+10032922	word	0x32e0
+10032924	word	0x32f8
+10032926	word	0x3308
+10032928	word	0x330c
+1003292a	word	0x331c
+1003292c	word	0x3320
+1003292e	word	0x3324
+10032930	word	0x3328
+10032932	word	0x3330
+10032934	word	0x3348
+10032936	word	0x334c
+10032938	word	0x3364
+1003293a	word	0x3374
+1003293c	word	0x3378
+1003293e	word	0x337c
+10032940	word	0x3390
+10032942	word	0x3394
+10032944	word	0x33a4
+10032946	word	0x33a8
+10032948	word	0x33ac
+1003294a	word	0x33b0
+1003294c	word	0x33b4
+1003294e	word	0x33bc
+10032950	word	0x33d4
+10032952	word	0x33e4
+10032954	word	0x33e8
+10032956	word	0x33f8
+10032958	word	0x33fc
+1003295a	word	0x3400
+1003295c	word	0x3404
+1003295e	word	0x3408
+10032960	word	0x3410
+10032962	word	0x3428
+10032964	word	0x3438
+10032966	word	0x343c
+10032968	word	0x344c
+1003296a	word	0x3450
+1003296c	word	0x3454
+1003296e	word	0x3458
+10032970	word	0x345c
+10032972	word	0x3464
+10032974	word	0x347c
+10032976	word	0x348c
+10032978	word	0x3490
+1003297a	word	0x34a0
+1003297c	word	0x34a4
+1003297e	word	0x34a8
+10032980	word	0x34ac
+10032982	word	0x34b0
+10032984	word	0x34b8
+10032986	word	0x34d0
+10032988	word	0x34e0
+1003298a	word	0x34e4
+1003298c	word	0x34f4
+1003298e	word	0x34f8
+10032990	word	0x34fc
+10032992	word	0x3500
+10032994	word	0x3504
+10032996	word	0x350c
+10032998	word	0x3524
+1003299a	word	0x3534
+1003299c	word	0x3538
+1003299e	word	0x3548
+100329a0	word	0x354c
+100329a2	word	0x3550
+100329a4	word	0x3558
+100329a6	word	0x3570
+100329a8	word	0x3580
+100329aa	word	0x3584
+100329ac	word	0x3594
+100329ae	word	0x3598
+100329b0	word	0x359c
+100329b2	word	0x35a4
+100329b4	word	0x35bc
+100329b6	word	0x35cc
+100329b8	word	0x35d0
+100329ba	word	0x35e0
+100329bc	word	0x35e4
+100329be	word	0x35e8
+100329c0	word	0x35ec
+100329c2	word	0x35f4
+100329c4	word	0x360c
+100329c6	word	0x361c
+100329c8	word	0x3620
+100329ca	word	0x3630
+100329cc	word	0x3634
+100329ce	word	0x3638
+100329d0	word	0x3640
+100329d2	word	0x3658
+100329d4	word	0x365c
+100329d6	word	0x3674
+100329d8	word	0x3684
+100329da	word	0x3688
+100329dc	word	0x369c
+100329de	word	0x36a0
+100329e0	word	0x36b0
+100329e2	word	0x36b4
+100329e4	word	0x36bc
+100329e6	word	0x36d4
+100329e8	word	0x36e4
+100329ea	word	0x36e8
+100329ec	word	0x36f8
+100329ee	word	0x36fc
+100329f0	word	0x3704
+100329f2	word	0x371c
+100329f4	word	0x372c
+100329f6	word	0x3730
+100329f8	word	0x3740
+100329fa	word	0x3744
+100329fc	word	0x3748
+100329fe	word	0x374c
+10032a00	word	0x3754
+10032a02	word	0x376c
+10032a04	word	0x377c
+10032a06	word	0x3780
+10032a08	word	0x3790
+10032a0a	word	0x3794
+10032a0c	word	0x3798
+10032a0e	word	0x37a0
+10032a10	word	0x37b8
+10032a12	word	0x37c8
+10032a14	word	0x37cc
+10032a16	word	0x37dc
+10032a18	word	0x37e0
+10032a1a	word	0x37e4
+10032a1c	word	0x37ec
+10032a1e	word	0x3804
+10032a20	word	0x3814
+10032a22	word	0x3818
+10032a24	word	0x381c
+10032a26	word	0x3820
+10032a28	word	0x3824
+10032a2a	word	0x3828
+10032a2c	word	0x382c
+10032a2e	word	0x3834
+10032a30	word	0x384c
+10032a32	word	0x3850
+10032a34	word	0x3868
+10032a36	word	0x3878
+10032a38	word	0x387c
+10032a3a	word	0x3880
+10032a3c	word	0x3884
+10032a3e	word	0x388c
+10032a40	word	0x38a4
+10032a42	word	0x38b4
+10032a44	word	0x38b8
+10032a46	word	0x38bc
+10032a48	word	0x38c4
+10032a4a	word	0x38dc
+10032a4c	word	0x38ec
+10032a4e	word	0x38f0
+10032a50	word	0x38f8
+10032a52	word	0x3910
+10032a54	word	0x3914
+10032a56	word	0x392c
+10032a58	word	0x393c
+10032a5a	word	0x3940
+10032a5c	word	0x3944
+10032a5e	word	0x394c
+10032a60	word	0x3964
+10032a62	word	0x3968
+10032a64	word	0x3980
+10032a66	word	0x3990
+10032a68	word	0x3994
+10032a6a	word	0x39a4
+10032a6c	word	0x39a8
+10032a6e	word	0x39ac
+10032a70	word	0x39b0
+10032a72	word	0x39b4
+10032a74	word	0x39b8
+10032a76	word	0x39bc
+10032a78	word	0x39c0
+10032a7a	word	0x39c4
+10032a7c	word	0x39c8
+10032a7e	word	0x39cc
+10032a80	word	0x39d0
+10032a82	word	0x39d4
+10032a84	word	0x39dc
+10032a86	word	0x39f4
+10032a88	word	0x39f8
+10032a8a	word	0x3a10
+10032a8c	word	0x3a20
+10032a8e	word	0x3a24
+10032a90	word	0x3a28
+10032a92	word	0x3a2c
+10032a94	word	0x3a30
+10032a96	word	0x3a34
+10032a98	word	0x3a38
+10032a9a	word	0x3a3c
+10032a9c	word	0x3a40
+10032a9e	word	0x3a44
+10032aa0	word	0x3a48
+10032aa2	word	0x3a4c
+10032aa4	word	0x3a54
+10032aa6	word	0x3a6c
+10032aa8	word	0x3a7c
+10032aaa	word	0x3a80
+10032aac	word	0x3a84
+10032aae	word	0x3a8c
+10032ab0	word	0x3aa4
+10032ab2	word	0x3aa8
+10032ab4	word	0x3ac0
+10032ab6	word	0x3ad0
+10032ab8	word	0x3ad4
+10032aba	word	0x3adc
+10032abc	word	0x3af4
+10032abe	word	0x3af8
+10032ac0	word	0x3b10
+10032ac2	word	0x3b20
+10032ac4	word	0x3b24
+10032ac6	word	0x3b28
+10032ac8	word	0x3b30
+10032aca	word	0x3b48
+10032acc	word	0x3b4c
+10032ace	word	0x3b64
+10032ad0	word	0x3b74
+10032ad2	word	0x3b78
+10032ad4	word	0x3b88
+10032ad6	word	0x3b8c
+10032ad8	word	0x3b9c
+10032ada	word	0x3ba0
+10032adc	word	0x3bb0
+10032ade	word	0x3bb4
+10032ae0	word	0x3bb8
+10032ae2	word	0x3bc0
+10032ae4	word	0x3bd8
+10032ae6	word	0x3be8
+10032ae8	word	0x3bec
+10032aea	word	0x3bfc
+10032aec	word	0x3c00
+10032aee	word	0x3c04
+10032af0	word	0x3c0c
+10032af2	word	0x3c24
+10032af4	word	0x3c34
+10032af6	word	0x3c38
+10032af8	word	0x3c48
+10032afa	word	0x3c4c
+10032afc	word	0x3c50
+10032afe	word	0x3c54
+10032b00	word	0x3c5c
+10032b02	word	0x3c74
+10032b04	word	0x3c84
+10032b06	word	0x3c88
+10032b08	word	0x3c98
+10032b0a	word	0x3c9c
+10032b0c	word	0x3ca0
+10032b0e	word	0x3ca8
+10032b10	word	0x3cc0
+10032b12	word	0x3cc4
+10032b14	word	0x3cdc
+10032b16	word	0x3cec
+10032b18	word	0x3cf0
+10032b1a	word	0x3cf4
+10032b1c	word	0x3d08
+10032b1e	word	0x3d0c
+10032b20	word	0x3d1c
+10032b22	word	0x3d20
+10032b24	word	0x3d24
+10032b26	word	0x3d2c
+10032b28	word	0x3d44
+10032b2a	word	0x3d54
+10032b2c	word	0x3d58
+10032b2e	word	0x3d68
+10032b30	word	0x3d6c
+10032b32	word	0x3d7c
+10032b34	word	0x3d80
+10032b36	word	0x3d84
+10032b38	word	0x3d8c
+10032b3a	word	0x3da4
+10032b3c	word	0x3db4
+10032b3e	word	0x3db8
+10032b40	word	0x3dc8
+10032b42	word	0x3dcc
+10032b44	word	0x3dd4
+10032b46	word	0x3dec
+10032b48	word	0x3dfc
+10032b4a	word	0x3e00
+10032b4c	word	0x3e10
+10032b4e	word	0x3e14
+10032b50	word	0x3e18
+10032b52	word	0x3e20
+10032b54	word	0x3e38
+10032b56	word	0x3e3c
+10032b58	word	0x3e54
+10032b5a	word	0x3e64
+10032b5c	word	0x3e68
+10032b5e	word	0x3e7c
+10032b60	word	0x3e80
+10032b62	word	0x3e90
+10032b64	word	0x3e94
+10032b66	word	0x3ea4
+10032b68	word	0x3ea8
+10032b6a	word	0x3eac
+10032b6c	word	0x3eb0
+10032b6e	word	0x3eb4
+10032b70	word	0x3eb8
+10032b72	word	0x3ec0
+10032b74	word	0x3ed8
+10032b76	word	0x3ee8
+10032b78	word	0x3eec
+10032b7a	word	0x3ef0
+10032b7c	word	0x3ef4
+10032b7e	word	0x3ef8
+10032b80	word	0x3f00
+10032b82	word	0x3f18
+10032b84	word	0x3f28
+10032b86	word	0x3f2c
+10032b88	word	0x3f30
+10032b8a	word	0x3f34
+10032b8c	word	0x3f3c
+10032b8e	word	0x3f54
+10032b90	word	0x3f64
+10032b92	word	0x3f68
+10032b94	word	0x3f6c
+10032b96	word	0x3f74
+10032b98	word	0x3f8c
+10032b9a	word	0x3f9c
+10032b9c	word	0x3fa0
+10032b9e	word	0x3fa8
+10032ba0	word	0x3fc0
+10032ba2	word	0x0
+10032bac	word	0x30a4
+10032bae	word	0x30b0
+10032bb0	word	0x30d0
+10032bb2	word	0x30dc
+10032bb4	word	0x30fc
+10032bb6	word	0x3108
+10032bb8	word	0x3128
+10032bba	word	0x3130
+10032bbc	word	0x3144
+10032bbe	word	0x314c
+10032bc0	word	0x3164
+10032bc2	word	0x3170
+10032bc4	word	0x3178
+10032bc6	word	0x3190
+10032bc8	word	0x3198
+10032bca	word	0x31a0
+10032bcc	word	0x31a8
+10032bce	word	0x31b0
+10032bd0	word	0x31b8
+10032bd2	word	0x31c4
+10032bd4	word	0x31cc
+10032bd6	word	0x3220
+10032bd8	word	0x3234
+10032bda	word	0x3248
+10032bdc	word	0x3250
+10032bde	word	0x325c
+10032be0	word	0x327c
+10032be2	word	0x3288
+10032be4	word	0x32a8
+10032be6	word	0x32b0
+10032be8	word	0x32c4
+10032bea	word	0x32d0
+10032bec	word	0x32d8
+10032bee	word	0x32f0
+10032bf0	word	0x32f8
+10032bf2	word	0x3308
+10032bf4	word	0x3318
+10032bf6	word	0x3320
+10032bf8	word	0x3328
+10032bfa	word	0x3330
+10032bfc	word	0x333c
+10032bfe	word	0x3370
+10032c00	word	0x3378
+10032c02	word	0x3380
+10032c04	word	0x33a4
+10032c06	word	0x33b0
+10032c08	word	0x33b8
+10032c0a	word	0x33d0
+10032c0c	word	0x33d8
+10032c0e	word	0x33e4
+10032c10	word	0x3404
+10032c12	word	0x3410
+10032c14	word	0x3430
+10032c16	word	0x3438
+10032c18	word	0x344c
+10032c1a	word	0x3458
+10032c1c	word	0x3460
+10032c1e	word	0x3478
+10032c20	word	0x3480
+10032c22	word	0x3498
+10032c24	word	0x34a0
+10032c26	word	0x34a8
+10032c28	word	0x34b0
+10032c2a	word	0x34b8
+10032c2c	word	0x34dc
+10032c2e	word	0x34e8
+10032c30	word	0x34f0
+10032c32	word	0x3508
+10032c34	word	0x3510
+10032c36	word	0x3534
+10032c38	word	0x3540
+10032c3a	word	0x3548
+10032c3c	word	0x3560
+10032c3e	word	0x356c
+10032c40	word	0x358c
+10032c42	word	0x3594
+10032c44	word	0x359c
+10032c46	word	0x35a8
+10032c48	word	0x35c8
+10032c4a	word	0x35d0
+10032c4c	word	0x35f4
+10032c4e	word	0x3600
+10032c50	word	0x3608
+10032c52	word	0x3620
+10032c54	word	0x362c
+10032c56	word	0x364c
+10032c58	word	0x3654
+10032c5a	word	0x3660
+10032c5c	word	0x3688
+10032c5e	word	0x3690
+10032c60	word	0x3694
+10032c62	word	0x3698
+10032c64	word	0x369c
+10032c66	word	0x36a0
+10032c68	word	0x36a8
+10032c6a	word	0x36c4
+10032c6c	word	0x36e0
+10032c6e	word	0x36fc
+10032c70	word	0x3718
+10032c72	word	0x373c
+10032c74	word	0x3744
+10032c76	word	0x3748
+10032c78	word	0x374c
+10032c7a	word	0x3750
+10032c7c	word	0x3754
+10032c7e	word	0x375c
+10032c80	word	0x3780
+10032c82	word	0x3788
+10032c84	word	0x378c
+10032c86	word	0x3790
+10032c88	word	0x3794
+10032c8a	word	0x3798
+10032c8c	word	0x37a0
+10032c8e	word	0x37c4
+10032c90	word	0x37cc
+10032c92	word	0x37d0
+10032c94	word	0x37d4
+10032c96	word	0x37d8
+10032c98	word	0x37dc
+10032c9a	word	0x37e4
+10032c9c	word	0x3800
+10032c9e	word	0x380c
+10032ca0	word	0x382c
+10032ca2	word	0x3834
+10032ca4	word	0x3848
+10032ca6	word	0x3860
+10032ca8	word	0x386c
+10032caa	word	0x3874
+10032cac	word	0x3894
+10032cae	word	0x389c
+10032cb0	word	0x38a0
+10032cb2	word	0x38a4
+10032cb4	word	0x38a8
+10032cb6	word	0x38b0
+10032cb8	word	0x38e0
+10032cba	word	0x3900
+10032cbc	word	0x3920
+10032cbe	word	0x3940
+10032cc0	word	0x3960
+10032cc2	word	0x3968
+10032cc4	word	0x3974
+10032cc6	word	0x3994
+10032cc8	word	0x39a0
+10032cca	word	0x39c0
+10032ccc	word	0x39cc
+10032cce	word	0x3a00
+10032cd0	word	0x3a20
+10032cd2	word	0x3a28
+10032cd4	word	0x3a30
+10032cd6	word	0x3a54
+10032cd8	word	0x3a60
+10032cda	word	0x3a68
+10032cdc	word	0x3a80
+10032cde	word	0x3a8c
+10032ce0	word	0x3aac
+10032ce2	word	0x3ab4
+10032ce4	word	0x3ac8
+10032ce6	word	0x3ad8
+10032ce8	word	0x3aec
+10032cea	word	0x3af4
+10032cec	word	0x3b0c
+10032cee	word	0x3b14
+10032cf0	word	0x3b38
+10032cf2	word	0x3b44
+10032cf4	word	0x3b4c
+10032cf6	word	0x3b64
+10032cf8	word	0x3b70
+10032cfa	word	0x3b90
+10032cfc	word	0x3b98
+10032cfe	word	0x3ba0
+10032d00	word	0x3ba8
+10032d02	word	0x3bb4
+10032d04	word	0x3bd4
+10032d06	word	0x3be0
+10032d08	word	0x3c00
+10032d0a	word	0x3c08
+10032d0c	word	0x3c1c
+10032d0e	word	0x3c34
+10032d10	word	0x3c40
+10032d12	word	0x3c48
+10032d14	word	0x3c60
+10032d16	word	0x3c6c
+10032d18	word	0x3c8c
+10032d1a	word	0x3c94
+10032d1c	word	0x3cb8
+10032d1e	word	0x3cc4
+10032d20	word	0x3ccc
+10032d22	word	0x3ce4
+10032d24	word	0x3cec
+10032d26	word	0x3d00
+10032d28	word	0x3d18
+10032d2a	word	0x3d24
+10032d2c	word	0x3d2c
+10032d2e	word	0x3d44
+10032d30	word	0x3d4c
+10032d32	word	0x3d60
+10032d34	word	0x3d70
+10032d36	word	0x3d78
+10032d38	word	0x3d8c
+10032d3a	word	0x3d94
+10032d3c	word	0x3dac
+10032d3e	word	0x3db8
+10032d40	word	0x3de0
+10032d42	word	0x3de8
+10032d44	word	0x3df4
+10032d46	word	0x3e14
+10032d48	word	0x3e18
+10032d4a	word	0x3e1c
+10032d4c	word	0x3e20
+10032d4e	word	0x3e28
+10032d50	word	0x3e44
+10032d52	word	0x3e4c
+10032d54	word	0x3e60
+10032d56	word	0x3e68
+10032d58	word	0x3e84
+10032d5a	word	0x3e8c
+10032d5c	word	0x3ea4
+10032d5e	word	0x3eac
+10032d60	word	0x3eb8
+10032d62	word	0x3ed8
+10032d64	word	0x3ee0
+10032d66	word	0x3f04
+10032d68	word	0x3f10
+10032d6a	word	0x3f18
+10032d6c	word	0x3f48
+10032d6e	word	0x3f64
+10032d70	word	0x3f68
+10032d72	word	0x3f88
+10032d74	word	0x3fa8
+10032d76	word	0x3fc8
+10032d78	word	0x3fe8
+10032d7a	word	0x0
+10032d84	word	0x3008
+10032d86	word	0x3028
+10032d88	word	0x3048
+10032d8a	word	0x3054
+10032d8c	word	0x3070
+10032d8e	word	0x307c
+10032d90	word	0x3098
+10032d92	word	0x30b4
+10032d94	word	0x30b8
+10032d96	word	0x30d8
+10032d98	word	0x30f8
+10032d9a	word	0x3100
+10032d9c	word	0x3104
+10032d9e	word	0x311c
+10032da0	word	0x3120
+10032da2	word	0x3130
+10032da4	word	0x3154
+10032da6	word	0x3160
+10032da8	word	0x3168
+10032daa	word	0x3198
+10032dac	word	0x31a0
+10032dae	word	0x31a4
+10032db0	word	0x31bc
+10032db2	word	0x31c0
+10032db4	word	0x31dc
+10032db6	word	0x31e0
+10032db8	word	0x31e8
+10032dba	word	0x31f0
+10032dbc	word	0x31f8
+10032dbe	word	0x31fc
+10032dc0	word	0x3204
+10032dc2	word	0x3218
+10032dc4	word	0x3220
+10032dc6	word	0x3234
+10032dc8	word	0x324c
+10032dca	word	0x3250
+10032dcc	word	0x326c
+10032dce	word	0x3270
+10032dd0	word	0x328c
+10032dd2	word	0x3290
+10032dd4	word	0x32b0
+10032dd6	word	0x32cc
+10032dd8	word	0x32d0
+10032dda	word	0x32ec
+10032ddc	word	0x32f0
+10032dde	word	0x3310
+10032de0	word	0x3330
+10032de2	word	0x3350
+10032de4	word	0x3370
+10032de6	word	0x3390
+10032de8	word	0x33b0
+10032dea	word	0x33d0
+10032dec	word	0x33f0
+10032dee	word	0x3410
+10032df0	word	0x341c
+10032df2	word	0x3438
+10032df4	word	0x3458
+10032df6	word	0x3474
+10032df8	word	0x3478
+10032dfa	word	0x3498
+10032dfc	word	0x34b4
+10032dfe	word	0x34b8
+10032e08	word	0x3000
+10032e0a	word	0x3008
+10032e0c	word	0x300c
+10032e0e	word	0x3010
+10032e10	word	0x3014
+10032e12	word	0x3018
+10032e14	word	0x301c
+10032e16	word	0x3028
+10032e18	word	0x3030
+10032e1a	word	0x3038
+10032e1c	word	0x3040
+10032e1e	word	0x3048
+10032e20	word	0x3050
+10032e22	word	0x3060
+10032e24	word	0x3070
+10032e26	word	0x3078
+10032e28	word	0x3080
+10032e2a	word	0x3090
+10032e2c	word	0x30b8
+10032e2e	word	0x30d0
+10032e30	word	0x30f0
+10032e32	word	0x3110
+10032e34	word	0x3130
+10032e36	word	0x3158
+10032e38	word	0x3178
+10032e3a	word	0x31a0
+10032e3c	word	0x31c0
+10032e3e	word	0x31e0
+10032e40	word	0x31fc
+10032e42	word	0x3224
+10032e44	word	0x3240
+10032e46	word	0x325c
+10032e48	word	0x327c
+10032e4a	word	0x3294
+10032e4c	word	0x32a4
+10032e4e	word	0x32cc
+10032e50	word	0x32f0
+10032e52	word	0x3310
+10032e54	word	0x332c
+10032e56	word	0x334c
+10032e58	word	0x3374
+10032e5a	word	0x3398
+10032e5c	word	0x34b0
+10032e5e	word	0x35c8
+10032e60	word	0x36e0
+10032e62	word	0x3700
+10032e64	word	0x3724
+10032e66	word	0x3744
+10032e68	word	0x3760
+10032e6a	word	0x3774
+10032e6c	word	0x3790
+10032e6e	word	0x37ac
+10032e70	word	0x37c8
+10032e72	word	0x3838
+10032e74	word	0x383c
+10032e76	word	0x3840
+10032e78	word	0x3844
+10032e7a	word	0x3848
+10032e7c	word	0x384c
+10032e7e	word	0x3850
+10032e80	word	0x3854
+10032e82	word	0x3858
+10032e84	word	0x385c
+10032e86	word	0x3860
+10032e88	word	0x3864
+10032e8a	word	0x3868
+10032e8c	word	0x386c
+10032e8e	word	0x3870
+10032e90	word	0x3874
+10032e92	word	0x3878
+10032e94	word	0x387c
+10032e96	word	0x3880
+10032e98	word	0x3884
+10032e9a	word	0x38a4
+10032e9c	word	0x38cc
+10032e9e	word	0x38e0
+10032ea0	word	0x3904
+10032ea2	word	0x3920
+10032ea4	word	0x3964
+10032ea6	word	0x3980
+10032ea8	word	0x3998
+10032eaa	word	0x39b0
+10032eac	word	0x39d0
+10032eae	word	0x3a08
+10032eb0	word	0x3a30
+10032eb2	word	0x3a74
+10032eb4	word	0x3a9c
+10032eb6	word	0x3ab8
+10032eb8	word	0x3ad4
+10032eba	word	0x3ae8
+10032ebc	word	0x3b08
+10032ebe	word	0x3b9c
+10032ec0	word	0x3ba8
+10032ec2	word	0x3bac
+10032ec4	word	0x3bb4
+10032ec6	word	0x3bb8
+10032ec8	word	0x3bd4
+10032eca	word	0x3bfc
+10032ecc	word	0x3c38
+10032ece	word	0x3c44
+10032ed0	word	0x3c48
+10032ed2	word	0x3c50
+10032ed4	word	0x3c54
+10032ed6	word	0x3c6c
+10032ed8	word	0x3c70
+10032eda	word	0x3c88
+10032edc	word	0x3e28
+10032ede	word	0x3fac
+10032ee0	word	0x3fb4
+10032ee2	word	0x3fbc
+10032ee4	word	0x3fc4
+10032ee6	word	0x3fcc
+10032ee8	word	0x3fd4
+10032eea	word	0x3fdc
+10032eec	word	0x3fe4
+10032eee	word	0x3fec
+10032ef0	word	0x3ff4
+10032ef2	word	0x3ffc
+10032efc	word	0x3004
+10032efe	word	0x300c
+10032f00	word	0x3014
+10032f02	word	0x301c
+10032f04	word	0x3024
+10032f06	word	0x302c
+10032f08	word	0x3034
+10032f0a	word	0x303c
+10032f0c	word	0x3044
+10032f0e	word	0x304c
+10032f10	word	0x3054
+10032f12	word	0x305c
+10032f14	word	0x3060
+10032f16	word	0x3064
+10032f18	word	0x3084
+10032f1a	word	0x30a0
+10032f1c	word	0x30a4
+10032f1e	word	0x30a8
+10032f20	word	0x30ac
+10032f22	word	0x30b0
+10032f24	word	0x30b4
+10032f26	word	0x30b8
+10032f28	word	0x30bc
+10032f2a	word	0x30c0
+10032f2c	word	0x30c4
+10032f2e	word	0x3170
+10032f30	word	0x3174
+10032f32	word	0x3200
+10032f34	word	0x3268
+10032f36	word	0x3278
+10032f38	word	0x3288
+10032f3a	word	0x3298
+10032f3c	word	0x32a8
+10032f3e	word	0x32cc
+10032f40	word	0x32d8
+10032f42	word	0x32dc
+10032f44	word	0x32e0
+10032f46	word	0x32e4
+10032f48	word	0x32e8
+10032f4a	word	0x32f0
+10032f4c	word	0x32f4
+10032f4e	word	0x3720
+10032f50	word	0x3820
+10032f52	word	0x3838
+10032f54	word	0x3840
+10032f56	word	0x3abc
+10032f58	word	0x3ac0
+10032f5a	word	0x3ad0
+10032f5c	word	0x3ad4
+10032f5e	word	0x3ad8
+10032f60	word	0x3adc
+10032f62	word	0x3ae0
+10032f64	word	0x3ae4
+10032f66	word	0x3ae8
+10032f68	word	0x3aec
+10032f6a	word	0x3af0
+10032f6c	word	0x3af4
+10032f6e	word	0x3af8
+10032f70	word	0x3afc
+10032f72	word	0x3b00
+10032f74	word	0x3b04
+10032f76	word	0x3b08
+10032f78	word	0x3b0c
+10032f7a	word	0x3b10
+10032f7c	word	0x3b14
+10032f7e	word	0x3b18
+10032f80	word	0x3b1c
+10032f82	word	0x3b20
+10032f84	word	0x3b24
+10032f86	word	0x3b28
+10032f88	word	0x3b2c
+10032f8a	word	0x3b30
+10032f8c	word	0x3b34
+10032f8e	word	0x3b38
+10032f90	word	0x3b3c
+10032f92	word	0x3b40
+10032f94	word	0x3b44
+10032f96	word	0x3b48
+10032f98	word	0x3b4c
+10032f9a	word	0x3b50
+10032f9c	word	0x3b54
+10032f9e	word	0x3b58
+10032fa0	word	0x3b5c
+10032fa2	word	0x3b60
+10032fa4	word	0x3b64
+10032fa6	word	0x3b68
+10032fa8	word	0x3b6c
+10032faa	word	0x3b70
+10032fac	word	0x3b74
+10032fae	word	0x3b78
+10032fb0	word	0x3b7c
+10032fb2	word	0x3b80
+10032fb4	word	0x3b90
+10032fb6	word	0x3b98
+10032fb8	word	0x3b9c
+10032fba	word	0x3ba0
+10032fbc	word	0x3ba4
+10032fbe	word	0x3ba8
+10032fc0	word	0x3bac
+10032fc2	word	0x3bb0
+10032fc4	word	0x3bb4
+10032fc6	word	0x3bb8
+10032fc8	word	0x3bbc
+10032fca	word	0x3bc8
+10032fd4	word	0x3000
+10032fd6	word	0x3018
+10032fd8	word	0x3034
+10032fda	word	0x3050
+10032fdc	word	0x3068
+10032fde	word	0x3084
+10032fe0	word	0x3088
+10032fe2	word	0x0
+ffdff000	void *32	00000000
+ffdff004	void *32	00000000
+ffdff008	void *32	00000000
+ffdff00c	void *32	00000000
+ffdff010	void *32	00000000
+ffdff014	void *32	00000000
+ffdff018	void *32	ffdff000
+ffdff01c	void *32	00000000
+ffdff028	void *32	00000000
+ffdff02c	void *32	00000000
+ffdff030	void *32	00000000
+ffdff034	dword	0x0
+ffdff038	dword	0x0
+ffdff03c	void *32	00000000
+ffdff040	void *32	00000000
+ffdff0c0	void *32	00000000
+ffdff0c4	dword	0x0
+ffdff0c8	dword	0x0
+ffdff1a4	dword	0x0
+ffdff1a8	void *32	00000000
+ffdff1ac	uchar[36]	
+ffdff1d0	dword	0x0
+ffdff1d4	dword	0x0
+ffdff6bc	void *32	00000000
+ffdff6c0	dword	0x0
+ffdff6c4	dword	0x0
+ffdff6c8	void *32	00000000
+ffdffbdc	void *32	00000000
+ffdffbe0	void *32	00000000
+ffdffbe4	void *32	00000000
+ffdffbe8	void *32	00000000
+ffdffbec	void *32	00000000
+ffdffbf0	void *32	00000000
+ffdffbf4	dword	0x0
+ffdffc00	wchar16[261]	
+ffdffe0c	void *32	00000000
+ffdfff10	void *32	00000000
+ffdfff14	void *32	00000000
+ffdfff18	void *32	00000000
+ffdfff1c	void *32	00000000
+ffdfff28	dword	0x0
+ffdfff50	GUID	00000000-0000-0000-0000-000000000000
+ffdfff60	void *32	00000000
+ffdfff64	void *32	00000000
+ffdfff68	void *32	00000000
+ffdfff6c	void *32	00000000
+ffdfff70	dword	0x0
+ffdfff74	dword	0x0
+ffdfff78	dword	0x0
+ffdfff7c	void *32	00000000
+ffdfff80	void *32	00000000
+ffdfff84	dword	0x0
+ffdfff88	void *32	00000000
+ffdfff8c	void *32	00000000
+ffdfff90	void *32	00000000
+ffdfff94	void *32	00000000
+ffdfff98	dword	0x0
+ffdfff9c	dword	0x0
+ffdfffa0	void *32	00000000
+ffdfffa4	void *32	00000000
+ffdfffa8	dword	0x0
+ffdfffac	void *32	00000000
+ffdfffb0	void *32	00000000
+ffdfffb4	void *32	00000000
+ffdfffb8	void *32	00000000
+ffdfffbc	void *32	00000000
+ffdfffc0	void *32	00000000
+ffdfffc4	dword	0x0
+ffdfffc8	ushort	0x0
+ffdfffca	ushort	0x0
+ffdfffcc	void *32	00000000
+ffdfffd0	void *32	00000000
+ffdfffd4	void *32	00000000
+ffdfffd8	dword	0x0
+ffdfffe0	void *32	00000000

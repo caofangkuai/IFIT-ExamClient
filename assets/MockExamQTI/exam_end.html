@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>考试结束</title>
+    <link type="text/css" rel="stylesheet" href="static/font/iconfont.css">
+    <!--sass自动生成的css-->
+    <link type="text/css" rel="stylesheet" href="static/css/common.css">
+    <!--研发自定义样式写入此样式表-->
+    <link type="text/css" rel="stylesheet" href="static/css/custom.css">
+    <!--/研发自定义样式写入此样式表-->
+</head>
+
+<body>
+    <div class="wrapper mk-center">
+        <div class="mk-columns">
+            <div class="mk-content">
+                <div id="tip-msg" class="test-progress progress-error">
+                    <h3>考试失败</h3>
+                    <h4>请等待老师安排重考，与监考老师确认后方可离开考场</h4>
+                </div>
+            </div>
+            <!-- 考生信息 -->
+            <div class="mk-stuInfo">
+                <h4 class="jiHao-tit"><i></i>考生信息<i></i></h4>
+                <div class="login-img">
+                    <img draggable="false" src="static/images/default_user.png" id="stuImg">
+                </div>
+                <p class="stuInfo-item">
+                    <span>姓名</span>
+                    <em><span id="stuName"></span></em>
+                </p>
+                <p class="stuInfo-item">
+                    <span>准考证号</span>
+                    <em><span id="stuNum"></span></em>
+                </p>
+                <h4 class="jiHao-tit"><i></i>考试机号<i></i></h4>
+                <h3 class="jiHao-num" id="examNum"></h3>
+                <h4 class="jiHao-tit"><i></i>音量调节<i></i></h4>
+                <!-- 放音 -->
+                <div class="voice-change" id="playVoice">
+                    <i class="iconfont iconlaba"></i>
+                    <div class="voice-progress"><em style="width: 0%;"></em></div>
+                </div>
+                <!-- 录音 -->
+                <div class="voice-change" id="recordVoice">
+                    <i class="iconfont iconmaikefeng"></i>
+                    <div class="voice-progress"><em style="width: 0%;"></em></div>
+                </div>
+            </div>
+        </div>
+        <div class="mk-voice">
+
+        </div>
+    </div>
+    <!-- libs -->
+    <script src="js/libs/jquery-1.9.1.min.js"></script>
+    <script src="js/libs/socket.io.js"></script>
+    <script src="js/libs/extension.js"></script>
+    <!-- cef -->
+    <script src="js/cef/shellhelper.js"></script>
+    <script src="js/cef/window_control.js"></script>
+    <script src="js/cef/keyboardHook.js"></script>
+    <!-- moduels -->
+    <script src="js/exam/exam_base_module.js"></script>
+    <script src="js/exam/exam_cefPln_module.js"></script>
+    <script src="js/exam/exam_socketCtrl_module.js"></script>
+    <script src="js/exam/exam_api_module.js"></script>
+    <script src="js/exam/exam_slide_module.js"></script>
+    <script src="js/exam/exam_dialog_module.js"></script>
+    <script src="js/exam/exam_end_module.js"></script>
+</body>
+
+</html>

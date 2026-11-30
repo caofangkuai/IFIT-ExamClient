@@ -1,0 +1,15 @@
+name: SysInfo.dll
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 726673ca70bc358934832dc909efd7a9
+functions_total: 1373
+functions_decompiled: 1129
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-1001efff  r1w0x1  size=122880
+  .rdata  1001f000-10026fff  r1w0x0  size=32768
+  .data  10027000-1002cfff  r1w1x0  size=24576
+  .rsrc  1002d000-10030fff  r1w0x0  size=16384
+  .reloc  10031000-10037fff  r1w0x0  size=28672
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

@@ -1,0 +1,8 @@
+tls_callback_0	00426c00
+Ordinal_1	00456340
+PlnInitiliaze	00456340
+Ordinal_3	00456370
+PlnUnInitialize	00456370
+Ordinal_2	00456390
+PlnSetParam	00456390
+entry	004dcaaf

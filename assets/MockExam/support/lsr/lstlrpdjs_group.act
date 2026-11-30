@@ -1,0 +1,2 @@
+﻿ShowStatus(ExamState.ReadQuestion);
+asynchtrue:WaitTime("Action.ContinueRun", $res("xt:item>readtime"), true);

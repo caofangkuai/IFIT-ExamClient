@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>考试结束</title>
+    <link href="style/style_exam.css" rel="stylesheet" type="text/css"/>
+    <script src="Scripts/common/jquery-1.9.1.min.js" type="text/javascript"></script>
+    <script src="Scripts/common/Cef.js" type="text/javascript"></script>
+    <script src="Scripts/common/async.js" type="text/javascript"></script>
+    <script src="Scripts/common/BridgingUtil.js" type="text/javascript"></script>
+    <script src="Scripts/common/Comm.js" type="text/javascript"></script>
+    <script src="Scripts/common/Models.js" type="text/javascript"></script>
+    <script src="Scripts/common/socket.io.js" type="text/javascript"></script>
+    <script src="Scripts/common/socketioWrapper.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        var ExamOver = new ExamPageUtil();
+        CommObj.curPage = ExamOver;
+        ExamOver.ErrMsg1 = '';
+        ExamOver.ErrMsg = '';
+
+        ExamOver.ReUploadAnswer = function () {
+            if ($("#uploadFail").is(":visible")) {
+                ExamOver.Restore();
+            }
+        };
+
+        ExamOver.Restore = function () {
+            $("#waitBox").show();
+            $("#uploadFail").hide();
+            $("#goodbyeBox").hide();
+            ExamOver.ErrMsg = '';
+            ExamOver.WorkFlow2();
+        }
+
+        // 考试结束的第一阶段处理，只进行一次
+        ExamOver.WorkFlow1 = function (callback) {
+            // 客户端音质检测
+            CEFWrapper.ClientEvaluate("", function (result) {
+                console.log("考生语音音质等级判断出错：" + result);
+                ExamOver.ErrMsg1 = ExamOver.ErrMsg1 || result;
+                CEFWrapper.CompressOEF("", function (result) {
+                    ExamOver.ErrMsg1 = ExamOver.ErrMsg1 || result;
+                    return callback(result);
+                });
+            });
+        }
+        
+        // 考试结束的第二阶段处理，可恢复进行多次
+        ExamOver.WorkFlow2 = function () {
+            CEFWrapper.UploadAnswer(3, function (result)  {
+                ExamOver.ErrMsg = ExamOver.ErrMsg1 || result;
+                CEFWrapper.ExamEnd(ExamOver.ErrMsg, function (result) {
+                    if (result) {
+                        $("#waitBox").hide();
+                        $("#uploadFail").show();
+                    } else {
+                        //播放考试结束音频
+                        var endCfgObj = CommObj.curPage.data;
+                        if (endCfgObj && endCfgObj.text)
+                            $("#prompt_text").html(endCfgObj.text);
+                        else
+                            $("#prompt_text").html('英语听说考试到此结束！');
+
+                        $("#waitBox").hide();
+                        $("#goodbyeBox").show();
+
+                        var endPromptAudio = "GoodByePrompt.wav";
+                        if (endCfgObj.Paper && endCfgObj && endCfgObj.prompt.prompt) {
+                            CEFWrapper.Play("void", "ut://" + endCfgObj.Paper + "/" + endCfgObj.prompt.prompt);
+                        } else {
+                            var endPromptAudio = endCfgObj.prompt.prompt ? endCfgObj.prompt.prompt : "GoodByePrompt.wav";
+                            CEFWrapper.GetClientData("audiofile->" + endPromptAudio, function(prompt) {
+                                CEFWrapper.Play("void", prompt);
+                            });
+                        }
+                    }
+                });
+            });
+        }
+
+        function documentReady() {
+            ExamOver.init(function () {
+                $("#waitBox").show();
+                $("#uploadFail").hide();
+                $("#goodbyeBox").hide();
+                ExamOver.WorkFlow1(function (result) {
+                    ExamOver.WorkFlow2();
+                });
+            });
+        };
+
+        function documentOver() {
+
+        }
+    </script>
+</head>
+<body>
+<div class="exam_box">
+    <div id="waitBox" style="position: absolute; top: 130px; left: 200px; width: 400px;
+        height: 120px; background-color: #ffffff; text-align: center;">
+        <img src="images/loading.gif"/>
+        <p style="font-size: 18px; margin-top: 15px; font-weight: bold;">答题完成</p>
+        <p id="uploading" style="font-size: 14px; margin-top: 5px;">正在上传本次考试数据，请稍候……</p>
+    </div>
+    <div id="uploadFail" style="text-align:center;padding-top: 30px;display:none;">
+        <img src="images/upload_fail.jpg" />
+        <span class="btn_box"><input type="button" id="tryUpload" name="Submit" value="重  试" class="btn_usual btn_orange" onclick="ExamOver.Restore()" style="position: absolute; top: 180px; left: 330px;" tabindex="-1" /></span>
+    </div>
+    <div id="goodbyeBox" class="test_sound" style="padding-top: 0px;display:none;">
+		<div style="margin-top:130px;margin-bottom:20px">
+			<span id="prompt_text" style="color:#36A40D;font-family:微软雅黑,Microsoft YaHei;font-size:24px;"></span>
+		</div>
+        <img id="img_examend" src="images/examend.jpg"/>
+    </div>
+</div>
+</body>
+</html>
+

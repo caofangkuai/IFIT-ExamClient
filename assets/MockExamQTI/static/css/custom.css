@@ -1,0 +1,115 @@
+html,
+body {
+    /* 禁用元素选中 */
+    -webkit-user-select: none;
+}
+
+#mk-container {
+    flex-grow: 1;
+}
+
+.login-wrapper .mk-logo {
+    width: 100%;
+    justify-content: center;
+}
+
+.mk-content .btn-groups {
+    height: 37px;
+}
+
+.curCaption {
+    background: url(../images/arrow.png) no-repeat left 10px;
+}
+
+.mk-voice .voice-l .voice-record .record-ing {
+    width: 632px;
+    height: 44px;
+}
+
+#wavePos {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    border-right: 2px solid red;
+    transform: translateZ(1px);
+}
+
+.head-loading {
+    left: 0;
+}
+
+.face-box {
+    overflow: hidden;
+    z-index: 1;
+}
+
+#face-video {
+    object-fit: fill;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) translateY(-39px) rotateY(180deg);
+    background-color: transparent;
+}
+
+.assessmentItemRef {
+    overflow-x: hidden;
+}
+
+.mk-stuInfo .voice-change .voice-progress {
+    margin-top: 5px;
+    border: 3px solid #ecf4ff;
+    box-sizing: content-box;
+}
+
+/* review */
+.pop-dialog .pop-header {
+    height: 40px;
+    background-color: ghostwhite;
+}
+.pop-dialog .pop-content .tip-text {
+    margin: 10px 0 5px 40px;
+}
+.mk-voice .voice-l .voice-record .voice-time {
+    font-size: 28px;
+}
+.mk-voice .voice-l .voice-time {
+    font-size: 34px;
+}
+
+.mk-voice .voice-status {
+    position: relative;
+    margin: 0 15px 0 23px;
+    padding-left: 17px;
+    width: 140px;
+    font-size: 18px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.mk-stuInfo .stuInfo-item #stuNum {
+    direction: ltr;
+}
+.left{
+    float: left;
+}
+.right{
+    float: right;
+}
+.questionNo{
+    float: left;
+}
+
+.tool-tip-box{
+    display:block;
+    background:#303133;
+    line-height:1.0;
+    color:#FFF;
+    padding:10px;
+    font-size:12px;
+    border-radius:4px;
+    -moz-border-radius:5px;
+    -webkit-border-radius:5px;
+    overflow:auto;
+}

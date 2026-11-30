@@ -1,0 +1,15 @@
+name: OpenSslCryptoAlgorithm.dll
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 31b328ad33e015ea75bb3ee109b86007
+functions_total: 320
+functions_decompiled: 236
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-1000afff  r1w0x1  size=40960
+  .rdata  1000b000-1000dfff  r1w0x0  size=12288
+  .data  1000e000-1000ffff  r1w1x0  size=8192
+  .rsrc  10010000-10010fff  r1w0x0  size=4096
+  .reloc  10011000-10012fff  r1w0x0  size=8192
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

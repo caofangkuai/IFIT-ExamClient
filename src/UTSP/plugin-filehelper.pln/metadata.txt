@@ -1,0 +1,16 @@
+name: filehelper.pln
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: ebd517c7f95fa85d39430a08a8c4f395
+functions_total: 3519
+functions_decompiled: 3364
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-10070fff  r1w0x1  size=458752
+  .rdata  10071000-10084fff  r1w0x0  size=81920
+  .data  10085000-1008afff  r1w1x0  size=24576
+  .tls  1008b000-1008bfff  r1w1x0  size=4096
+  .rsrc  1008c000-1008cfff  r1w0x0  size=4096
+  .reloc  1008d000-10094fff  r1w0x0  size=32768
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

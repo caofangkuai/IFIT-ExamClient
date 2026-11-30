@@ -1,0 +1,16 @@
+name: bugreport.pln
+language: x86:LE:32:default / windows
+format: Portable Executable (PE)
+md5: 89f39913fe0af6984d12377f9c22b3ec
+functions_total: 1682
+functions_decompiled: 1572
+functions_failed: 0
+memory_blocks:
+  Headers  10000000-100003ff  r1w0x0  size=1024
+  .text  10001000-10031fff  r1w0x1  size=200704
+  .rdata  10032000-1003cfff  r1w0x0  size=45056
+  .data  1003d000-10041fff  r1w1x0  size=20480
+  .tls  10042000-10042fff  r1w1x0  size=4096
+  .rsrc  10043000-10043fff  r1w0x0  size=4096
+  .reloc  10044000-10048fff  r1w0x0  size=20480
+  tdb  ffdff000-ffdfffff  r1w1x0  size=4096

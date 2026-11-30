@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>考试准备</title>
+    <link type="text/css" rel="stylesheet" href="static/font/iconfont.css">
+    <!--sass自动生成的css-->
+    <link type="text/css" rel="stylesheet" href="static/css/common.css">
+    <!--研发自定义样式写入此样式表-->
+    <link type="text/css" rel="stylesheet" href="static/css/custom.css">
+    <!--/研发自定义样式写入此样式表-->
+</head>
+
+<body>
+    <div class="wrapper mk-center">
+        <div class="mk-columns">
+            <div id="mk-container">
+                <!-- 流程展示 放音 -->
+                <div class="mk-content" id="playTest" style="display: none;">
+                    <h2 class="tit-one-level"><span>试音</span></h2>
+                    <div class="margin-auto">
+                        <h3 class="tit-two-level"><em>1</em><span>操作提示</span></h3>
+                        <div class="ill-option">
+                            <!-- <img draggable="false" src="static/images/test.jpg"> -->
+                            <p>请按图示方法佩戴好耳机，并通过右下角音量调节按钮调至合适的音量大小</p>
+                        </div>
+                        <h3 class="tit-two-level"><em>2</em><span>放音测试</span></h3>
+                        <h4 class="tips-describe">如能清晰听到声音，请点击【清晰】；若一直不清晰请联系监考老师调换设备。</h4>
+                        <div class="ill-text">
+                            <p>生活就像海洋，只有意志坚强的人，才能到达彼岸。</p>
+                            <p>This is an apple.I like apples.Apples are good for our health.</p>
+                        </div>
+                    </div>
+                    <div class="btn-groups">
+                        <button class="btn-normal btn-success btn-plain btn-disabled" id="play_clearBtn">清晰</button>
+                        <button class="btn-normal btn-primary btn-plain btn-disabled" id="play_beginBtn">播放试音音频</button>
+                    </div>
+                </div>
+                <!-- 流程展示 录放音-->
+                <div class="mk-content" id="auditionTest" style="display: none;">
+                    <h2 class="tit-one-level"><span>试音</span></h2>
+                    <div class="margin-auto">
+                        <h3 class="tit-two-level"><em>1</em><span>请按照图示佩戴耳机</span></h3>
+                        <div class="ill-list">
+                            <ul class="ill-box status-right">
+                                <!-- <li>
+                                    <img draggable="false" src="static/images/temp_3.png">
+                                    <img draggable="false" src="static/images/temp_3.png">
+                                </li> -->
+                                <li><span>话筒略低于嘴巴，距离嘴巴2~3cm</span></li>
+                            </ul>
+                            <div class="ill-box status-error">
+                                <li>
+                                    <!-- <img draggable="false" src="static/images/temp_3.png"> -->
+                                    <span>录音中用手碰话筒</span>
+                                </li>
+                                <li>
+                                    <!-- <img draggable="false" src="static/images/temp_3.png"> -->
+                                    <span>话筒太近</span>
+                                </li>
+                                <li>
+                                    <!-- <img draggable="false" src="static/images/temp_3.png"> -->
+                                    <span>话筒太远</span>
+                                </li>
+                            </div>
+                        </div>
+                        <h3 class="tit-two-level"><em>2</em><span>录音、放音测试</span></h3>
+                        <h4 class="tips-describe">朗读任意一段试音内容，并在界面右下角调节录音和放音音量。</h4>
+                        <div class="ill-text">
+                            <p>生活就像海洋，只有意志坚强的人，才能到达彼岸。</p>
+                            <p>This is an apple.I like apples.Apples are good for our health.</p>
+                            <button class="btn-circle btn-disabled" id="auditionSloganBtn">
+                                <i class="iconfont iconbofang" id="audition_stay"></i>
+                                <i class="iconfont iconlaba0 icon-gif" id="audition_ing" style="display: none;"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="btn-groups">
+                        <button class="btn-normal btn-success btn-plain" id="audition_clearBtn"
+                            style="display: none;">清晰</button>
+                        <button class="btn-normal btn-warning btn-plain" id="audition_noclearBtn"
+                            style="display: none;">不清晰</button>
+                        <button class="btn-normal btn-primary btn-plain" id="audition_playRecordBtn"
+                            style="display: none;">录音回放</button>
+                        <button class="btn-normal btn-primary btn-disabled w-l" id="audition_recordBtn">开始录音</button>
+                    </div>
+                </div>
+                <!-- 流程展示 下载试卷 -->
+                <div class="mk-content" id="downloadPaper" style="display: none;">
+                    <div class="test-progress progress-ing" id="progress-ing" style="display: none;">
+                        <h3>
+                            <div class="progress-square">
+                                <div class="shape shape-1"></div>
+                                <div class="shape shape-2"></div>
+                                <div class="shape shape-3"></div>
+                                <div class="shape shape-4"></div>
+                            </div>
+                            正在下载试卷
+                        </h3>
+                        <h4>请安静等待测试开始，不要再动耳机、键盘、鼠标等设备</h4>
+                    </div>
+                    <div class="test-progress progress-success" id="progress-success" style="display: none;">
+                        <h3>试卷下载成功，测试准备就绪</h3>
+                        <h4>请安静等待测试开始，不要再动耳机、键盘、鼠标等设备</h4>
+                    </div>
+                    <div class="test-progress progress-error" id="progress-error" style="display: none;">
+                        <h3>试卷下载失败</h3>
+                        <h4>请重新下载，若一直失败，请联系监考老师。</h4>
+                    </div>
+                    <button class="btn-normal btn-primary process-down" id="againBtn"
+                        style="display: none;">重新下载</button>
+                </div>
+            </div>
+            <!-- 信息展示 -->
+            <div class="mk-stuInfo">
+                <h4 class="jiHao-tit"><i></i>考生信息<i></i></h4>
+                <div class="login-img">
+                    <img draggable="false" src="static/images/default_user.png" id="stuImg">
+                </div>
+                <p class="stuInfo-item">
+                    <span>姓名</span>
+                    <em id="stuName"></em>
+                </p>
+                <p class="stuInfo-item">
+                    <span>准考证号</span>
+                    <em id="stuNum"></em>
+                </p>
+                <h4 class="jiHao-tit"><i></i>考试机号<i></i></h4>
+                <h3 class="jiHao-num" id="examNum"></h3>
+                <h4 class="jiHao-tit"><i></i>音量调节<i></i></h4>
+                <!-- 放音 -->
+                <div class="voice-change" id="playVoice">
+                    <i class="iconfont iconlaba"></i>
+                    <div class="voice-progress"><em style="width: 0%;"></em></div>
+                </div>
+                <!-- 录音 -->
+                <div class="voice-change" id="recordVoice">
+                    <i class="iconfont iconmaikefeng"></i>
+                    <div class="voice-progress"><em style="width: 0%;"></em></div>
+                </div>
+            </div>
+        </div>
+        <!--工具栏-->
+        <div class="mk-voice">
+            <div class="voice-l" id="toolBox">
+                <label class="voice-status" id="flow_tips" style="display: none;"></label>
+                <div class="voice-record">
+                    <div class="voice-loading" id="voice-playing" style="display: none;">
+                        
+                    </div>
+                    <div class="record-ing" id="wave_box" style="display: none;position: relative;">
+                        <canvas id="waveform" width="630" height="44"></canvas>
+                        <div id="wavePos"></div>
+                    </div>
+                    <span class="voice-time" id="flow_time" style="display: none;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- libs -->
+    <script src="js/libs/jquery-1.9.1.min.js"></script>
+    <script src="js/libs/socket.io.js"></script>
+    <script src="js/libs/async.js"></script>
+    <script src="js/libs/extension.js"></script>
+    <script src="js/libs/md5.min.js"></script>
+    <!-- cef -->
+    <script src="js/cef/shellhelper.js"></script>
+    <script src="js/cef/sndhelper.js"></script>
+    <script src="js/cef/filehelper.js"></script>
+    <script src="js/cef/httphelper.js"></script>
+    <script src="js/cef/sevenzip.js"></script>
+    <script src="js/cef/waveForm.js"></script>
+    <script src="js/cef/window_control.js"></script>
+    <script src="js/cef/keyboardHook.js"></script>
+    <!-- modules -->
+    <script src="js/exam/exam_dialog_module.js"></script>
+    <script src="js/exam/exam_base_module.js"></script>
+    <script src="js/exam/exam_socketCtrl_module.js"></script>
+    <script src="js/exam/exam_api_module.js"></script>
+    <script src="js/exam/exam_cefPln_module.js"></script>
+    <script src="js/exam/exam_downloadPaper_module.js"></script>
+    <script src="js/exam/exam_slide_module.js"></script>
+    <script src="js/exam/exam_prepare_module.js"></script>
+    <script src="js/exam/exam_envTest_module.js"></script>
+</body>
+
+</html>

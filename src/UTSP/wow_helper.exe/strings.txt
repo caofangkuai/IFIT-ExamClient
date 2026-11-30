@@ -1,0 +1,827 @@
+140000080	IMAGE_RICH_HEADER	IMAGE_RICH_HEADER[mask=5b7dc97h, numRecords=7]
+140008c8c	uint	0x8a80
+140008c90	uint	0x8aec
+140008c94	uint	0x8ab2
+140008c98	uint	0x8acb
+140008c9c	uint	0x8a99
+140008ca0	uint	0x8c4e
+140008ca4	byte	0x0
+140008ca5	byte	0x5
+140008ca6	byte	0x1
+140008ca7	byte	0x5
+140008ca8	byte	0x2
+140008ca9	byte	0x5
+140008caa	byte	0x1
+140008cab	byte	0x5
+140008cac	byte	0x5
+140008cad	byte	0x1
+140008cae	byte	0x5
+140008caf	byte	0x5
+140008cb0	byte	0x5
+140008cb1	byte	0x3
+140008cb2	byte	0x5
+140008cb3	byte	0x5
+140008cb4	byte	0x5
+140008cb5	byte	0x5
+140008cb6	byte	0x5
+140008cb7	byte	0x4
+140008cb8	byte	0x2
+14000c000	pointer	0000f370
+14000c008	pointer	0000f382
+14000c010	pointer	0000f396
+14000c018	pointer	0000f3aa
+14000c020	pointer	0000f3c0
+14000c028	pointer	0000f3d4
+14000c030	pointer	0000f3e2
+14000c038	pointer	0000f406
+14000c040	pointer	0000f41a
+14000c048	pointer	0000f42e
+14000c050	pointer	0000f44a
+14000c058	pointer	0000f468
+14000c060	pointer	0000f47c
+14000c068	pointer	0000f490
+14000c070	pointer	0000f49c
+14000c078	pointer	0000f4ac
+14000c080	pointer	0000f4b8
+14000c088	pointer	0000f4ca
+14000c090	pointer	0000f4dc
+14000c098	pointer	0000f4ee
+14000c0a0	pointer	0000f502
+14000c0a8	pointer	0000f51c
+14000c0b0	pointer	0000f52a
+14000c0b8	pointer	0000f53a
+14000c0c0	pointer	0000f54e
+14000c0c8	pointer	0000f55c
+14000c0d0	pointer	0000f56a
+14000c0d8	pointer	0000f574
+14000c0e0	pointer	0000f57e
+14000c0e8	pointer	0000f58e
+14000c0f0	pointer	0000f5a4
+14000c0f8	pointer	0000f5b0
+14000c100	pointer	0000f5bc
+14000c108	pointer	0000f5cc
+14000c110	pointer	0000f5e2
+14000c118	pointer	0000f5ee
+14000c120	pointer	0000f5f8
+14000c128	pointer	0000f604
+14000c130	pointer	0000f616
+14000c138	pointer	0000f624
+14000c140	pointer	0000f63a
+14000c148	pointer	0000f654
+14000c150	pointer	0000f66a
+14000c158	pointer	0000f682
+14000c160	pointer	0000f69c
+14000c168	pointer	0000f6b6
+14000c170	pointer	0000f6c8
+14000c178	pointer	0000f6da
+14000c180	pointer	0000f6ec
+14000c188	pointer	0000f6fa
+14000c190	pointer	0000f70c
+14000c198	pointer	0000f724
+14000c1a0	pointer	0000f73a
+14000c1a8	pointer	0000f748
+14000c1b0	pointer	0000f762
+14000c1b8	pointer	0000f772
+14000c1c0	pointer	0000f788
+14000c1c8	pointer	0000f7a2
+14000c1d0	pointer	0000f7aa
+14000c1d8	pointer	0000f7b6
+14000c1e0	pointer	0000f7ce
+14000c1e8	pointer	0000f7e6
+14000c1f0	pointer	0000f7f6
+14000c1f8	pointer	0000f808
+14000c200	pointer	0000f818
+14000c208	pointer	0000f828
+14000c210	pointer	0000f83a
+14000c218	pointer	0000f84c
+14000c220	pointer	0000f868
+14000c228	pointer	0000f876
+14000c238	undefined8	0x0
+14000c240	undefined8	0x0
+14000c248	undefined8	0x0
+14000c250	undefined *	140002d80
+14000c258	undefined *	140004940
+14000c260	undefined *	1400054c0
+14000c2b0	pointer	14000dfd8
+14000c2c8	pointer	14000e0a0
+14000c2d8	pointer	14000e110
+14000c2f0	string	Unknown exception
+14000c310	undefined8	0x1e06d7363
+14000c318	undefined8	0x0
+14000c320	undefined8	0x0
+14000c328	undefined8	0x4
+14000c330	undefined8	0x19930520
+14000c338	undefined8	0x0
+14000c340	undefined8	0x0
+14000c348	undefined8	0x0
+14000c3e8	undefined1	0x2e
+14000c3e9	string	mixcrt
+14000c3f0	string	EncodePointer
+14000c400	string	KERNEL32.DLL
+14000c410	string	DecodePointer
+14000c420	string	runtime error 
+14000c438	string	TLOSS error\r\n
+14000c448	string	SING error\r\n
+14000c458	string	DOMAIN error\r\n
+14000c470	string	R6034\r\nAn application has made an attempt to load the C runtime library incorrectly.\nPlease contact the application's support team for more information.\r\n
+14000c510	string	R6033\r\n- Attempt to use MSIL code from this assembly during native code initialization\nThis indicates a bug in your application. It is most likely the result of calling an MSIL-compiled (/clr) function from a native constructor or from DllMain.\r\n
+14000c608	string	R6032\r\n- not enough space for locale information\r\n
+14000c640	string	R6031\r\n- Attempt to initialize the CRT more than once.\nThis indicates a bug in your application.\r\n
+14000c6a8	string	R6030\r\n- CRT not initialized\r\n
+14000c6c8	string	R6028\r\n- unable to initialize heap\r\n
+14000c6f0	string	R6027\r\n- not enough space for lowio initialization\r\n
+14000c728	string	R6026\r\n- not enough space for stdio initialization\r\n
+14000c760	string	R6025\r\n- pure virtual function call\r\n
+14000c788	string	R6024\r\n- not enough space for _onexit/atexit table\r\n
+14000c7c0	string	R6019\r\n- unable to open console device\r\n
+14000c7f0	string	R6018\r\n- unexpected heap error\r\n
+14000c818	string	R6017\r\n- unexpected multithread lock error\r\n
+14000c848	string	R6016\r\n- not enough space for thread data\r\n
+14000c880	string	\r\nThis application has requested the Runtime to terminate it in an unusual way.\nPlease contact the application's support team for more information.\r\n
+14000c918	string	R6009\r\n- not enough space for environment\r\n
+14000c948	string	R6008\r\n- not enough space for arguments\r\n
+14000c978	string	R6002\r\n- floating point support not loaded\r\n
+14000c9a8	string	Microsoft Visual C++ Runtime Library
+14000c9d8	string	<program name unknown>
+14000c9f0	string	Runtime Error!\n\nProgram: 
+14000ca98	string	CorExitProcess
+14000caa8	string	mscoree.dll
+14000cab4	undefined2	0x0
+14000cab6	undefined2	0x0
+14000cab8	pointer	140007060
+14000cac0	pointer	14000e130
+14000cad8	string	bad exception
+14000cae8	string	 Complete Object Locator'
+14000cb08	string	 Class Hierarchy Descriptor'
+14000cb28	string	 Base Class Array'
+14000cb40	string	 Base Class Descriptor at (
+14000cb60	string	 Type Descriptor'
+14000cb78	string	`local static thread guard'
+14000cb98	string	`managed vector copy constructor iterator'
+14000cbc8	string	`vector vbase copy constructor iterator'
+14000cbf8	string	`vector copy constructor iterator'
+14000cc20	string	`dynamic atexit destructor for '
+14000cc48	string	`dynamic initializer for '
+14000cc68	string	`eh vector vbase copy constructor iterator'
+14000cc98	string	`eh vector copy constructor iterator'
+14000ccc0	string	`managed vector destructor iterator'
+14000cce8	string	`managed vector constructor iterator'
+14000cd10	string	`placement delete[] closure'
+14000cd30	string	`placement delete closure'
+14000cd50	string	`omni callsig'
+14000cd60	string	 delete[]
+14000cd6c	string	 new[]
+14000cd78	string	`local vftable constructor closure'
+14000cda0	string	`local vftable'
+14000cdb0	string	`RTTI
+14000cdc0	string	`udt returning'
+14000cdd0	string	`copy constructor closure'
+14000cdf0	string	`eh vector vbase constructor iterator'
+14000ce18	string	`eh vector destructor iterator'
+14000ce38	string	`eh vector constructor iterator'
+14000ce60	string	`virtual displacement map'
+14000ce80	string	`vector vbase constructor iterator'
+14000cea8	string	`vector destructor iterator'
+14000cec8	string	`vector constructor iterator'
+14000cee8	string	`scalar deleting destructor'
+14000cf08	string	`default constructor closure'
+14000cf28	string	`vector deleting destructor'
+14000cf48	string	`vbase destructor'
+14000cf60	string	`string'
+14000cf70	string	`local static guard'
+14000cf88	string	`typeof'
+14000cf98	string	`vcall'
+14000cfa0	string	`vbtable'
+14000cfb0	string	`vftable'
+14000d038	string	operator
+14000d060	string	 delete
+14000d070	string	__unaligned
+14000d080	string	__restrict
+14000d090	string	__ptr64
+14000d098	string	__clrcall
+14000d0a8	string	__fastcall
+14000d0b8	string	__thiscall
+14000d0c8	string	__stdcall
+14000d0d8	string	__pascal
+14000d0e8	string	__cdecl
+14000d0f0	string	__based(
+14000d100	undefined *	14000d0f0
+14000d108	undefined *	14000d0e8
+14000d110	undefined *	14000d0d8
+14000d118	undefined *	14000d0c8
+14000d120	undefined *	14000d0b8
+14000d128	undefined *	14000d0a8
+14000d130	undefined *	14000d098
+14000d138	undefined *	14000d090
+14000d140	undefined *	14000d080
+14000d148	undefined *	14000d070
+14000d150	undefined *	14000ca92
+14000d158	undefined *	14000cb60
+14000d160	undefined *	14000cb40
+14000d168	undefined *	14000cb28
+14000d170	undefined *	14000cb08
+14000d178	undefined *	14000cae8
+14000d180	undefined *	14000d068
+14000d188	undefined *	14000d060
+14000d190	undefined *	14000ca90
+14000d198	undefined *	14000d058
+14000d1a0	undefined *	14000d054
+14000d1a8	undefined *	14000d050
+14000d1b0	undefined *	14000d04c
+14000d1b8	undefined *	14000d048
+14000d1c0	undefined *	14000d044
+14000d1c8	undefined *	14000d038
+14000d1d0	undefined *	14000d034
+14000d1d8	undefined *	14000d030
+14000d1e0	undefined *	14000d02c
+14000d1e8	undefined *	14000d028
+14000d1f0	undefined *	14000d024
+14000d1f8	undefined *	14000d020
+14000d200	undefined *	14000d01c
+14000d208	undefined *	14000d018
+14000d210	undefined *	14000d014
+14000d218	undefined *	14000d010
+14000d220	undefined *	14000d00c
+14000d228	undefined *	14000d008
+14000d230	undefined *	14000d004
+14000d238	undefined *	14000d000
+14000d240	undefined *	14000cffc
+14000d248	undefined *	14000cff8
+14000d250	undefined *	14000cff4
+14000d258	undefined *	14000cff0
+14000d260	undefined *	14000cfec
+14000d268	undefined *	14000cfe8
+14000d270	undefined *	14000cfe4
+14000d278	undefined *	14000cfe0
+14000d280	undefined *	14000cfdc
+14000d288	undefined *	14000cfd8
+14000d290	undefined *	14000cfd4
+14000d298	undefined *	14000cfd0
+14000d2a0	undefined *	14000cfcc
+14000d2a8	undefined *	14000cfc8
+14000d2b0	undefined *	14000cfc4
+14000d2b8	undefined *	14000cfc0
+14000d2c0	undefined *	14000cfbc
+14000d2c8	undefined *	14000cfb0
+14000d2d0	undefined *	14000cfa0
+14000d2d8	undefined *	14000cf98
+14000d2e0	undefined *	14000cf88
+14000d2e8	undefined *	14000cf70
+14000d2f0	undefined *	14000cf60
+14000d2f8	undefined *	14000cf48
+14000d300	undefined *	14000cf28
+14000d308	undefined *	14000cf08
+14000d310	undefined *	14000cee8
+14000d318	undefined *	14000cec8
+14000d320	undefined *	14000cea8
+14000d328	undefined *	14000ce80
+14000d330	undefined *	14000ce60
+14000d338	undefined *	14000ce38
+14000d340	undefined *	14000ce18
+14000d348	undefined *	14000cdf0
+14000d350	undefined *	14000cdd0
+14000d358	undefined *	14000cdc0
+14000d360	undefined *	14000cdb8
+14000d368	undefined *	14000cdb0
+14000d370	undefined *	14000cda0
+14000d378	undefined *	14000cd78
+14000d380	undefined *	14000cd6c
+14000d388	undefined *	14000cd60
+14000d390	undefined *	14000cd50
+14000d398	undefined *	14000cd30
+14000d3a0	undefined *	14000cd10
+14000d3a8	undefined *	14000cce8
+14000d3b0	undefined *	14000ccc0
+14000d3b8	undefined *	14000cc98
+14000d3c0	undefined *	14000cc68
+14000d3c8	undefined *	14000cc48
+14000d3d0	undefined *	14000cc20
+14000d3d8	undefined *	14000cbf8
+14000d3e0	undefined *	14000cbc8
+14000d3e8	undefined *	14000cb98
+14000d3f0	undefined *	14000cb78
+14000d3f8	undefined *	14000ca92
+14000d400	string	GetProcessWindowStation
+14000d418	string	GetUserObjectInformationA
+14000d438	string	GetLastActivePopup
+14000d450	string	GetActiveWindow
+14000d460	string	MessageBoxA
+14000d470	string	USER32.DLL
+14000dc90	string	HH:mm:ss
+14000dca0	string	dddd, MMMM dd, yyyy
+14000dcb8	string	MM/dd/yy
+14000dcd0	string	December
+14000dce0	string	November
+14000dcf0	string	October
+14000dcf8	string	September
+14000dd04	string	August
+14000dd1c	string	April
+14000dd24	string	March
+14000dd30	string	February
+14000dd40	string	January
+14000dd78	string	Saturday
+14000dd84	string	Friday
+14000dd90	string	Thursday
+14000dda0	string	Wednesday
+14000ddb0	string	Tuesday
+14000ddb8	string	Monday
+14000ddc0	string	Sunday
+14000dde8	string	InitializeCriticalSectionAndSpinCount
+14000de10	string	kernel32.dll
+14000de20	pointer	140011b30
+14000de28	undefined *	140011bd0
+14000de30	string	SunMonTueWedThuFriSat
+14000de48	string	JanFebMarAprMayJunJulAugSepOctNovDec
+14000de70	unicode	ntdll.dll
+14000de88	string	NtSignalAndWaitForSingleObject
+14000dea8	string	bad allocation
+14000deb8	string	NtMapViewOfSection
+14000ded0	undefined *	1400015d0
+14000ded8	undefined *	140001b60
+14000dee0	undefined *	1400010c0
+14000dee8	undefined *	1400010c0
+14000def0	undefined *	140001b60
+14000def8	undefined *	140001000
+14000df00	undefined *	1400015d0
+14000df08	undefined *	1400010d0
+14000df10	undefined *	1400011d0
+14000df18	undefined *	1400011e0
+14000df20	pointer	140001220
+14000df28	pointer	140001000
+14000df30	pointer	140001230
+14000df38	pointer	1400012b0
+14000e1b0	undefined8	0x0
+14000e1b8	undefined8	0x0
+14000e1c0	undefined8	0x0
+14000f10c	dword	0xf138
+14000f110	dword	0x0
+14000f114	dword	0x0
+14000f118	dword	0xf3f8
+14000f11c	dword	0xc000
+14000f138	qword	0xf370
+14000f140	qword	0xf382
+14000f148	qword	0xf396
+14000f150	qword	0xf3aa
+14000f158	qword	0xf3c0
+14000f160	qword	0xf3d4
+14000f168	qword	0xf3e2
+14000f170	qword	0xf406
+14000f178	qword	0xf41a
+14000f180	qword	0xf42e
+14000f188	qword	0xf44a
+14000f190	qword	0xf468
+14000f198	qword	0xf47c
+14000f1a0	qword	0xf490
+14000f1a8	qword	0xf49c
+14000f1b0	qword	0xf4ac
+14000f1b8	qword	0xf4b8
+14000f1c0	qword	0xf4ca
+14000f1c8	qword	0xf4dc
+14000f1d0	qword	0xf4ee
+14000f1d8	qword	0xf502
+14000f1e0	qword	0xf51c
+14000f1e8	qword	0xf52a
+14000f1f0	qword	0xf53a
+14000f1f8	qword	0xf54e
+14000f200	qword	0xf55c
+14000f208	qword	0xf56a
+14000f210	qword	0xf574
+14000f218	qword	0xf57e
+14000f220	qword	0xf58e
+14000f228	qword	0xf5a4
+14000f230	qword	0xf5b0
+14000f238	qword	0xf5bc
+14000f240	qword	0xf5cc
+14000f248	qword	0xf5e2
+14000f250	qword	0xf5ee
+14000f258	qword	0xf5f8
+14000f260	qword	0xf604
+14000f268	qword	0xf616
+14000f270	qword	0xf624
+14000f278	qword	0xf63a
+14000f280	qword	0xf654
+14000f288	qword	0xf66a
+14000f290	qword	0xf682
+14000f298	qword	0xf69c
+14000f2a0	qword	0xf6b6
+14000f2a8	qword	0xf6c8
+14000f2b0	qword	0xf6da
+14000f2b8	qword	0xf6ec
+14000f2c0	qword	0xf6fa
+14000f2c8	qword	0xf70c
+14000f2d0	qword	0xf724
+14000f2d8	qword	0xf73a
+14000f2e0	qword	0xf748
+14000f2e8	qword	0xf762
+14000f2f0	qword	0xf772
+14000f2f8	qword	0xf788
+14000f300	qword	0xf7a2
+14000f308	qword	0xf7aa
+14000f310	qword	0xf7b6
+14000f318	qword	0xf7ce
+14000f320	qword	0xf7e6
+14000f328	qword	0xf7f6
+14000f330	qword	0xf808
+14000f338	qword	0xf818
+14000f340	qword	0xf828
+14000f348	qword	0xf83a
+14000f350	qword	0xf84c
+14000f358	qword	0xf868
+14000f360	qword	0xf876
+14000f370	word	0x1a2
+14000f372	TerminatedCString	GetProcAddress
+14000f382	word	0x184
+14000f384	TerminatedCString	GetModuleHandleW
+14000f396	word	0x38d
+14000f398	TerminatedCString	VirtualProtectEx
+14000f3aa	word	0x3b3
+14000f3ac	TerminatedCString	WriteProcessMemory
+14000f3c0	word	0x2b4
+14000f3c2	TerminatedCString	ReadProcessMemory
+14000f3d4	word	0x282
+14000f3d6	TerminatedCString	OpenProcess
+14000f3e2	word	0x39a
+14000f3e4	TerminatedCString	WideCharToMultiByte
+14000f3f8	TerminatedCString	KERNEL32.dll
+14000f406	word	0x364
+14000f408	TerminatedCString	TerminateProcess
+14000f41a	word	0x145
+14000f41c	TerminatedCString	GetCurrentProcess
+14000f42e	word	0x374
+14000f430	TerminatedCString	UnhandledExceptionFilter
+14000f44a	word	0x350
+14000f44c	TerminatedCString	SetUnhandledExceptionFilter
+14000f468	word	0x235
+14000f46a	TerminatedCString	IsDebuggerPresent
+14000f47c	word	0x2d0
+14000f47e	TerminatedCString	RtlCaptureContext
+14000f490	word	0x218
+14000f492	TerminatedCString	HeapFree
+14000f49c	word	0x1eb
+14000f49e	TerminatedCString	GetVersionExA
+14000f4ac	word	0x212
+14000f4ae	TerminatedCString	HeapAlloc
+14000f4b8	word	0x1a5
+14000f4ba	TerminatedCString	GetProcessHeap
+14000f4ca	word	0x1ba
+14000f4cc	TerminatedCString	GetStartupInfoW
+14000f4dc	word	0x2a3
+14000f4de	TerminatedCString	RaiseException
+14000f4ee	word	0x2d9
+14000f4f0	TerminatedCString	RtlPcToFileHeader
+14000f502	word	0x2d7
+14000f504	TerminatedCString	RtlLookupFunctionEntry
+14000f51c	word	0x2dd
+14000f51e	TerminatedCString	RtlUnwindEx
+14000f52a	word	0x173
+14000f52c	TerminatedCString	GetLastError
+14000f53a	word	0x181
+14000f53c	TerminatedCString	GetModuleHandleA
+14000f54e	word	0xee
+14000f550	TerminatedCString	FlsGetValue
+14000f55c	word	0xef
+14000f55e	TerminatedCString	FlsSetValue
+14000f56a	word	0x36a
+14000f56c	TerminatedCString	TlsFree
+14000f574	word	0xed
+14000f576	TerminatedCString	FlsFree
+14000f57e	word	0x32e
+14000f580	TerminatedCString	SetLastError
+14000f58e	word	0x149
+14000f590	TerminatedCString	GetCurrentThreadId
+14000f5a4	word	0xec
+14000f5a6	TerminatedCString	FlsAlloc
+14000f5b0	word	0x3aa
+14000f5b2	TerminatedCString	WriteFile
+14000f5bc	word	0x1bb
+14000f5be	TerminatedCString	GetStdHandle
+14000f5cc	word	0x17f
+14000f5ce	TerminatedCString	GetModuleFileNameA
+14000f5e2	word	0x107
+14000f5e4	TerminatedCString	GetCPInfo
+14000f5ee	word	0x100
+14000f5f0	TerminatedCString	GetACP
+14000f5f8	word	0x195
+14000f5fa	TerminatedCString	GetOEMCP
+14000f604	word	0x23b
+14000f606	TerminatedCString	IsValidCodePage
+14000f616	word	0xbc
+14000f618	TerminatedCString	ExitProcess
+14000f624	word	0x180
+14000f626	TerminatedCString	GetModuleFileNameW
+14000f63a	word	0xf9
+14000f63c	TerminatedCString	FreeEnvironmentStringsA
+14000f654	word	0x271
+14000f656	TerminatedCString	MultiByteToWideChar
+14000f66a	word	0x158
+14000f66c	TerminatedCString	GetEnvironmentStrings
+14000f682	word	0xfa
+14000f684	TerminatedCString	FreeEnvironmentStringsW
+14000f69c	word	0x15a
+14000f69e	TerminatedCString	GetEnvironmentStringsW
+14000f6b6	word	0x113
+14000f6b8	TerminatedCString	GetCommandLineA
+14000f6c8	word	0x114
+14000f6ca	TerminatedCString	GetCommandLineW
+14000f6da	word	0x32a
+14000f6dc	TerminatedCString	SetHandleCount
+14000f6ec	word	0x169
+14000f6ee	TerminatedCString	GetFileType
+14000f6fa	word	0x1b9
+14000f6fc	TerminatedCString	GetStartupInfoA
+14000f70c	word	0x84
+14000f70e	TerminatedCString	DeleteCriticalSection
+14000f724	word	0x21d
+14000f726	TerminatedCString	HeapSetInformation
+14000f73a	word	0x214
+14000f73c	TerminatedCString	HeapCreate
+14000f748	word	0x29f
+14000f74a	TerminatedCString	QueryPerformanceCounter
+14000f762	word	0x1e1
+14000f764	TerminatedCString	GetTickCount
+14000f772	word	0x146
+14000f774	TerminatedCString	GetCurrentProcessId
+14000f788	word	0x1cc
+14000f78a	TerminatedCString	GetSystemTimeAsFileTime
+14000f7a2	word	0x35c
+14000f7a4	TerminatedCString	Sleep
+14000f7aa	word	0x21e
+14000f7ac	TerminatedCString	HeapSize
+14000f7b6	word	0x24d
+14000f7b8	TerminatedCString	LeaveCriticalSection
+14000f7ce	word	0x9b
+14000f7d0	TerminatedCString	EnterCriticalSection
+14000f7e6	word	0x24e
+14000f7e8	TerminatedCString	LoadLibraryA
+14000f7f6	word	0x176
+14000f7f8	TerminatedCString	GetLocaleInfoA
+14000f808	word	0x240
+14000f80a	TerminatedCString	LCMapStringA
+14000f818	word	0x241
+14000f81a	TerminatedCString	LCMapStringW
+14000f828	word	0x1bc
+14000f82a	TerminatedCString	GetStringTypeA
+14000f83a	word	0x1bf
+14000f83c	TerminatedCString	GetStringTypeW
+14000f84c	word	0x225
+14000f84e	TerminatedCString	InitializeCriticalSection
+14000f868	word	0x21c
+14000f86a	TerminatedCString	HeapReAlloc
+14000f876	word	0x2de
+14000f878	TerminatedCString	RtlVirtualUnwind
+140010000	pointer	14000dea8
+140010008	pointer	14000dea8
+140010010	undefined *	14000dea8
+140010028	char[16]	.?AVtype_info@@
+140010040	undefined4	0x2
+140010050	undefined4	-0x1
+140010054	undefined4	-0x1
+140010060	undefined4	0x3
+140010070	undefined4	0x2
+140010078	pointer	14000c978
+140010080	undefined4	0x8
+1400101e0	undefined4	0x0
+14001033e	string	abcdefghijklmnopqrstuvwxyz
+14001035e	string	ABCDEFGHIJKLMNOPQRSTUVWXYZ
+140010510	undefined1	0x0
+140010551	string	abcdefghijklmnopqrstuvwxyz
+140010571	string	ABCDEFGHIJKLMNOPQRSTUVWXYZ
+140010610	pointer	1400101e0
+140010618	undefined1	0x1
+140010619	undefined1	0x2
+140010620	undefined4	0x3a4
+140010650	undefined4	0x3a8
+140010654	undefined2	-0x5c3f
+140010656	undefined2	-0x5c26
+140010658	undefined2	0x20
+14001065a	undefined2	0x0
+14001065c	undefined2	0x0
+14001065e	undefined2	0x0
+140010660	undefined1	0x0
+140010661	undefined1	0x0
+140010662	undefined1	0x0
+140010668	undefined1	0x0
+140010669	undefined1	0x0
+14001066a	undefined1	0x0
+14001066b	undefined1	0x0
+140010870	undefined *	14000d580
+140010878	undefined *	14000da10
+140010880	undefined *	14000db90
+140010888	undefined *	140010dd0
+140010890	pointer	140010730
+1400108a0	pointer	140010730
+1400108a8	undefined *	1400101e0
+1400108b0	undefined4	0x1
+1400108b8	undefined4	0x2
+140010a20	pointer	140005870
+140010ad0	undefined4	0x3
+140010ad4	undefined4	0x7
+140010adc	undefined4	0xa
+140010b50	char[24]	.?AVbad_exception@std@@
+140010b70	undefined8	0x0
+140010b78	undefined4	0x1
+140010b80	undefined8	0x0
+140010b88	undefined4	0x1
+140010c10	undefined8	0x0
+140010db0	undefined8	0x2b992ddfa232
+140010db8	undefined8	-0x2b992ddfa233
+140010dc8	pointer	14000d782
+140010dd0	undefined *	14000dde0
+140010dd8	undefined *	14000dddc
+140010de0	undefined *	14000ddd8
+140010de8	undefined *	14000ddd4
+140010df0	undefined *	14000ddd0
+140010df8	undefined *	14000ddcc
+140010e00	undefined *	14000ddc8
+140010e08	undefined *	14000ddc0
+140010e10	undefined *	14000ddb8
+140010e18	undefined *	14000ddb0
+140010e20	undefined *	14000dda0
+140010e28	undefined *	14000dd90
+140010e30	undefined *	14000dd84
+140010e38	undefined *	14000dd78
+140010e40	undefined *	14000dd74
+140010e48	undefined *	14000dd70
+140010e50	undefined *	14000dd6c
+140010e58	undefined *	14000dd68
+140010e60	undefined *	14000dd64
+140010e68	undefined *	14000dd60
+140010e70	undefined *	14000dd5c
+140010e78	undefined *	14000dd58
+140010e80	undefined *	14000dd54
+140010e88	undefined *	14000dd50
+140010e90	undefined *	14000dd4c
+140010e98	undefined *	14000dd48
+140010ea0	undefined *	14000dd40
+140010ea8	undefined *	14000dd30
+140010eb0	undefined *	14000dd24
+140010eb8	undefined *	14000dd1c
+140010ec0	undefined *	14000dd64
+140010ec8	undefined *	14000dd14
+140010ed0	undefined *	14000dd0c
+140010ed8	undefined *	14000dd04
+140010ee0	undefined *	14000dcf8
+140010ee8	undefined *	14000dcf0
+140010ef0	undefined *	14000dce0
+140010ef8	undefined *	14000dcd0
+140010f00	undefined *	14000dcc8
+140010f08	undefined *	14000dcc4
+140010f10	undefined *	14000dcb8
+140010f18	undefined *	14000dca0
+140010f20	undefined *	14000dc90
+140010f50	pointer	140010f40
+140010f58	pointer	140011b10
+140010f60	pointer	140011b10
+140010f68	pointer	140011b10
+140010f70	pointer	140011b10
+140010f78	pointer	140011b10
+140010f80	pointer	140011b10
+140010f88	pointer	140011b10
+140010f90	pointer	140011b10
+140010f98	pointer	140011b10
+140010fc0	pointer	14000b240
+140010fc8	undefined *	14000b240
+140010fd0	undefined *	14000b240
+140010fd8	undefined *	14000b240
+140010fe0	undefined *	14000b240
+140010fe8	undefined *	14000b240
+140010ff0	undefined *	14000b240
+140010ff8	undefined *	14000b240
+140011000	undefined *	14000b240
+140011008	undefined *	14000b240
+1400110a0	undefined *	140011020
+1400110a8	undefined *	140011060
+140011158	char[24]	.?AVexception@std@@
+140011180	char[24]	.?AVbad_alloc@std@@
+1400111b8	undefined4	0x0
+1400111c0	undefined8	0x0
+1400111d0	undefined8	0x0
+1400111d8	undefined4	0x0
+1400111e0	undefined8	0x0
+1400111f0	undefined8	0x0
+140011219	undefined1	0x0
+14001121a	undefined1	0x0
+140011520	undefined8	0x0
+140011528	undefined4	0x0
+140011548	undefined4	0x0
+140011574	undefined4	0x0
+140011580	undefined4	0x0
+1400115b0	undefined8	0x0
+1400115d4	undefined4	0x0
+1400115e0	undefined2	0x0
+1400115e2	undefined2	0x0
+1400115e4	undefined2	0x0
+1400115e6	undefined2	0x0
+1400115e8	undefined2	0x0
+1400115ea	undefined2	0x0
+1400115ec	undefined2	0x0
+1400115ee	undefined2	0x0
+1400117ec	undefined4	0x0
+1400117f0	undefined4	0x0
+1400117f8	undefined8	0x0
+140011800	undefined8	0x0
+140011808	undefined4	0x0
+140011a40	undefined4	0x0
+140011ab8	undefined8	0x0
+140011ac0	undefined8	0x0
+140011ac8	undefined8	0x0
+140011ad0	undefined8	0x0
+140011ae0	undefined8	0x0
+140011ae8	undefined8	0x0
+140011af0	undefined8	0x0
+140011af8	undefined8	0x0
+140011b00	undefined8	0x0
+140011b08	undefined4	0x0
+140011b0c	undefined4	0x0
+140011b14	undefined4	0x0
+140011b20	undefined8	0x0
+140011bc8	undefined4	0x0
+140011cc8	undefined8	0x0
+14001215c	undefined4	0x0
+140012160	undefined8	0x0
+140012168	undefined8	0x0
+140012368	undefined8	0x0
+140012370	undefined8	0x0
+140012378	undefined4	0x0
+140012380	undefined8	0x0
+140012388	undefined8	0x0
+140012398	undefined8	0x0
+140014058	TerminatedCString	<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">\r\n</assembly>PAPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDING
+ff00000000	void *64	00000000
+ff00000008	void *64	00000000
+ff00000010	void *64	00000000
+ff00000018	void *64	00000000
+ff00000020	void *64	00000000
+ff00000028	void *64	00000000
+ff00000030	void *64	ff00000000
+ff00000038	void *64	00000000
+ff00000050	void *64	00000000
+ff00000058	void *64	00000000
+ff00000060	void *64	00000000
+ff00000068	dword	0x0
+ff0000006c	dword	0x0
+ff00000070	void *64	00000000
+ff00000078	void *64	00000000
+ff00000100	void *64	00000000
+ff00000108	dword	0x0
+ff0000010c	dword	0x0
+ff000002c0	dword	0x0
+ff000002c8	void *64	00000000
+ff000002d0	uchar[24]	
+ff000002e8	dword	0x0
+ff000002ee	uchar[2]	
+ff000002f0	qword	0x0
+ff00000748	dword	0x0
+ff000007e8	void *64	00000000
+ff000007f0	dword	0x0
+ff000007f4	dword	0x0
+ff000007f8	void *64	00000000
+ff00001220	void *64	00000000
+ff00001228	void *64	00000000
+ff00001230	void *64	00000000
+ff00001238	void *64	00000000
+ff00001240	void *64	00000000
+ff00001248	void *64	00000000
+ff00001250	dword	0x0
+ff00001268	wchar16[261]	
+ff00001478	void *64	00000000
+ff00001680	void *64	00000000
+ff00001688	void *64	00000000
+ff00001690	void *64	00000000
+ff00001698	void *64	00000000
+ff000016b0	dword	0x0
+ff00001710	GUID	00000000-0000-0000-0000-000000000000
+ff00001720	void *64	00000000
+ff00001728	void *64	00000000
+ff00001730	void *64	00000000
+ff00001738	void *64	00000000
+ff00001740	dword	0x0
+ff00001744	dword	0x0
+ff00001750	void *64	00000000
+ff00001758	void *64	00000000
+ff00001760	dword	0x0
+ff00001768	void *64	00000000
+ff00001770	void *64	00000000
+ff00001778	void *64	00000000
+ff00001780	void *64	00000000
+ff00001788	void *64	00000000
+ff00001790	void *64	00000000
+ff00001798	dword	0x0
+ff0000179c	dword	0x0
+ff000017a0	void *64	00000000
+ff000017a8	void *64	00000000
+ff000017b0	dword	0x0
+ff000017b8	void *64	00000000
+ff000017c0	void *64	00000000
+ff000017c8	void *64	00000000
+ff000017d0	void *64	00000000
+ff000017d8	void *64	00000000
+ff000017e0	void *64	00000000
+ff000017e8	dword	0x0
+ff000017ec	ushort	0x0
+ff000017ee	ushort	0x0
+ff000017f0	void *64	00000000
+ff000017f8	void *64	00000000
+ff00001800	void *64	00000000
+ff00001808	dword	0x0
+ff00001810	void *64	00000000
